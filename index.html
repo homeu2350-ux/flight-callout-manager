@@ -1,167 +1,425 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1424">
-  <meta name="description" content="A professional flight callout and airport operations workspace.">
-  <title>Flight Operations | Callout Manager</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<title>Flight Operations Manager</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#090f1b;--panel:#101a2a;--panel2:#142136;--panel3:#192940;
+  --line:#25364c;--text:#edf3fb;--muted:#8fa1b8;
+  --blue:#3989f7;--blue2:#2167ce;--green:#35c995;
+  --red:#f16d78;--yellow:#e8b85e;--radius:13px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d1625;border-right:1px solid var(--line);padding:23px 15px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:0 9px 27px}
+.brand-icon{width:39px;height:39px;border-radius:11px;background:linear-gradient(145deg,#3989f7,#1954a8);display:grid;place-items:center;font-size:20px;box-shadow:0 5px 20px #236ddc44}
+.brand-name{font-family:Manrope,sans-serif;font-weight:800;font-size:15px;letter-spacing:-.4px}
+.brand-sub{font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:1.3px;text-transform:uppercase}
+.nav-label{font-size:10px;color:#71839b;font-weight:700;letter-spacing:1.4px;padding:15px 11px 8px}
+.nav-btn{width:100%;border:0;background:transparent;color:#9eafc4;text-align:left;padding:11px 12px;border-radius:9px;display:flex;align-items:center;gap:12px;margin:2px 0;font-size:13px;transition:.18s}
+.nav-btn:hover{background:#17263b;color:white}
+.nav-btn.active{background:#1b3558;color:#80b8ff;font-weight:700}
+.nav-icon{width:19px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto}
+.storage{background:#131f31;border:1px solid var(--line);padding:13px;border-radius:11px;margin:10px 2px}
+.storage strong{font-size:12px}
+.storage p{font-size:11px;color:var(--muted);line-height:1.5;margin:7px 0 0}
+.main{flex:1;min-width:0}
+.topbar{height:73px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#0c1422;position:sticky;top:0;z-index:10}
+.top-left,.top-right{display:flex;align-items:center;gap:13px}
+.page-title{font-family:Manrope;font-weight:800;font-size:17px}
+.page-sub{color:var(--muted);font-size:11px;margin-top:3px}
+.airport-select{background:#15243a;border:1px solid #304663;color:#e8f2ff;border-radius:8px;padding:9px 12px;outline:none}
+.clock{font-variant-numeric:tabular-nums;color:#b8c8db;font-size:12px}
+.content{max-width:1500px;margin:auto;padding:28px 30px 60px}
+.page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:23px}
+h1{font:800 25px Manrope;margin:0;letter-spacing:-.8px}
+.subtitle{color:var(--muted);margin-top:7px;font-size:13px}
+.btn{border:1px solid var(--line);background:#18263a;color:#e9f1fb;padding:9px 14px;border-radius:8px;font-weight:600;font-size:12px;transition:.18s}
+.btn:hover{background:#223650;border-color:#45617f}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.btn.primary:hover{background:#2675df}
+.btn.danger{color:#ff9299;border-color:#713c49;background:#301d29}
+.btn.small{padding:6px 10px;font-size:11px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;gap:15px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}
+.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.metric-icon{width:33px;height:33px;background:#1b3455;border-radius:9px;display:grid;place-items:center;color:#80b8ff;font-size:16px}
+.metric-value{font:800 27px Manrope;margin-top:13px;letter-spacing:-1px}
+.metric-note{font-size:11px;color:var(--muted);margin-top:5px}
+.two-col{grid-template-columns:minmax(0,1.45fr) minmax(290px,.85fr)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card-title{font:700 14px Manrope}
+.card-desc{font-size:11px;color:var(--muted);margin-top:4px}
+.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#1c3451;color:#91c3ff;font-weight:700}
+.pill.green{background:#153a32;color:#65d9b2}
+.pill.red{background:#3c202b;color:#ff9aa4}
+.pill.yellow{background:#3b3220;color:#eac879}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:left;color:#8296af;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:700;padding:11px 10px;border-bottom:1px solid var(--line)}
+td{padding:13px 10px;border-bottom:1px solid #1e2c40;font-size:12px;color:#d7e2f0}
+tr:last-child td{border-bottom:0}
+td.muted{color:var(--muted)}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:11px;color:#9aacc2;font-weight:700}
+input,select,textarea{width:100%;background:#0c1625;border:1px solid #2a3c53;border-radius:8px;color:#eaf1f9;padding:11px 12px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:#438ff5;box-shadow:0 0 0 3px #3989f71c}
+input::placeholder,textarea::placeholder{color:#61748c}
+textarea{resize:vertical;min-height:75px}
+.segment{display:flex;background:#0b1524;padding:4px;border:1px solid var(--line);border-radius:9px;gap:4px}
+.segment button{flex:1;border:0;background:transparent;color:var(--muted);padding:9px;border-radius:6px;font-weight:700;font-size:12px}
+.segment button.active{background:#234b7d;color:white}
+.runway-list{display:flex;flex-wrap:wrap;gap:8px}
+.runway{border:1px solid #334b67;background:#13243a;color:#c9d8e9;padding:10px 14px;border-radius:8px;font-weight:700}
+.runway.selected{background:#1c5eae;border-color:#4b9aff;color:white;box-shadow:0 0 0 2px #3989f733}
+.preview{background:#0a1422;border:1px solid #2b4059;border-radius:10px;padding:16px;white-space:pre-wrap;line-height:1.7;font-size:12px;color:#dce9f8;min-height:190px;font-family:'DM Sans',sans-serif}
+.preview-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.section-gap{margin-top:16px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:15px}
+.toolbar input{max-width:280px}
+.toolbar select{width:auto;min-width:130px}
+.notice{padding:12px 14px;border-radius:9px;background:#172b43;border:1px solid #2d4c70;color:#a9cfff;font-size:12px;line-height:1.6;margin-bottom:15px}
+.notice.warning{background:#382d1d;border-color:#6b542b;color:#f0d18d}
+.stat-bar{height:7px;border-radius:10px;background:#1d2d42;overflow:hidden;margin-top:9px}
+.stat-fill{height:100%;background:linear-gradient(90deg,#2873d5,#53a8ff);border-radius:10px}
+.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.modal-backdrop{position:fixed;inset:0;background:#020711bb;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}
+.modal-backdrop.show{display:flex}
+.modal{width:min(520px,100%);background:#111d2e;border:1px solid #344a65;border-radius:15px;padding:22px;box-shadow:0 25px 90px #0009}
+.modal h2{font:800 18px Manrope;margin:0 0 18px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.toast{position:fixed;bottom:22px;right:22px;background:#1b3048;border:1px solid #42658b;color:#eaf4ff;padding:12px 17px;border-radius:9px;z-index:50;box-shadow:0 8px 30px #0007;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.mobile-menu{display:none}
+@media(max-width:1000px){.metrics{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .sidebar{position:fixed;left:-260px;top:0;bottom:0;z-index:20;transition:.22s;box-shadow:15px 0 40px #0007}
+ .sidebar.open{left:0}.mobile-menu{display:inline-block}
+ .topbar{padding:0 15px}.content{padding:20px 14px 45px}
+ .clock{display:none}.airport-select{max-width:125px}
+ .metrics{gap:9px}.metric-value{font-size:23px}
+ .form-grid,.settings-grid{grid-template-columns:1fr}
+ .page-heading{align-items:flex-start;flex-direction:column}
+ .field.full{grid-column:auto}
+}
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="Flight Operations home" data-page="dashboard">
-        <span class="brand-mark">FO</span>
-        <span><strong>FLIGHT OPS</strong><small>CALLOUT MANAGER</small></span>
-      </a>
-      <div class="workspace-label">WORKSPACE</div>
-      <nav class="nav-list" aria-label="Main navigation">
-        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span> Overview</button>
-        <button class="nav-link" data-page="new"><span class="nav-icon">＋</span> New callout</button>
-        <button class="nav-link" data-page="history"><span class="nav-icon">◷</span> Callout history <span class="nav-count" id="navHistoryCount">0</span></button>
-        <button class="nav-link" data-page="airports"><span class="nav-icon">⌖</span> Airports</button>
-        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span> Preferences</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="sidebar-status"><span class="status-dot"></span><span><b>Local workspace</b><small>Your data stays in this browser</small></span></div>
-        <div class="sidebar-version">FLIGHT OPS MANAGER <span>v2.0</span></div>
-      </div>
-    </aside>
-
-    <main class="main-area">
-      <header class="topbar">
-        <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Toggle menu">☰</button>
-        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbTitle">Overview</strong></div>
-        <div class="topbar-actions">
-          <div class="active-airport-control">
-            <span class="live-dot"></span>
-            <label for="activeAirportSelect">ACTIVE AIRPORT</label>
-            <select id="activeAirportSelect" aria-label="Active airport"></select>
-          </div>
-          <button class="avatar" id="topSettings" title="Preferences">FO</button>
-        </div>
-      </header>
-
-      <section class="page active" id="page-dashboard">
-        <div class="page-heading">
-          <div><div class="eyebrow">OPERATIONS CENTER</div><h1>Overview</h1><p class="subheading">Your flight reporting activity at a glance.</p></div>
-          <button class="btn btn-primary" data-go="new"><span>＋</span> Create callout</button>
-        </div>
-        <div class="welcome-strip">
-          <div><span class="welcome-kicker">CURRENT OPERATING STATION</span><h2 id="dashboardAirportName">Toronto Pearson International</h2><p id="dashboardAirportMeta">YYZ · Canada</p></div>
-          <div class="station-code" id="dashboardAirportCode">YYZ</div>
-        </div>
-        <div class="stats-grid">
-          <article class="stat-card"><div class="stat-top"><span>Total callouts</span><span class="stat-icon">▤</span></div><strong id="statTotal">0</strong><small>All saved reports</small></article>
-          <article class="stat-card"><div class="stat-top"><span>Arrivals</span><span class="stat-icon arrival-icon">↓</span></div><strong id="statArrivals">0</strong><small>Inbound movements</small></article>
-          <article class="stat-card"><div class="stat-top"><span>Departures</span><span class="stat-icon departure-icon">↑</span></div><strong id="statDepartures">0</strong><small>Outbound movements</small></article>
-          <article class="stat-card"><div class="stat-top"><span>Saved airports</span><span class="stat-icon">⌖</span></div><strong id="statAirports">1</strong><small>Available stations</small></article>
-        </div>
-        <div class="content-grid">
-          <section class="panel recent-panel">
-            <div class="panel-heading"><div><h3>Recent activity</h3><p>Your latest flight callouts</p></div><button class="text-button" data-go="history">View history →</button></div>
-            <div id="dashboardRecent" class="recent-list"></div>
-          </section>
-          <section class="panel quick-panel">
-            <div class="panel-heading"><div><h3>Quick actions</h3><p>Common operations</p></div></div>
-            <button class="quick-action" data-go="new"><span class="quick-icon">＋</span><span><b>New flight callout</b><small>Report an arrival or departure</small></span><span class="quick-arrow">→</span></button>
-            <button class="quick-action" data-go="airports"><span class="quick-icon">⌖</span><span><b>Manage airports</b><small>Add or change operating stations</small></span><span class="quick-arrow">→</span></button>
-            <button class="quick-action" data-go="settings"><span class="quick-icon">⚙</span><span><b>Customize output</b><small>Adjust your YouTube message format</small></span><span class="quick-arrow">→</span></button>
-          </section>
-        </div>
-      </section>
-
-      <section class="page" id="page-new">
-        <div class="page-heading"><div><div class="eyebrow">FLIGHT REPORTING</div><h1 id="formPageTitle">New callout</h1><p class="subheading">Enter the flight details and generate a ready-to-post report.</p></div><span class="saved-indicator"><span class="status-dot"></span> Auto-saved locally</span></div>
-        <div class="form-layout">
-          <section class="panel form-panel">
-            <div class="form-section-head"><div><span class="section-number">01</span><div><h3>Movement details</h3><p>Choose the movement type and operating station.</p></div></div></div>
-            <div class="movement-switch" role="group" aria-label="Movement type">
-              <button class="movement-option selected" data-movement="arrival"><span>↓</span><b>Arrival</b><small>Inbound flight</small></button>
-              <button class="movement-option" data-movement="departure"><span>↑</span><b>Departure</b><small>Outbound flight</small></button>
-            </div>
-            <div class="field-grid">
-              <div class="field full"><label for="flightAirport">Operating airport <em>Required</em></label><select id="flightAirport"></select><small class="field-help">The selected station is automatically placed in the correct route field.</small></div>
-              <div class="field"><label for="airline">Airline <em>Required</em></label><input id="airline" list="airlineOptions" placeholder="Search airline name or code" autocomplete="off"><datalist id="airlineOptions"></datalist></div>
-              <div class="field"><label for="flightNumber">Flight number <em>Required</em></label><input id="flightNumber" placeholder="e.g. AC123" maxlength="16" autocomplete="off"></div>
-              <div class="field"><label for="aircraft">Aircraft type <em>Required</em></label><input id="aircraft" list="aircraftOptions" placeholder="Search aircraft type" autocomplete="off"><datalist id="aircraftOptions"></datalist></div>
-              <div class="field"><label for="registration">Registration <span>Optional</span></label><input id="registration" placeholder="e.g. C-GABC" maxlength="12" autocomplete="off"></div>
-              <div class="field"><label for="origin">Origin airport <em>Required</em></label><input id="origin" list="airportOptions" placeholder="Airport name or code" autocomplete="off"><datalist id="airportOptions"></datalist></div>
-              <div class="field"><label for="destination">Destination airport <em>Required</em></label><input id="destination" list="airportOptions" placeholder="Airport name or code" autocomplete="off"></div>
-              <div class="field"><label for="runway">Runway <span>Optional</span></label><input id="runway" placeholder="e.g. 06L / 24R" maxlength="8"></div>
-              <div class="field"><label for="flightTime">Time <span>Optional</span></label><input id="flightTime" type="time"></div>
-              <div class="field full"><label for="notes">Additional information <span>Optional</span></label><textarea id="notes" rows="3" placeholder="Weather, spotting notes, special aircraft details..."></textarea></div>
-            </div>
-            <div class="form-actions"><button class="btn btn-secondary" id="clearForm">Clear fields</button><button class="btn btn-primary" id="generateCallout">Generate callout <span>→</span></button></div>
-          </section>
-          <aside class="preview-column">
-            <section class="panel preview-panel">
-              <div class="panel-heading"><div><h3>Live preview</h3><p>Preview of your YouTube chat message</p></div><span class="preview-live">LIVE</span></div>
-              <div class="output-preview" id="outputPreview"><div class="empty-preview"><span>✈</span><b>Your callout will appear here</b><small>Complete the required flight details to generate a report.</small></div></div>
-              <div class="preview-footer"><span id="characterCount">0 characters</span><button class="btn btn-primary btn-copy" id="copyCallout" disabled>▣ Copy message</button></div>
-            </section>
-            <div class="tip-card"><span class="tip-icon">i</span><div><b>Quick tip</b><p>Your active airport is applied automatically. You can still change either route field for connecting or diversion flights.</p></div></div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="page" id="page-history">
-        <div class="page-heading"><div><div class="eyebrow">REPORT ARCHIVE</div><h1>Callout history</h1><p class="subheading">Search, filter and restore previously created reports.</p></div><button class="btn btn-primary" data-go="new">＋ New callout</button></div>
-        <section class="panel history-panel">
-          <div class="history-toolbar"><input id="historySearch" class="search-input" placeholder="Search airline, flight number, aircraft or airport..."><select id="historyMovement"><option value="all">All movements</option><option value="arrival">Arrivals</option><option value="departure">Departures</option></select><select id="historyAirport"><option value="all">All airports</option></select><button class="btn btn-secondary btn-small" id="exportHistory">Export CSV</button></div>
-          <div class="table-wrap"><table><thead><tr><th>Movement</th><th>Flight</th><th>Route</th><th>Aircraft</th><th>Station</th><th>Date / time</th><th></th></tr></thead><tbody id="historyRows"></tbody></table></div>
-          <div class="history-footer"><span id="historyResultCount">0 reports</span><button class="text-button danger-text" id="deleteHistory">Clear all history</button></div>
-        </section>
-      </section>
-
-      <section class="page" id="page-airports">
-        <div class="page-heading"><div><div class="eyebrow">STATION DIRECTORY</div><h1>Airport management</h1><p class="subheading">Create airport profiles and choose your active operating station.</p></div><button class="btn btn-primary" id="addAirport">＋ Add airport</button></div>
-        <div class="airport-layout">
-          <section class="panel airport-list-panel"><div class="panel-heading"><div><h3>Saved airports</h3><p>Manage your operating locations</p></div><span class="count-pill" id="airportCount">0 airports</span></div><div id="airportList" class="airport-list"></div></section>
-          <section class="panel airport-editor"><div class="panel-heading"><div><h3 id="airportEditorTitle">Airport profile</h3><p>Add a station or update its details.</p></div></div>
-            <form id="airportForm">
-              <input type="hidden" id="airportId">
-              <div class="field"><label for="airportCode">Airport code <em>Required</em></label><input id="airportCode" placeholder="e.g. YYZ" maxlength="4" required></div>
-              <div class="field"><label for="airportName">Airport name <em>Required</em></label><input id="airportName" placeholder="Full airport name" required></div>
-              <div class="field"><label for="airportCity">City</label><input id="airportCity" placeholder="e.g. Toronto"></div>
-              <div class="field"><label for="airportCountry">Country</label><input id="airportCountry" placeholder="e.g. Canada"></div>
-              <div class="field"><label for="airportRunways">Runways</label><input id="airportRunways" placeholder="06L/24R, 06R/24L"></div>
-              <div class="field"><label for="airportNotes">Notes</label><textarea id="airportNotes" rows="2" placeholder="Optional station notes"></textarea></div>
-              <label class="checkbox-row"><input type="checkbox" id="airportMakeActive"> Set as active airport</label>
-              <div class="form-actions"><button type="button" class="btn btn-secondary" id="cancelAirportEdit">Cancel</button><button type="submit" class="btn btn-primary">Save airport</button></div>
-            </form>
-          </section>
-        </div>
-      </section>
-
-      <section class="page" id="page-settings">
-        <div class="page-heading"><div><div class="eyebrow">WORKSPACE CONFIGURATION</div><h1>Preferences</h1><p class="subheading">Personalize your reporting format and workspace behavior.</p></div></div>
-        <div class="settings-layout">
-          <section class="panel settings-panel"><div class="panel-heading"><div><h3>Callout formatting</h3><p>Control how generated messages appear.</p></div></div>
-            <div class="field"><label for="arrivalLabel">Arrival heading</label><input id="arrivalLabel" maxlength="30" placeholder="🛬 ARRIVAL"></div>
-            <div class="field"><label for="departureLabel">Departure heading</label><input id="departureLabel" maxlength="30" placeholder="🛫 DEPARTURE"></div>
-            <div class="field"><label for="separatorText">Separator line</label><input id="separatorText" maxlength="50" placeholder="━━━━━━━━━━━━━━━━━━"></div>
-            <div class="field"><label for="customFooter">Custom footer <span>Optional</span></label><input id="customFooter" maxlength="100" placeholder="e.g. Live from Toronto Pearson"></div>
-            <div class="field"><label for="dateFormat">Time display</label><select id="dateFormat"><option value="local">Local time</option><option value="24h">24-hour time</option><option value="12h">12-hour time</option><option value="hidden">Hide time</option></select></div>
-            <div class="settings-actions"><button class="btn btn-primary" id="saveSettings">Save preferences</button><button class="btn btn-secondary" id="resetSettings">Reset defaults</button></div>
-          </section>
-          <section class="panel settings-panel"><div class="panel-heading"><div><h3>Data & workspace</h3><p>Your reports are stored locally in this browser.</p></div></div>
-            <div class="setting-info"><span class="setting-info-icon">▣</span><div><b>Local data storage</b><p>Airport profiles, callouts and preferences are saved on this device. They are not automatically synced to other devices.</p></div></div>
-            <button class="quick-action" id="backupData"><span class="quick-icon">↓</span><span><b>Download workspace backup</b><small>Save airports, reports and preferences as JSON</small></span><span class="quick-arrow">→</span></button>
-            <label class="import-label"><span class="quick-icon">↑</span><span><b>Restore workspace backup</b><small>Import a previously downloaded JSON backup</small></span><input type="file" id="restoreData" accept=".json,application/json"></label>
-            <div class="setting-info warning-info"><span class="setting-info-icon">!</span><div><b>Browser storage reminder</b><p>Clearing browser site data may remove locally saved reports. Download a backup regularly.</p></div></div>
-          </section>
-        </div>
-      </section>
-
-      <footer class="app-footer"><span>FLIGHT OPS MANAGER <b>·</b> Built for flight reporting</span><span>All times and records are managed locally</span></footer>
-    </main>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">✈</div>
+    <div><div class="brand-name">Flight Operations</div><div class="brand-sub">Management Suite</div></div>
   </div>
-  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
-  <dialog id="confirmDialog" class="confirm-dialog"><div class="dialog-icon">!</div><h3 id="confirmTitle">Confirm action</h3><p id="confirmMessage">Are you sure?</p><div class="dialog-actions"><button class="btn btn-secondary" id="confirmCancel">Cancel</button><button class="btn btn-danger" id="confirmAccept">Confirm</button></div></dialog>
-  <script src="./script.js"></script>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-btn active" data-page="overview"><span class="nav-icon">▦</span> Overview</button>
+  <button class="nav-btn" data-page="report"><span class="nav-icon">＋</span> Flight Reporting</button>
+  <button class="nav-btn" data-page="history"><span class="nav-icon">◷</span> Flight History</button>
+  <div class="nav-label">MANAGEMENT</div>
+  <button class="nav-btn" data-page="airports"><span class="nav-icon">⌖</span> Airports & Runways</button>
+  <button class="nav-btn" data-page="airlines"><span class="nav-icon">▤</span> Airlines</button>
+  <button class="nav-btn" data-page="aircraft"><span class="nav-icon">✈</span> Aircraft Database</button>
+  <div class="nav-label">INSIGHTS & SYSTEM</div>
+  <button class="nav-btn" data-page="statistics"><span class="nav-icon">▥</span> Statistics</button>
+  <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span> Settings & Backup</button>
+  <div class="sidebar-bottom">
+    <div class="storage"><strong>LOCAL WORKSPACE</strong><p>Your information is saved in this browser. Export a backup regularly to protect your data.</p></div>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+ <div class="top-left">
+  <button class="btn mobile-menu" id="menuBtn">☰</button>
+  <div><div class="page-title" id="topTitle">Overview</div><div class="page-sub">Flight Operations Manager</div></div>
+ </div>
+ <div class="top-right">
+  <select class="airport-select" id="activeAirport"></select>
+  <div class="clock" id="clock">--:--:--</div>
+ </div>
+</header>
+<div class="content" id="content"></div>
+</main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+ <div class="modal">
+  <h2 id="modalTitle">Add item</h2>
+  <div id="modalBody"></div>
+  <div class="modal-actions">
+   <button class="btn" id="modalCancel">Cancel</button>
+   <button class="btn primary" id="modalSave">Save</button>
+  </div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const KEY='flightOperationsManager_v1';
+const starter={
+ version:1,
+ activeAirport:'YYZ',
+ settings:{dateFormat:'en-CA',timeFormat:'24',defaultMode:'arrival',showRegistration:true,showRunway:true,template:'standard'},
+ airports:[
+  {code:'YYZ',name:'Toronto Pearson International',city:'Toronto',country:'Canada',icao:'CYYZ',runways:['05/23','06L/24R','06R/24L','15L/33R','15R/33L'],favorite:true},
+  {code:'YHZ',name:'Halifax Stanfield International',city:'Halifax',country:'Canada',icao:'CYHZ',runways:['05/23','14/32'],favorite:true},
+  {code:'YVR',name:'Vancouver International',city:'Vancouver',country:'Canada',icao:'CYVR',runways:['08L/26R','08R/26L','12/30'],favorite:false},
+  {code:'YUL',name:'Montréal–Trudeau International',city:'Montreal',country:'Canada',icao:'CYUL',runways:['06L/24R','06R/24L','10/28'],favorite:false},
+  {code:'YYC',name:'Calgary International',city:'Calgary',country:'Canada',icao:'CYYC',runways:['08/26','11/29','17L/35R','17R/35L'],favorite:false},
+  {code:'YOW',name:'Ottawa International',city:'Ottawa',country:'Canada',icao:'CYOW',runways:['04/22','07/25','14/32'],favorite:false}
+ ],
+ airlines:[
+  {name:'Air Canada',iata:'AC',icao:'ACA',country:'Canada'},
+  {name:'WestJet',iata:'WS',icao:'WJA',country:'Canada'},
+  {name:'Porter Airlines',iata:'PD',icao:'POE',country:'Canada'},
+  {name:'Air Transat',iata:'TS',icao:'TSC',country:'Canada'},
+  {name:'Flair Airlines',iata:'F8',icao:'FLE',country:'Canada'},
+  {name:'United Airlines',iata:'UA',icao:'UAL',country:'United States'},
+  {name:'American Airlines',iata:'AA',icao:'AAL',country:'United States'},
+  {name:'Delta Air Lines',iata:'DL',icao:'DAL',country:'United States'},
+  {name:'Lufthansa',iata:'LH',icao:'DLH',country:'Germany'},
+  {name:'British Airways',iata:'BA',icao:'BAW',country:'United Kingdom'}
+ ],
+ aircraft:[
+  {name:'Boeing 737-700',manufacturer:'Boeing',category:'Narrowbody'},
+  {name:'Boeing 737-800',manufacturer:'Boeing',category:'Narrowbody'},
+  {name:'Boeing 737 MAX 8',manufacturer:'Boeing',category:'Narrowbody'},
+  {name:'Boeing 737 MAX 9',manufacturer:'Boeing',category:'Narrowbody'},
+  {name:'Boeing 757-200',manufacturer:'Boeing',category:'Narrowbody'},
+  {name:'Boeing 767-300',manufacturer:'Boeing',category:'Widebody'},
+  {name:'Boeing 777-300ER',manufacturer:'Boeing',category:'Widebody'},
+  {name:'Boeing 787-9',manufacturer:'Boeing',category:'Widebody'},
+  {name:'Airbus A220-300',manufacturer:'Airbus',category:'Narrowbody'},
+  {name:'Airbus A319',manufacturer:'Airbus',category:'Narrowbody'},
+  {name:'Airbus A320',manufacturer:'Airbus',category:'Narrowbody'},
+  {name:'Airbus A321',manufacturer:'Airbus',category:'Narrowbody'},
+  {name:'Airbus A321neo',manufacturer:'Airbus',category:'Narrowbody'},
+  {name:'Airbus A330-300',manufacturer:'Airbus',category:'Widebody'},
+  {name:'Airbus A350-900',manufacturer:'Airbus',category:'Widebody'},
+  {name:'Embraer E175',manufacturer:'Embraer',category:'Regional'},
+  {name:'Embraer E195-E2',manufacturer:'Embraer',category:'Regional'},
+  {name:'De Havilland Dash 8 Q400',manufacturer:'De Havilland',category:'Regional'},
+  {name:'ATR 72-600',manufacturer:'ATR',category:'Regional'},
+  {name:'Cessna 172',manufacturer:'Cessna',category:'General Aviation'},
+  {name:'Pilatus PC-12',manufacturer:'Pilatus',category:'General Aviation'}
+ ],
+ flights:[],templates:[]
+};
+let db=load();
+let page='overview',mode=db.settings.defaultMode||'arrival',selectedRunway='',editingFlight=null,modalAction=null;
+
+function load(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  if(saved&&saved.version===1)return {...starter,...saved,settings:{...starter.settings,...saved.settings}};
+ }catch(e){}
+ return structuredClone(starter);
+}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));}
+function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function active(){return db.airports.find(a=>a.code===db.activeAirport)||db.airports[0];}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+function fmtDate(v){return new Date(v).toLocaleString();}
+function setPage(p){
+ page=p;document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+ document.getElementById('topTitle').textContent=({overview:'Overview',report:'Flight Reporting',history:'Flight History',airports:'Airports & Runways',airlines:'Airlines',aircraft:'Aircraft Database',statistics:'Statistics',settings:'Settings & Backup'})[p];
+ document.getElementById('sidebar').classList.remove('open');render();
+}
+function updateAirportSelect(){
+ const s=document.getElementById('activeAirport');
+ s.innerHTML=db.airports.map(a=>`<option value="${esc(a.code)}">${esc(a.code)} · ${esc(a.city)}</option>`).join('');
+ s.value=db.activeAirport;
+}
+function render(){updateAirportSelect();({overview:overview,report:reportPage,history:historyPage,airports:airportsPage,airlines:airlinesPage,aircraft:aircraftPage,statistics:statisticsPage,settings:settingsPage})[page]();}
+function heading(title,sub,actions=''){return `<div class="page-heading"><div><h1>${title}</h1><div class="subtitle">${sub}</div></div><div class="btn-row">${actions}</div></div>`;}
+function metric(label,value,icon,note){return `<div class="card"><div class="metric-top"><span>${label}</span><span class="metric-icon">${icon}</span></div><div class="metric-value">${value}</div><div class="metric-note">${note}</div></div>`;}
+function recentTable(items){
+ if(!items.length)return `<div class="empty">No flights have been recorded yet.</div>`;
+ return `<div class="table-wrap"><table><thead><tr><th>Flight</th><th>Airline</th><th>Aircraft</th><th>Route</th><th>Type</th><th>Time</th></tr></thead><tbody>${items.map(f=>`<tr><td><b>${esc(f.flightNo||'—')}</b></td><td>${esc(f.airline||'—')}</td><td>${esc(f.aircraft||'—')}</td><td>${esc(f.origin||'—')} → ${esc(f.destination||'—')}</td><td><span class="pill ${f.mode==='arrival'?'green':''}">${f.mode==='arrival'?'Arrival':'Departure'}</span></td><td class="muted">${fmtDate(f.time)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function overview(){
+ const fs=db.flights,arr=fs.filter(f=>f.mode==='arrival').length,dep=fs.length-arr;
+ document.getElementById('content').innerHTML=heading('Good day.','Your flight operations at a glance.',`<button class="btn primary" onclick="setPage('report')">＋ Report a flight</button>`)
+ +`<div class="grid metrics">${metric('TOTAL FLIGHTS',fs.length,'✈','All recorded flights')}${metric('ARRIVALS',arr,'↘','Recorded arrivals')}${metric('DEPARTURES',dep,'↗','Recorded departures')}${metric('AIRPORTS',db.airports.length,'⌖','In your airport database')}</div>
+ <div class="grid two-col">
+ <div class="card"><div class="card-head"><div><div class="card-title">Recent flight activity</div><div class="card-desc">Your latest recorded operations</div></div><button class="btn small" onclick="setPage('history')">View history →</button></div>${recentTable(fs.slice().sort((a,b)=>b.time-a.time).slice(0,7))}</div>
+ <div class="card"><div class="card-head"><div><div class="card-title">Active airport</div><div class="card-desc">Current monitoring location</div></div><span class="pill green">Selected</span></div>
+ <div style="font:800 30px Manrope;margin:12px 0 4px">${esc(active()?.code||'—')}</div><div style="color:var(--muted);font-size:12px">${esc(active()?.name||'No airport selected')}</div>
+ <div class="section-gap" style="border-top:1px solid var(--line);padding-top:15px"><div class="metric-top"><span>ICAO CODE</span><b>${esc(active()?.icao||'—')}</b></div><div class="metric-top" style="margin-top:12px"><span>LOCATION</span><b>${esc(active()?.city||'—')}, ${esc(active()?.country||'')}</b></div><div class="metric-top" style="margin-top:12px"><span>RUNWAY ENTRIES</span><b>${active()?.runways.length||0}</b></div></div>
+ <button class="btn" style="width:100%;margin-top:18px" onclick="setPage('airports')">Manage airports & runways</button></div>
+ </div>
+ <div class="card section-gap"><div class="card-head"><div><div class="card-title">Quick actions</div><div class="card-desc">Jump straight into your most-used tools</div></div></div><div class="btn-row"><button class="btn primary" onclick="setPage('report')">＋ New flight report</button><button class="btn" onclick="setPage('airports')">⌖ Manage airports</button><button class="btn" onclick="setPage('history')">◷ Flight history</button><button class="btn" onclick="setPage('settings')">⇩ Backup data</button></div></div>`;
+}
+function reportPage(){
+ const a=active(),editing=editingFlight?db.flights.find(f=>f.id===editingFlight):null;
+ const f=editing||{};
+ const defaultOrigin=mode==='arrival'?'':(a?.code||''),defaultDest=mode==='arrival'?(a?.code||''):'';
+ const runways=(a?.runways||[]).flatMap(pair=>pair.split('/'));
+ if(!runways.includes(selectedRunway))selectedRunway=f.runway||'';
+ const airlineOpts=db.airlines.map(x=>`<option value="${esc(x.name)}">`).join('');
+ const aircraftOpts=db.aircraft.map(x=>`<option value="${esc(x.name)}">`).join('');
+ document.getElementById('content').innerHTML=heading(editing?'Edit flight report':'Flight reporting','Record an arrival or departure and prepare your callout.',`<button class="btn" onclick="clearReport()">Clear form</button>`)
+ +`<div class="grid two-col">
+ <div class="card"><div class="card-head"><div><div class="card-title">Flight details</div><div class="card-desc">Enter the information for this operation</div></div><span class="pill">MANUAL ENTRY</span></div>
+ <div class="segment"><button id="arrivalBtn" class="${mode==='arrival'?'active':''}" onclick="setMode('arrival')">↘ Arrival</button><button id="departureBtn" class="${mode==='departure'?'active':''}" onclick="setMode('departure')">↗ Departure</button></div>
+ <form id="flightForm" class="form-grid section-gap" onsubmit="saveFlight(event)">
+ <div class="field"><label>Airline</label><input id="airline" list="airlineList" placeholder="Start typing an airline..." value="${esc(f.airline||'')}" required><datalist id="airlineList">${airlineOpts}</datalist></div>
+ <div class="field"><label>Flight number</label><input id="flightNo" placeholder="e.g. AC123" value="${esc(f.flightNo||'')}" required></div>
+ <div class="field"><label>Aircraft</label><input id="aircraft" list="aircraftList" placeholder="Search aircraft..." value="${esc(f.aircraft||'')}"><datalist id="aircraftList">${aircraftOpts}</datalist></div>
+ <div class="field"><label>Registration</label><input id="registration" placeholder="e.g. C-GABC" value="${esc(f.registration||'')}"></div>
+ <div class="field"><label>Origin airport</label><input id="origin" list="airportList" placeholder="Airport code or name" value="${esc(f.origin??defaultOrigin)}"><datalist id="airportList">${db.airports.map(x=>`<option value="${esc(x.code)}">${esc(x.name)}</option>`).join('')}</datalist></div>
+ <div class="field"><label>Destination airport</label><input id="destination" list="airportList" placeholder="Airport code or name" value="${esc(f.destination??defaultDest)}"></div>
+ <div class="field full"><label>Runway · ${esc(a?.code||'No airport selected')}</label><div class="runway-list">${runways.length?runways.map(r=>`<button type="button" class="runway ${selectedRunway===r?'selected':''}" onclick="chooseRunway('${esc(r)}')">${esc(r)}</button>`).join(''):'<span class="muted">No runways configured for this airport.</span>'}</div><div class="card-desc">Runway selection is manual. This app does not show live runway usage.</div></div>
+ <div class="field full"><label>Additional notes (optional)</label><textarea id="notes" placeholder="Add any details you want to keep with this report...">${esc(f.notes||'')}</textarea></div>
+ <div class="field full"><div class="btn-row"><button class="btn primary" type="submit">${editing?'Save changes':'Save flight report'}</button><button class="btn" type="button" onclick="copyCallout()">Copy callout</button></div></div>
+ </form></div>
+ <div class="card"><div class="preview-label"><div><div class="card-title">Live callout preview</div><div class="card-desc">Updates as you enter flight details</div></div><span class="pill green">LIVE PREVIEW</span></div><div class="preview" id="calloutPreview">${esc(buildCallout(f))}</div><div class="btn-row section-gap"><button class="btn primary" onclick="copyCallout()">Copy message</button><button class="btn" onclick="toast('Preview refreshed')">Refresh preview</button></div><div class="notice section-gap">Tip: Review the route and runway before posting. Blank optional fields are automatically omitted from the message.</div></div></div>`;
+ document.getElementById('flightForm').addEventListener('input',updatePreview);
+}
+function setMode(m){
+ mode=m;selectedRunway='';editingFlight=null;render();
+}
+function chooseRunway(r){selectedRunway=r;document.querySelectorAll('.runway').forEach(b=>b.classList.toggle('selected',b.textContent===r));updatePreview();}
+function value(id){return document.getElementById(id)?.value.trim()||'';}
+function getForm(){return {mode,airport:db.activeAirport,airline:value('airline'),flightNo:value('flightNo'),aircraft:value('aircraft'),registration:value('registration'),origin:value('origin'),destination:value('destination'),runway:selectedRunway,notes:value('notes')};}
+function buildCallout(f){
+ f=f||{};const arrival=f.mode==='arrival';const title=arrival?'🛬 ARRIVAL':'🛫 DEPARTURE';
+ const lines=[title+(f.airline||f.flightNo?' | '+[f.airline,f.flightNo].filter(Boolean).join(' '):'') ,'━━━━━━━━━━━━━━━━━━'];
+ if(f.aircraft)lines.push('✈️ Aircraft: '+f.aircraft);
+ if(f.registration&&db.settings.showRegistration)lines.push('📝 Registration: '+f.registration);
+ if(f.origin)lines.push('📍 From: '+f.origin);
+ if(f.destination)lines.push('➡️ To: '+f.destination);
+ if(f.runway&&db.settings.showRunway)lines.push('🛫 Runway: '+f.runway);
+ return lines.join('\n');
+}
+function updatePreview(){const p=document.getElementById('calloutPreview');if(p)p.textContent=buildCallout(getForm());}
+async function copyCallout(){
+ const text=buildCallout(getForm());
+ try{await navigator.clipboard.writeText(text);toast('Callout copied to clipboard');}
+ catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Callout copied');}
+}
+function clearReport(){editingFlight=null;selectedRunway='';render();}
+function saveFlight(e){
+ e.preventDefault();const f=getForm();
+ if(!f.airline||!f.flightNo){toast('Enter an airline and flight number');return;}
+ if(!f.origin||!f.destination){toast('Enter both origin and destination');return;}
+ const duplicate=db.flights.find(x=>x.id!==editingFlight&&x.flightNo.toLowerCase()===f.flightNo.toLowerCase()&&x.mode===f.mode&&Math.abs(Date.now()-x.time)<600000);
+ if(duplicate&&!confirm('A similar flight was reported in the last 10 minutes. Save another entry anyway?'))return;
+ if(editingFlight){const old=db.flights.find(x=>x.id===editingFlight);Object.assign(old,f);}
+ else db.flights.push({id:crypto.randomUUID(),...f,time:Date.now()});
+ persist();editingFlight=null;toast('Flight report saved');setPage('history');
+}
+function historyPage(){
+ document.getElementById('content').innerHTML=heading('Flight history','Search, review, edit and export your saved flight reports.',`<button class="btn" onclick="exportCSV()">Export CSV</button>`)
+ +`<div class="card"><div class="toolbar"><input id="historySearch" placeholder="Search flight, airline, aircraft or airport..." oninput="filterHistory()"><select id="historyMode" onchange="filterHistory()"><option value="">All operations</option><option value="arrival">Arrivals</option><option value="departure">Departures</option></select><select id="historyAirport" onchange="filterHistory()"><option value="">All airports</option>${db.airports.map(a=>`<option>${esc(a.code)}</option>`).join('')}</select><select id="historySort" onchange="filterHistory()"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div><div id="historyResults"></div></div>`;
+ filterHistory();
+}
+function filterHistory(){
+ const q=(value('historySearch')||'').toLowerCase(),m=value('historyMode'),a=value('historyAirport'),sort=value('historySort');
+ let fs=db.flights.filter(f=>(!m||f.mode===m)&&(!a||f.airport===a)&&JSON.stringify(f).toLowerCase().includes(q));
+ fs.sort((x,y)=>sort==='old'?x.time-y.time:y.time-x.time);
+ document.getElementById('historyResults').innerHTML=fs.length?`<div class="table-wrap"><table><thead><tr><th>Flight</th><th>Airline</th><th>Aircraft</th><th>Route</th><th>Airport</th><th>Type</th><th>Date</th><th>Actions</th></tr></thead><tbody>${fs.map(f=>`<tr><td><b>${esc(f.flightNo)}</b></td><td>${esc(f.airline)}</td><td>${esc(f.aircraft||'—')}</td><td>${esc(f.origin)} → ${esc(f.destination)}</td><td>${esc(f.airport)}</td><td><span class="pill">${f.mode}</span></td><td>${fmtDate(f.time)}</td><td><div class="btn-row"><button class="btn small" onclick="editFlight('${f.id}')">Edit</button><button class="btn small danger" onclick="deleteFlight('${f.id}')">Delete</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No matching flight reports found.</div>';
+}
+function editFlight(id){const f=db.flights.find(x=>x.id===id);if(!f)return;db.activeAirport=f.airport||db.activeAirport;mode=f.mode;selectedRunway=f.runway||'';editingFlight=id;setPage('report');}
+function deleteFlight(id){if(!confirm('Delete this flight report?'))return;db.flights=db.flights.filter(f=>f.id!==id);persist();filterHistory();toast('Flight deleted');}
+function airportsPage(){
+ document.getElementById('content').innerHTML=heading('Airports & runways','Manage your airports and the runway options available for reporting.',`<button class="btn primary" onclick="addAirport()">＋ Add airport</button>`)
+ +`<div class="notice warning">Runway configurations are editable reference information. Confirm airport runway details independently before relying on them. This app does not provide live runway status.</div><div class="grid two-col"><div class="card"><div class="card-head"><div><div class="card-title">Your airports</div><div class="card-desc">${db.airports.length} saved airports</div></div></div>${db.airports.map(a=>`<div style="padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center"><div><b>${esc(a.code)}</b> <span class="muted">· ${esc(a.city)}</span><div class="card-desc">${esc(a.name)}</div></div><div class="btn-row"><button class="btn small" onclick="selectAirport('${esc(a.code)}')">${db.activeAirport===a.code?'Active':'Select'}</button><button class="btn small" onclick="editAirport('${esc(a.code)}')">Edit</button><button class="btn small danger" onclick="deleteAirport('${esc(a.code)}')">×</button></div></div>`).join('')}</div>
+ <div class="card"><div class="card-head"><div><div class="card-title">Runway configuration</div><div class="card-desc">Manage runway pairs for the active airport</div></div><span class="pill">${esc(active()?.code||'—')}</span></div><div class="runway-list">${(active()?.runways||[]).map(r=>`<span class="runway">${esc(r)} <button style="background:none;border:0;color:#ff9aa4" onclick="removeRunway('${esc(r)}')">×</button></span>`).join('')||'<span class="muted">No runways saved.</span>'}</div><div class="field section-gap"><label>New runway pair or direction</label><input id="newRunway" placeholder="e.g. 05/23"></div><button class="btn primary section-gap" onclick="addRunway()">Add runway</button></div></div>`;
+}
+function selectAirport(code){db.activeAirport=code;persist();render();toast('Active airport changed');}
+function addRunway(){const r=value('newRunway').toUpperCase().replace(/\s/g,'');if(!r)return;if(active().runways.includes(r)){toast('That runway is already listed');return;}active().runways.push(r);persist();render();toast('Runway added');}
+function removeRunway(r){if(!confirm('Remove runway '+r+'?'))return;active().runways=active().runways.filter(x=>x!==r);persist();render();}
+function addAirport(){openModal('Add airport',`<div class="form-grid"><div class="field"><label>IATA code</label><input id="mCode" maxlength="3" placeholder="YHZ"></div><div class="field"><label>ICAO code</label><input id="mIcao" maxlength="4" placeholder="CYHZ"></div><div class="field full"><label>Airport name</label><input id="mName" placeholder="Airport name"></div><div class="field"><label>City</label><input id="mCity"></div><div class="field"><label>Country</label><input id="mCountry" value="Canada"></div></div>`,()=>{const code=value('mCode').toUpperCase();if(!code||db.airports.some(a=>a.code===code)){toast('Enter a unique airport code');return false;}db.airports.push({code,icao:value('mIcao').toUpperCase(),name:value('mName'),city:value('mCity'),country:value('mCountry'),runways:[],favorite:false});persist();render();toast('Airport added');});}
+function editAirport(code){const a=db.airports.find(x=>x.code===code);openModal('Edit airport',`<div class="form-grid"><div class="field"><label>Airport code</label><input id="mCode" value="${esc(a.code)}" disabled></div><div class="field"><label>ICAO</label><input id="mIcao" value="${esc(a.icao)}"></div><div class="field full"><label>Name</label><input id="mName" value="${esc(a.name)}"></div><div class="field"><label>City</label><input id="mCity" value="${esc(a.city)}"></div><div class="field"><label>Country</label><input id="mCountry" value="${esc(a.country)}"></div></div>`,()=>{Object.assign(a,{icao:value('mIcao'),name:value('mName'),city:value('mCity'),country:value('mCountry')});persist();render();toast('Airport updated');});}
+function deleteAirport(code){if(db.airports.length===1){toast('Keep at least one airport');return;}if(!confirm('Delete '+code+' from your airport list? Existing flight history will remain.'))return;db.airports=db.airports.filter(a=>a.code!==code);if(db.activeAirport===code)db.activeAirport=db.airports[0].code;persist();render();}
+function airlinesPage(){
+ document.getElementById('content').innerHTML=heading('Airline database','Your saved airline directory. Add airlines as needed.',`<button class="btn primary" onclick="addAirline()">＋ Add airline</button>`)
+ +`<div class="card"><div class="toolbar"><input id="airlineSearch" placeholder="Search airlines..." oninput="filterDirectory('airlines')"></div><div id="directoryResults"></div></div>`;filterDirectory('airlines');
+}
+function aircraftPage(){
+ document.getElementById('content').innerHTML=heading('Aircraft database','Manage aircraft types for quick flight reporting.',`<button class="btn primary" onclick="addAircraft()">＋ Add aircraft</button>`)
+ +`<div class="card"><div class="toolbar"><input id="aircraftSearch" placeholder="Search aircraft..." oninput="filterDirectory('aircraft')"></div><div id="directoryResults"></div></div>`;filterDirectory('aircraft');
+}
+function filterDirectory(type){
+ const el=document.getElementById('directoryResults');if(!el)return;
+ const q=(document.getElementById(type==='airlines'?'airlineSearch':'aircraftSearch')?.value||'').toLowerCase();
+ const data=(type==='airlines'?db.airlines:db.aircraft).filter(x=>JSON.stringify(x).toLowerCase().includes(q));
+ el.innerHTML=data.length?`<div class="table-wrap"><table><thead><tr>${type==='airlines'?'<th>Airline</th><th>IATA</th><th>ICAO</th><th>Country</th>':'<th>Aircraft model</th><th>Manufacturer</th><th>Category</th>'}<th>Actions</th></tr></thead><tbody>${data.map(x=>`<tr>${type==='airlines'?`<td><b>${esc(x.name)}</b></td><td>${esc(x.iata)}</td><td>${esc(x.icao)}</td><td>${esc(x.country)}</td>`:`<td><b>${esc(x.name)}</b></td><td>${esc(x.manufacturer)}</td><td>${esc(x.category)}</td>`}<td><button class="btn small danger" onclick="deleteDirectory('${type}','${esc(x.name)}')">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No matching entries.</div>';
+}
+function addAirline(){openModal('Add airline',`<div class="form-grid"><div class="field full"><label>Airline name</label><input id="mName"></div><div class="field"><label>IATA code</label><input id="mIata" maxlength="2"></div><div class="field"><label>ICAO code</label><input id="mIcao" maxlength="3"></div><div class="field full"><label>Country</label><input id="mCountry"></div></div>`,()=>{const name=value('mName');if(!name)return false;db.airlines.push({name,iata:value('mIata'),icao:value('mIcao'),country:value('mCountry')});persist();render();toast('Airline added');});}
+function addAircraft(){openModal('Add aircraft',`<div class="form-grid"><div class="field full"><label>Aircraft model</label><input id="mName" placeholder="e.g. Airbus A220-300"></div><div class="field"><label>Manufacturer</label><input id="mManufacturer"></div><div class="field"><label>Category</label><select id="mCategory"><option>Narrowbody</option><option>Widebody</option><option>Regional</option><option>General Aviation</option><option>Cargo</option><option>Other</option></select></div></div>`,()=>{const name=value('mName');if(!name)return false;db.aircraft.push({name,manufacturer:value('mManufacturer'),category:value('mCategory')});persist();render();toast('Aircraft added');});}
+function deleteDirectory(type,name){if(!confirm('Remove '+name+'?'))return;const key=type==='airlines'?'airlines':'aircraft';db[key]=db[key].filter(x=>x.name!==name);persist();render();toast('Entry removed');}
+function statisticsPage(){
+ const total=db.flights.length,arr=db.flights.filter(f=>f.mode==='arrival').length,dep=total-arr;
+ const top=(key)=>{const counts={};db.flights.forEach(f=>{if(f[key])counts[f[key]]=(counts[f[key]]||0)+1;});return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5);};
+ const bars=(items)=>items.length?items.map(([n,v])=>`<div style="margin:15px 0"><div class="metric-top"><span>${esc(n)}</span><b>${v}</b></div><div class="stat-bar"><div class="stat-fill" style="width:${Math.max(4,v/Math.max(...items.map(x=>x[1]))*100)}%"></div></div></div>`).join(''):'<div class="empty">No data available yet.</div>';
+ document.getElementById('content').innerHTML=heading('Statistics & insights','Explore your saved flight reporting activity.')
+ +`<div class="grid metrics">${metric('TOTAL REPORTS',total,'✈','All time')}${metric('ARRIVALS',arr,'↘',total?Math.round(arr/total*100)+'% of reports':'No reports yet')}${metric('DEPARTURES',dep,'↗',total?Math.round(dep/total*100)+'% of reports':'No reports yet')}${metric('AIRLINES REPORTED',new Set(db.flights.map(f=>f.airline).filter(Boolean)).size,'▤','Unique airlines')}</div><div class="grid two-col"><div class="card"><div class="card-title">Most reported airlines</div>${bars(top('airline'))}</div><div class="card"><div class="card-title">Most reported aircraft</div>${bars(top('aircraft'))}</div><div class="card"><div class="card-title">Most reported routes · origins</div>${bars(top('origin'))}</div><div class="card"><div class="card-title">Most reported runways</div>${bars(top('runway'))}</div></div>`;
+}
+function settingsPage(){
+ document.getElementById('content').innerHTML=heading('Settings & backup','Configure your workspace and protect your saved information.')
+ +`<div class="grid settings-grid">
+ <div class="card"><div class="card-title">Reporting preferences</div><div class="field section-gap"><label>Default reporting mode</label><select id="sMode"><option value="arrival">Arrival</option><option value="departure">Departure</option></select></div><div class="field section-gap"><label>Date format</label><select id="sDate"><option value="en-CA">YYYY-MM-DD</option><option value="en-US">MM/DD/YYYY</option><option value="en-GB">DD/MM/YYYY</option></select></div><div class="field section-gap"><label>Show registration in callout</label><select id="sReg"><option value="true">Yes</option><option value="false">No</option></select></div><div class="field section-gap"><label>Show runway in callout</label><select id="sRun"><option value="true">Yes</option><option value="false">No</option></select></div><button class="btn primary section-gap" onclick="saveSettings()">Save preferences</button></div>
+ <div class="card"><div class="card-title">Data backup & restore</div><p class="card-desc">Your data is stored in this browser on this device. It does not automatically sync to other devices.</p><div class="btn-row section-gap"><button class="btn primary" onclick="backupJSON()">⇩ Download full backup</button><button class="btn" onclick="document.getElementById('importFile').click()">⇧ Import backup</button><input type="file" id="importFile" accept=".json,application/json" hidden onchange="importJSON(event)"></div><div class="notice section-gap">A backup includes your airports, runway configurations, databases, settings and flight history. Store it somewhere safe.</div><button class="btn danger" onclick="resetData()">Reset all application data</button></div>
+ <div class="card"><div class="card-title">Keyboard shortcuts</div><div class="metric-top section-gap"><span>New flight report</span><b>Alt + N</b></div><div class="metric-top section-gap"><span>Overview</span><b>Alt + 1</b></div><div class="metric-top section-gap"><span>Flight history</span><b>Alt + 2</b></div><div class="metric-top section-gap"><span>Copy callout</span><b>Alt + C</b></div></div>
+ <div class="card"><div class="card-title">About this application</div><div style="font:800 18px Manrope;margin-top:12px">Flight Operations Manager</div><div class="card-desc">Version 1.0 · Personal aviation reporting workspace</div><p class="card-desc section-gap">Designed for manual aircraft arrival and departure reporting, callout creation and personal flight history. It is not an air traffic control system or a live aircraft tracking service.</p></div></div>`;
+ document.getElementById('sMode').value=db.settings.defaultMode;
+ document.getElementById('sDate').value=db.settings.dateFormat;
+ document.getElementById('sReg').value=String(db.settings.showRegistration);
+ document.getElementById('sRun').value=String(db.settings.showRunway);
+}
+function saveSettings(){db.settings.defaultMode=value('sMode');db.settings.dateFormat=value('sDate');db.settings.showRegistration=value('sReg')==='true';db.settings.showRunway=value('sRun')==='true';persist();toast('Preferences saved');}
+function backupJSON(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});download(blob,'flight-operations-backup-'+new Date().toISOString().slice(0,10)+'.json');toast('Backup downloaded');}
+function importJSON(e){
+ const file=e.target.files[0];if(!file)return;const reader=new FileReader();
+ reader.onload=()=>{try{const data=JSON.parse(reader.result);if(data.version!==1||!Array.isArray(data.airports)||!Array.isArray(data.flights))throw Error('Invalid backup format');if(!confirm('Import this backup? It will replace the data currently saved in this browser. Download a backup first if you want to keep the current data.'))return;db={...starter,...data,settings:{...starter.settings,...data.settings}};persist();render();toast('Backup imported successfully');}catch(err){alert('Could not import this file. Please select a valid Flight Operations Manager backup.');}e.target.value='';};
+ reader.readAsText(file);
+}
+function exportCSV(){
+ const rows=[['Date','Type','Airport','Airline','Flight Number','Aircraft','Registration','Origin','Destination','Runway','Notes'],...db.flights.map(f=>[new Date(f.time).toISOString(),f.mode,f.airport,f.airline,f.flightNo,f.aircraft,f.registration,f.origin,f.destination,f.runway,f.notes])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ download(new Blob([csv],{type:'text/csv'}),'flight-history.csv');toast('CSV exported');
+}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+function resetData(){if(!confirm('This permanently clears all saved application data in this browser. Have you downloaded a backup?'))return;if(!confirm('Are you absolutely sure?'))return;db=structuredClone(starter);persist();setPage('overview');toast('Application data reset');}
+function openModal(title,body,action){modalAction=action;document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modalBackdrop').classList.add('show');}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show');modalAction=null;}
+document.getElementById('modalCancel').onclick=closeModal;
+document.getElementById('modalSave').onclick=()=>{if(modalAction&&modalAction()===false)return;closeModal();};
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+document.getElementById('activeAirport').addEventListener('change',e=>{db.activeAirport=e.target.value;persist();if(page==='report')render();else updateAirportSelect();});
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.addEventListener('keydown',e=>{
+ if(!e.altKey)return;
+ if(e.key.toLowerCase()==='n'){e.preventDefault();setPage('report');}
+ if(e.key==='1'){e.preventDefault();setPage('overview');}
+ if(e.key==='2'){e.preventDefault();setPage('history');}
+ if(e.key.toLowerCase()==='c'&&page==='report'){e.preventDefault();copyCallout();}
+});
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+tick();setInterval(tick,1000);
+window.setPage=setPage;window.setMode=setMode;window.chooseRunway=chooseRunway;window.clearReport=clearReport;window.copyCallout=copyCallout;window.saveFlight=saveFlight;window.filterHistory=filterHistory;window.editFlight=editFlight;window.deleteFlight=deleteFlight;window.selectAirport=selectAirport;window.addAirport=addAirport;window.editAirport=editAirport;window.deleteAirport=deleteAirport;window.addRunway=addRunway;window.removeRunway=removeRunway;window.addAirline=addAirline;window.addAircraft=addAircraft;window.deleteDirectory=deleteDirectory;window.filterDirectory=filterDirectory;window.exportCSV=exportCSV;window.backupJSON=backupJSON;window.importJSON=importJSON;window.resetData=resetData;window.saveSettings=saveSettings;
+persist();render();
+})();
+</script>
 </body>
 </html>
