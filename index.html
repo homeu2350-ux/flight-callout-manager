@@ -6,169 +6,520 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080f1c">
 <title>Flight Operations Manager</title>
+
 <style>
-:root{--bg:#080f1b;--side:#0b1422;--panel:#101c2c;--panel2:#14243a;--line:#26364c;--text:#edf4ff;--muted:#91a4bd;--blue:#479dff;--cyan:#5bdce5;--green:#4bd4a0;--red:#ff7185;--amber:#f5bd65;--radius:14px;--shadow:0 12px 35px #0003}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,Segoe UI,Arial,sans-serif}body.compact .card{padding:12px}body.compact td{padding:8px}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
+:root{
+--bg:#080f1b;--side:#0b1422;--panel:#101c2c;
+--panel2:#14243a;--line:#26364c;--text:#edf4ff;
+--muted:#91a4bd;--blue:#479dff;--cyan:#5bdce5;
+--green:#4bd4a0;--red:#ff7185;--amber:#f5bd65;
+--radius:14px;--shadow:0 12px 35px #0003
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 .app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
 .sidebar{background:var(--side);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:25px}
-.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.brand-icon{width:39px;height:39px;border-radius:11px;background:linear-gradient(145deg,#258cf6,#5be0e6);display:grid;place-items:center;color:#071522;font-size:21px;font-weight:900}.brand strong{display:block;font-size:14px;letter-spacing:.7px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:4px}
-.nav-label{font-size:9px;letter-spacing:1.7px;color:#657c98;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:4px}.nav button{background:transparent;border:0;color:#9aadc5;text-align:left;padding:11px 12px;border-radius:9px;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#172a43;color:white}.nav button.active{box-shadow:inset 3px 0 var(--blue)}.nav-icon{width:20px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:15px 8px 0;color:var(--muted);font-size:10px;line-height:1.8}
-.main{min-width:0}.topbar{height:76px;background:#0b1422;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:18px;position:sticky;top:0;z-index:10}.page-heading{font-size:16px;font-weight:750}.page-sub{font-size:10px;color:var(--muted);margin-top:4px}.top-right{display:flex;align-items:center;gap:14px}.airport-picker{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:9px 11px;border-radius:9px;max-width:230px}.clock{text-align:right;min-width:115px}.clock strong{font-size:17px;font-variant-numeric:tabular-nums}.clock small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
-.content{padding:26px 28px;max-width:1650px;margin:auto}.page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px}
-h1{font-size:25px;letter-spacing:-.8px;margin:0 0 7px}h2{font-size:18px;margin:0 0 8px}h3{font-size:13px;margin:0}.eyebrow{font-size:9px;color:var(--cyan);letter-spacing:1.8px;font-weight:800;margin-bottom:8px}.sub{font-size:11px;color:var(--muted);line-height:1.6}
-.grid{display:grid;gap:14px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.two{grid-template-columns:1.15fr .85fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}
+.brand-icon{width:39px;height:39px;border-radius:11px;background:linear-gradient(145deg,#258cf6,#5be0e6);display:grid;place-items:center;color:#071522;font-size:21px;font-weight:900}
+.brand strong{display:block;font-size:14px;letter-spacing:.7px}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:4px}
+.nav-label{font-size:9px;letter-spacing:1.7px;color:#657c98;padding:0 12px;margin-bottom:8px}
+.nav{display:grid;gap:4px}
+.nav button{background:transparent;border:0;color:#9aadc5;text-align:left;padding:11px 12px;border-radius:9px;display:flex;align-items:center;gap:12px}
+.nav button:hover,.nav button.active{background:#172a43;color:white}
+.nav button.active{box-shadow:inset 3px 0 var(--blue)}
+.nav-icon{width:20px;text-align:center;font-size:16px}
+.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:15px 8px 0;color:var(--muted);font-size:10px;line-height:1.8}
+.main{min-width:0}
+.topbar{height:76px;background:#0b1422;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:18px;position:sticky;top:0;z-index:10}
+.page-heading{font-size:16px;font-weight:750}
+.page-sub{font-size:10px;color:var(--muted);margin-top:4px}
+.top-right{display:flex;align-items:center;gap:14px}
+.airport-picker{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:9px 11px;border-radius:9px;max-width:230px}
+.clock{text-align:right;min-width:115px}
+.clock strong{font-size:17px;font-variant-numeric:tabular-nums}
+.clock small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.content{padding:26px 28px;max-width:1650px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px}
+h1{font-size:25px;letter-spacing:-.8px;margin:0 0 7px}
+h2{font-size:18px;margin:0 0 8px}
+h3{font-size:13px;margin:0}
+.eyebrow{font-size:9px;color:var(--cyan);letter-spacing:1.8px;font-weight:800;margin-bottom:8px}
+.sub{font-size:11px;color:var(--muted);line-height:1.6}
+.grid{display:grid;gap:14px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
+.two{grid-template-columns:1.15fr .85fr}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0;box-shadow:var(--shadow)}
-.metric-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.metric-icon{height:29px;width:29px;border-radius:9px;background:#1a3452;color:var(--cyan);display:grid;place-items:center}.metric-value{font-size:28px;font-weight:800;letter-spacing:-1px;margin:14px 0 4px}.metric-note{font-size:9px;color:var(--muted)}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section-head span{font-size:9px;color:var(--muted);letter-spacing:.8px}
-.btn{border:1px solid var(--line);background:#17273c;color:var(--text);padding:9px 13px;border-radius:9px;font-size:11px;font-weight:700;transition:.2s}.btn:hover{border-color:var(--blue);background:#1c3653}.btn.primary{background:var(--blue);border-color:var(--blue);color:#071522}.btn.primary:hover{background:#70b5ff}.btn.danger{color:var(--red)}.btn.success{color:var(--green)}.btn.small{padding:6px 9px;font-size:10px}.btn-row{display:flex;gap:7px;flex-wrap:wrap}
-.mode-switch{display:flex;gap:4px;background:#091422;padding:4px;border:1px solid var(--line);border-radius:10px;width:max-content}.mode-switch button{background:transparent;border:0;color:var(--muted);padding:9px 15px;border-radius:7px;font-size:11px;font-weight:750}.mode-switch button.active{background:#1c4167;color:white}
-.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field.full{grid-column:1/-1}label{display:block;font-size:10px;color:#b4c4d8;font-weight:700;margin-bottom:6px}
-input,select,textarea{width:100%;min-width:0;background:#091422;color:var(--text);border:1px solid #2a3d56;border-radius:8px;padding:11px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #479dff18}input::placeholder,textarea::placeholder{color:#637892}textarea{resize:vertical;min-height:70px}
-.hint{font-size:9px;color:var(--muted);line-height:1.6;margin-top:6px}.runways{display:flex;gap:7px;flex-wrap:wrap}.runway{background:#0a1726;color:#b6c9df;border:1px solid #344963;padding:8px 12px;border-radius:8px;font-size:11px}.runway.selected{background:#17436c;border-color:var(--blue);color:white}
+.metric-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.metric-icon{height:29px;width:29px;border-radius:9px;background:#1a3452;color:var(--cyan);display:grid;place-items:center}
+.metric-value{font-size:28px;font-weight:800;letter-spacing:-1px;margin:14px 0 4px}
+.metric-note{font-size:9px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.section-head span{font-size:9px;color:var(--muted);letter-spacing:.8px}
+.btn{border:1px solid var(--line);background:#17273c;color:var(--text);padding:9px 13px;border-radius:9px;font-size:11px;font-weight:700;transition:.2s}
+.btn:hover{border-color:var(--blue);background:#1c3653}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#071522}
+.btn.primary:hover{background:#70b5ff}
+.btn.danger{color:var(--red)}
+.btn.success{color:var(--green)}
+.btn.small{padding:6px 9px;font-size:10px}
+.btn-row{display:flex;gap:7px;flex-wrap:wrap}
+.mode-switch{display:flex;gap:4px;background:#091422;padding:4px;border:1px solid var(--line);border-radius:10px;width:max-content}
+.mode-switch button{background:transparent;border:0;color:var(--muted);padding:9px 15px;border-radius:7px;font-size:11px;font-weight:750}
+.mode-switch button.active{background:#1c4167;color:white}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:10px;color:#b4c4d8;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;min-width:0;background:#091422;color:var(--text);border:1px solid #2a3d56;border-radius:8px;padding:11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #479dff18}
+input::placeholder,textarea::placeholder{color:#637892}
+textarea{resize:vertical;min-height:70px}
+.hint{font-size:9px;color:var(--muted);line-height:1.6;margin-top:6px}
+.runways{display:flex;gap:7px;flex-wrap:wrap}
+.runway{background:#0a1726;color:#b6c9df;border:1px solid #344963;padding:8px 12px;border-radius:8px;font-size:11px}
+.runway.selected{background:#17436c;border-color:var(--blue);color:white}
 .preview{background:#081321;border:1px solid #263d58;border-radius:10px;padding:15px;white-space:pre-wrap;min-height:170px;line-height:1.8;font:11px/1.8 Consolas,monospace;color:#dceaff}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th{text-align:left;color:#8197b3;font-size:9px;text-transform:uppercase;letter-spacing:1px;padding:10px;border-bottom:1px solid var(--line)}td{padding:11px 10px;border-bottom:1px solid #1e2e43;font-size:11px;vertical-align:middle}tr:last-child td{border:0}
-.muted{color:var(--muted)}.pill{display:inline-block;border-radius:30px;padding:4px 8px;background:#193653;color:#89c4ff;font-size:9px;font-weight:800}.pill.arr{background:#123c34;color:#6fe3b4}.pill.dep{background:#193653;color:#89c4ff}.pill.closed{background:#48202c;color:#ff9aaa}.pill.open{background:#143a31;color:#6fe3b4}
-.activity{display:grid}.activity-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1e2e43}.activity-item:last-child{border:0}.activity-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:none}.activity-item strong{font-size:11px}.activity-item small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.empty{padding:24px;text-align:center;color:var(--muted);font-size:11px}
-.airport-info{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#10243a;border:1px solid #244568;border-radius:10px;padding:13px;margin-bottom:13px}.airport-info strong{font-size:12px}.airport-info small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
-.search-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.search-row input{max-width:390px}.suggestions{position:relative}.suggestion-list{position:absolute;top:3px;left:0;right:0;z-index:8;background:#14243a;border:1px solid #38516e;border-radius:9px;max-height:230px;overflow:auto;box-shadow:var(--shadow)}.suggestion{width:100%;display:block;text-align:left;background:transparent;border:0;color:var(--text);padding:10px;font-size:10px}.suggestion:hover{background:#244364}
-.toast{position:fixed;bottom:20px;right:20px;background:#153d36;border:1px solid #2d8d73;color:#c3f6e2;padding:12px 16px;border-radius:10px;z-index:30;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
-.modal-backdrop{position:fixed;inset:0;background:#0009;z-index:25;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(540px,100%);background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;max-height:90vh;overflow:auto;box-shadow:var(--shadow)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
-.board{display:grid;grid-template-columns:1fr 1fr;gap:14px}.board-col{background:#0c1726;border:1px solid var(--line);border-radius:11px;padding:14px}.board-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.board-title strong{font-size:12px}.board-flight{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 4px;border-bottom:1px solid #22334a}.board-flight:last-child{border:0}.board-flight strong{font-size:11px}.board-flight small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
-.stat-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #22334a;font-size:11px}.stat-line:last-child{border:0}.bar{height:5px;background:#24364e;border-radius:9px;overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;background:var(--blue)}.fav{color:var(--amber);border:0;background:transparent;font-size:17px}
-@media(max-width:950px){.app{grid-template-columns:72px 1fr}.sidebar{padding:17px 8px}.brand{justify-content:center;padding:0}.brand-copy,.nav-label,.nav-text,.side-bottom{display:none}.nav button{justify-content:center}.metrics{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.app{display:block}.sidebar{display:none}.topbar{height:auto;padding:12px;flex-wrap:wrap}.content{padding:16px 12px}.two,.three{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.welcome{align-items:flex-start;flex-direction:column}.top-right{width:100%;justify-content:space-between}.metrics{gap:8px}.card{padding:13px}.metric-value{font-size:24px}.board{grid-template-columns:1fr}}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:580px}
+th{text-align:left;color:#8197b3;font-size:9px;text-transform:uppercase;letter-spacing:1px;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid #1e2e43;font-size:11px;vertical-align:middle}
+tr:last-child td{border:0}
+.muted{color:var(--muted)}
+.pill{display:inline-block;border-radius:30px;padding:4px 8px;background:#193653;color:#89c4ff;font-size:9px;font-weight:800}
+.pill.arr{background:#123c34;color:#6fe3b4}
+.pill.dep{background:#193653;color:#89c4ff}
+.pill.closed{background:#48202c;color:#ff9aaa}
+.pill.open{background:#143a31;color:#6fe3b4}
+.activity{display:grid}
+.activity-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1e2e43}
+.activity-item:last-child{border:0}
+.activity-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:none}
+.activity-item strong{font-size:11px}
+.activity-item small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.empty{padding:24px;text-align:center;color:var(--muted);font-size:11px}
+.airport-info{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#10243a;border:1px solid #244568;border-radius:10px;padding:13px;margin-bottom:13px}
+.airport-info strong{font-size:12px}
+.airport-info small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.search-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.search-row input{max-width:390px}
+.suggestions{position:relative}
+.suggestion-list{position:absolute;top:3px;left:0;right:0;z-index:8;background:#14243a;border:1px solid #38516e;border-radius:9px;max-height:230px;overflow:auto;box-shadow:var(--shadow)}
+.suggestion{width:100%;display:block;text-align:left;background:transparent;border:0;color:var(--text);padding:10px;font-size:10px}
+.suggestion:hover{background:#244364}
+.toast{position:fixed;bottom:20px;right:20px;background:#153d36;border:1px solid #2d8d73;color:#c3f6e2;padding:12px 16px;border-radius:10px;z-index:30;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.board-col{background:#0c1726;border:1px solid var(--line);border-radius:11px;padding:14px}
+.board-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.board-title strong{font-size:12px}
+.board-flight{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 4px;border-bottom:1px solid #22334a}
+.board-flight:last-child{border:0}
+.board-flight strong{font-size:11px}
+.board-flight small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.stat-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #22334a;font-size:11px}
+.stat-line:last-child{border:0}
+.bar{height:5px;background:#24364e;border-radius:9px;overflow:hidden;margin-top:6px}
+.bar span{display:block;height:100%;background:var(--blue)}
+.fav{color:var(--amber);border:0;background:transparent;font-size:17px}
+
+/* NEW: CHECKLIST */
+.check-group{margin-top:14px;padding:15px;background:#0c1726;border:1px solid var(--line);border-radius:11px}
+.check-group h3{margin-bottom:10px;color:var(--cyan)}
+.check-item{display:flex;align-items:flex-start;gap:11px;padding:12px 4px;border-bottom:1px solid #22334a;cursor:pointer}
+.check-item:last-child{border:0}
+.check-item input{width:17px;height:17px;min-width:17px;margin:0;accent-color:var(--green)}
+.check-item span{font-size:11px;line-height:1.5}
+.check-item small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.check-item.done span{text-decoration:line-through;color:#71869e}
+.checklist-progress{display:flex;align-items:center;gap:13px;margin:16px 0}
+.progress-track{height:9px;flex:1;background:#24364e;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#479dff,#5bdce5);transition:width .25s}
+.progress-count{font-size:12px;font-weight:800;white-space:nowrap}
+.readiness{padding:15px;border:1px solid var(--line);border-radius:10px;background:#0b1827;margin-top:14px}
+.readiness strong{font-size:13px}
+.readiness p{font-size:10px;color:var(--muted);line-height:1.6}
+
+/* NEW: HELP CENTRE */
+.help-search{position:relative;margin:16px 0}
+.help-search input{padding:15px 15px 15px 43px;font-size:12px}
+.help-search:before{content:"⌕";position:absolute;left:15px;top:9px;font-size:23px;color:var(--cyan)}
+.help-category{padding:13px;background:#0c1726;border:1px solid var(--line);border-radius:10px;margin-bottom:9px}
+.help-category h3{color:var(--cyan);margin-bottom:10px}
+.help-article{border-top:1px solid #22334a;padding:11px 0}
+.help-question{width:100%;text-align:left;background:transparent;border:0;color:var(--text);display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:700;padding:3px 0}
+.help-question:hover{color:var(--cyan)}
+.help-answer{display:none;color:#a8bad0;font-size:10px;line-height:1.8;padding:10px 5px 2px}
+.help-article.open .help-answer{display:block}
+.help-answer strong{color:#eaf4ff}
+.help-answer code{background:#182a40;padding:2px 5px;border-radius:4px;color:#8fc6ff}
+.help-shortcut{display:inline-block;background:#1b3049;border:1px solid #344963;border-radius:5px;padding:4px 7px;margin:3px;font-size:9px}
+.help-result{font-size:10px;color:var(--muted);padding:8px 0}
+@media(max-width:950px){
+.app{grid-template-columns:72px 1fr}
+.sidebar{padding:17px 8px}
+.brand{justify-content:center;padding:0}
+.brand-copy,.nav-label,.nav-text,.side-bottom{display:none}
+.nav button{justify-content:center}
+.metrics{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+.app{display:block}
+.sidebar{display:none}
+.topbar{height:auto;padding:12px;flex-wrap:wrap}
+.content{padding:16px 12px}
+.two,.three{grid-template-columns:1fr}
+.field-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.welcome{align-items:flex-start;flex-direction:column}
+.top-right{width:100%;justify-content:space-between}
+.metrics{gap:8px}
+.card{padding:13px}
+.metric-value{font-size:24px}
+.board{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><div class="brand-icon">F</div><div class="brand-copy"><strong>FLIGHT OPS</strong><small>OPERATIONS MANAGER</small></div></div>
- <div><div class="nav-label">WORKSPACE</div><nav class="nav">
- <button class="active" data-page="dashboard"><span class="nav-icon">▦</span><span class="nav-text">Overview</span></button>
- <button data-page="report"><span class="nav-icon">＋</span><span class="nav-text">Flight Reporting</span></button>
- <button data-page="operations"><span class="nav-icon">⇅</span><span class="nav-text">Live Operations</span></button>
- <button data-page="history"><span class="nav-icon">◷</span><span class="nav-text">Flight History</span></button>
- <button data-page="sessions"><span class="nav-icon">◉</span><span class="nav-text">Sessions</span></button>
- </nav></div>
- <div><div class="nav-label">MANAGEMENT</div><nav class="nav">
- <button data-page="airports"><span class="nav-icon">⌖</span><span class="nav-text">Airports & Runways</span></button>
- <button data-page="databases"><span class="nav-icon">▤</span><span class="nav-text">Airlines & Aircraft</span></button>
- <button data-page="templates"><span class="nav-icon">▧</span><span class="nav-text">Callout Templates</span></button>
- <button data-page="statistics"><span class="nav-icon">⌁</span><span class="nav-text">Statistics</span></button>
- <button data-page="settings"><span class="nav-icon">⚙</span><span class="nav-text">Settings & Backup</span></button>
- </nav></div>
- <div class="side-bottom">FLIGHT OPERATIONS MANAGER<br>Personal aviation workspace<br>Operations Edition</div>
+<div class="brand">
+<div class="brand-icon">F</div>
+<div class="brand-copy"><strong>FLIGHT OPS</strong><small>OPERATIONS MANAGER</small></div>
+</div>
+
+<div>
+<div class="nav-label">WORKSPACE</div>
+<nav class="nav">
+<button class="active" data-page="dashboard"><span class="nav-icon">▦</span><span class="nav-text">Overview</span></button>
+<button data-page="report"><span class="nav-icon">＋</span><span class="nav-text">Flight Reporting</span></button>
+<button data-page="operations"><span class="nav-icon">⇅</span><span class="nav-text">Live Operations</span></button>
+<button data-page="history"><span class="nav-icon">◷</span><span class="nav-text">Flight History</span></button>
+<button data-page="sessions"><span class="nav-icon">◉</span><span class="nav-text">Sessions</span></button>
+</nav>
+</div>
+
+<div>
+<div class="nav-label">MANAGEMENT</div>
+<nav class="nav">
+<button data-page="airports"><span class="nav-icon">⌖</span><span class="nav-text">Airports & Runways</span></button>
+<button data-page="databases"><span class="nav-icon">▤</span><span class="nav-text">Airlines & Aircraft</span></button>
+<button data-page="templates"><span class="nav-icon">▧</span><span class="nav-text">Callout Templates</span></button>
+<button data-page="statistics"><span class="nav-icon">⌁</span><span class="nav-text">Statistics</span></button>
+<button data-page="checklist"><span class="nav-icon">☑</span><span class="nav-text">Pre-Livestream Checklist</span></button>
+<button data-page="help"><span class="nav-icon">?</span><span class="nav-text">Help Centre & Guide</span></button>
+<button data-page="settings"><span class="nav-icon">⚙</span><span class="nav-text">Settings & Backup</span></button>
+</nav>
+</div>
+
+<div class="side-bottom">FLIGHT OPERATIONS MANAGER<br>Personal aviation workspace<br>Operations Edition</div>
 </aside>
+
 <main class="main">
 <header class="topbar">
- <div><div class="page-heading" id="pageTitle">Operations Overview</div><div class="page-sub">Your aviation reporting workspace</div></div>
- <div class="top-right"><select class="airport-picker" id="activeAirport" aria-label="Active airport"></select><div class="clock"><strong id="clockTime">--:--:--</strong><small id="clockDate">Airport local time</small></div></div>
+<div>
+<div class="page-heading" id="pageTitle">Operations Overview</div>
+<div class="page-sub">Your aviation reporting workspace</div>
+</div>
+<div class="top-right">
+<select class="airport-picker" id="activeAirport" aria-label="Active airport"></select>
+<div class="clock"><strong id="clockTime">--:--:--</strong><small id="clockDate">Airport local time</small></div>
+</div>
 </header>
+
 <div class="content">
+
+<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
- <div class="welcome"><div><div class="eyebrow">OPERATIONS CENTRE / OVERVIEW</div><h1>Operations overview</h1><div class="sub">Your flight reporting activity, all in one place.</div></div><button class="btn primary" onclick="newReport('Arrival')">＋ New flight report</button></div>
- <div class="grid metrics">
-  <div class="card"><div class="metric-top">Total reports <span class="metric-icon">✈</span></div><div class="metric-value" id="totalMetric">0</div><div class="metric-note">All saved flight reports</div></div>
-  <div class="card"><div class="metric-top">Arrivals <span class="metric-icon">↓</span></div><div class="metric-value" id="arrivalMetric">0</div><div class="metric-note">Recorded inbound flights</div></div>
-  <div class="card"><div class="metric-top">Departures <span class="metric-icon">↑</span></div><div class="metric-value" id="departureMetric">0</div><div class="metric-note">Recorded outbound flights</div></div>
-  <div class="card"><div class="metric-top">Saved airports <span class="metric-icon">⌖</span></div><div class="metric-value" id="airportMetric">0</div><div class="metric-note">Your airport directory</div></div>
- </div>
- <div class="grid two">
-  <div class="card"><div class="section-head"><h3>Recent flight activity</h3><button class="btn small" onclick="go('history')">View history →</button></div><div id="recentActivity" class="activity"></div></div>
-  <div class="card"><div class="section-head"><h3>Active airport</h3><span>LOCAL INFORMATION</span></div><div class="airport-info"><div><strong id="dashAirportName">Toronto Pearson</strong><small id="dashAirportCode">YYZ · Canada</small></div><span class="pill">ACTIVE</span></div><div class="section-head"><h3>Quick actions</h3></div><div class="btn-row"><button class="btn primary" onclick="newReport('Arrival')">＋ Arrival</button><button class="btn" onclick="newReport('Departure')">＋ Departure</button><button class="btn" onclick="go('operations')">Operations board</button></div><div class="hint" id="sessionStatus">No active reporting session.</div></div>
- </div>
- <div class="card" style="margin-top:14px"><div class="section-head"><h3>Quick airport favourites</h3><button class="btn small" onclick="go('airports')">Manage airports</button></div><div id="favouriteAirports" class="btn-row"></div></div>
+<div class="welcome">
+<div><div class="eyebrow">OPERATIONS CENTRE / OVERVIEW</div><h1>Operations overview</h1><div class="sub">Your flight reporting activity, all in one place.</div></div>
+<button class="btn primary" onclick="newReport('Arrival')">＋ New flight report</button>
+</div>
+<div class="grid metrics">
+<div class="card"><div class="metric-top">Total reports <span class="metric-icon">✈</span></div><div class="metric-value" id="totalMetric">0</div><div class="metric-note">All saved flight reports</div></div>
+<div class="card"><div class="metric-top">Arrivals <span class="metric-icon">↓</span></div><div class="metric-value" id="arrivalMetric">0</div><div class="metric-note">Recorded inbound flights</div></div>
+<div class="card"><div class="metric-top">Departures <span class="metric-icon">↑</span></div><div class="metric-value" id="departureMetric">0</div><div class="metric-note">Recorded outbound flights</div></div>
+<div class="card"><div class="metric-top">Saved airports <span class="metric-icon">⌖</span></div><div class="metric-value" id="airportMetric">0</div><div class="metric-note">Your airport directory</div></div>
+</div>
+<div class="grid two">
+<div class="card"><div class="section-head"><h3>Recent flight activity</h3><button class="btn small" onclick="go('history')">View history →</button></div><div id="recentActivity" class="activity"></div></div>
+<div class="card">
+<div class="section-head"><h3>Active airport</h3><span>LOCAL INFORMATION</span></div>
+<div class="airport-info"><div><strong id="dashAirportName">Toronto Pearson</strong><small id="dashAirportCode">YYZ · Canada</small></div><span class="pill">ACTIVE</span></div>
+<div class="section-head"><h3>Quick actions</h3></div>
+<div class="btn-row"><button class="btn primary" onclick="newReport('Arrival')">＋ Arrival</button><button class="btn" onclick="newReport('Departure')">＋ Departure</button><button class="btn" onclick="go('operations')">Operations board</button></div>
+<div class="hint" id="sessionStatus">No active reporting session.</div>
+</div>
+</div>
+<div class="card" style="margin-top:14px">
+<div class="section-head"><h3>Quick airport favourites</h3><button class="btn small" onclick="go('airports')">Manage airports</button></div>
+<div id="favouriteAirports" class="btn-row"></div>
+</div>
+<div class="card" style="margin-top:14px">
+<div class="section-head"><h3>Livestream readiness</h3><span>QUICK STATUS</span></div>
+<div id="dashboardChecklistStatus" class="sub">Your checklist progress will appear here.</div>
+<button class="btn primary" style="margin-top:12px" onclick="go('checklist')">Open pre-livestream checklist →</button>
+</div>
 </section>
 
+<!-- FLIGHT REPORTING -->
 <section class="page" id="report">
- <div class="welcome"><div><div class="eyebrow">FLIGHT REPORTING / MOVEMENT ENTRY</div><h1>Flight report</h1><div class="sub">Create a flight record and a ready-to-copy livestream callout.</div></div></div>
- <div class="card" style="margin-bottom:13px"><div class="section-head"><h3>Movement type</h3><span>STEP 01</span></div><div class="mode-switch"><button id="arrivalMode" class="active" onclick="setMode('Arrival')">↓ Arrival</button><button id="departureMode" onclick="setMode('Departure')">↑ Departure</button></div></div>
- <div class="grid two">
-  <div class="card">
-   <div class="section-head"><h3>Flight information</h3><span>STEP 02 / DETAILS</span></div>
-   <div class="field-grid">
-    <div class="field"><label>Airline</label><input id="airline" list="airlineList" placeholder="Search airline"></div>
-    <div class="field"><label>Flight number</label><input id="flightNumber" placeholder="e.g. AC123"></div>
-    <div class="field"><label>Aircraft model</label><input id="aircraft" list="aircraftList" placeholder="Search aircraft"></div>
-    <div class="field"><label>Registration</label><input id="registration" placeholder="e.g. C-GEGI"></div>
-    <div class="field suggestions"><label id="originLabel">Departure airport / Origin</label><input id="origin" autocomplete="off" placeholder="Search worldwide airports"><div class="suggestion-list" id="originSuggestions" hidden></div></div>
-    <div class="field suggestions"><label id="destinationLabel">Arrival airport / Destination</label><input id="destination" autocomplete="off" placeholder="Search worldwide airports"><div class="suggestion-list" id="destinationSuggestions" hidden></div></div>
-    <div class="field full"><label id="runwayLabel">Landing runway</label><div id="runwayChoices" class="runways"></div><div id="runwayHint" class="hint">Runway choices are specific to the selected airport.</div></div>
-    <div class="field full"><label>Additional notes</label><textarea id="notes" placeholder="Optional information..."></textarea></div>
-   </div>
-   <div class="btn-row" style="margin-top:14px"><button class="btn primary" onclick="saveFlight()">Save flight</button><button class="btn" onclick="saveAndCopy()">Save & Copy</button><button class="btn" onclick="clearForm()">Clear form</button></div>
-   <div class="hint">Draft autosave is enabled. Your unfinished report is kept in this browser.</div>
-  </div>
-  <div class="card">
-   <div class="section-head"><h3>Callout preview</h3><span>STEP 03 / OUTPUT</span></div>
-   <div class="preview" id="preview">Your formatted flight callout will appear here.</div>
-   <div class="btn-row" style="margin-top:11px;align-items:center"><button class="btn primary" onclick="copyCallout()">Copy message</button><select id="templateSelect" style="width:auto;max-width:230px" onchange="selectTemplate(this.value)" aria-label="Callout style"></select></div>
-   <div class="hint">Choose a built-in callout style or one of your saved custom templates. The preview updates as you type.</div>
-  </div>
- </div>
+<div class="welcome"><div><div class="eyebrow">FLIGHT REPORTING / MOVEMENT ENTRY</div><h1>Flight report</h1><div class="sub">Create a flight record and a ready-to-copy livestream callout.</div></div></div>
+<div class="card" style="margin-bottom:13px">
+<div class="section-head"><h3>Movement type</h3><span>STEP 01</span></div>
+<div class="mode-switch"><button id="arrivalMode" class="active" onclick="setMode('Arrival')">↓ Arrival</button><button id="departureMode" onclick="setMode('Departure')">↑ Departure</button></div>
+</div>
+<div class="grid two">
+<div class="card">
+<div class="section-head"><h3>Flight information</h3><span>STEP 02 / DETAILS</span></div>
+<div class="field-grid">
+<div class="field"><label>Airline</label><input id="airline" list="airlineList" placeholder="Search airline"></div>
+<div class="field"><label>Flight number</label><input id="flightNumber" placeholder="e.g. AC123"></div>
+<div class="field"><label>Aircraft model</label><input id="aircraft" list="aircraftList" placeholder="Search aircraft"></div>
+<div class="field"><label>Registration</label><input id="registration" placeholder="e.g. C-GEGI"></div>
+<div class="field suggestions"><label id="originLabel">Departure airport / Origin</label><input id="origin" autocomplete="off" placeholder="Search worldwide airports"><div class="suggestion-list" id="originSuggestions" hidden></div></div>
+<div class="field suggestions"><label id="destinationLabel">Arrival airport / Destination</label><input id="destination" autocomplete="off" placeholder="Search worldwide airports"><div class="suggestion-list" id="destinationSuggestions" hidden></div></div>
+<div class="field full"><label id="runwayLabel">Landing runway</label><div id="runwayChoices" class="runways"></div><div id="runwayHint" class="hint">Runway choices are specific to the selected airport.</div></div>
+<div class="field full"><label>Additional notes</label><textarea id="notes" placeholder="Optional information..."></textarea></div>
+</div>
+<div class="btn-row" style="margin-top:14px"><button class="btn primary" onclick="saveFlight()">Save flight</button><button class="btn" onclick="saveAndCopy()">Save & Copy</button><button class="btn" onclick="clearForm()">Clear form</button></div>
+<div class="hint">Draft autosave is enabled. Your unfinished report is kept in this browser.</div>
+</div>
+<div class="card">
+<div class="section-head"><h3>Callout preview</h3><span>STEP 03 / OUTPUT</span></div>
+<div class="preview" id="preview">Your formatted flight callout will appear here.</div>
+<div class="btn-row" style="margin-top:11px;align-items:center"><button class="btn primary" onclick="copyCallout()">Copy message</button><select id="templateSelect" style="width:auto;max-width:230px" onchange="selectTemplate(this.value)" aria-label="Callout style"></select></div>
+<div class="hint">Choose a built-in callout style or one of your saved custom templates.</div>
+</div>
+</div>
 </section>
 
+<!-- OPERATIONS -->
 <section class="page" id="operations">
- <div class="welcome"><div><div class="eyebrow">AIRPORT WORKSPACE / MANUAL MONITORING</div><h1>Live operations</h1><div class="sub">Your manually reported movements at the selected airport. This is not a live flight-tracking feed.</div></div><button class="btn primary" onclick="newReport('Arrival')">＋ Report movement</button></div>
- <div class="airport-info"><div><strong id="opsAirportName">Active airport</strong><small id="opsAirportMeta">Airport movement board</small></div><span class="pill">MANUAL REPORTING</span></div>
- <div class="board"><div class="board-col"><div class="board-title"><strong>↓ ARRIVALS</strong><span class="pill arr" id="opsArrivalCount">0</span></div><div id="opsArrivals"></div></div><div class="board-col"><div class="board-title"><strong>↑ DEPARTURES</strong><span class="pill dep" id="opsDepartureCount">0</span></div><div id="opsDepartures"></div></div></div>
- <div class="card" style="margin-top:14px"><div class="section-head"><h3>Recent airport activity</h3><span>SELECTED AIRPORT</span></div><div id="opsRecent" class="activity"></div></div>
+<div class="welcome"><div><div class="eyebrow">AIRPORT WORKSPACE / MANUAL MONITORING</div><h1>Live operations</h1><div class="sub">Your manually reported movements at the selected airport. This is not a live flight-tracking feed.</div></div><button class="btn primary" onclick="newReport('Arrival')">＋ Report movement</button></div>
+<div class="airport-info"><div><strong id="opsAirportName">Active airport</strong><small id="opsAirportMeta">Airport movement board</small></div><span class="pill">MANUAL REPORTING</span></div>
+<div class="board">
+<div class="board-col"><div class="board-title"><strong>↓ ARRIVALS</strong><span class="pill arr" id="opsArrivalCount">0</span></div><div id="opsArrivals"></div></div>
+<div class="board-col"><div class="board-title"><strong>↑ DEPARTURES</strong><span class="pill dep" id="opsDepartureCount">0</span></div><div id="opsDepartures"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><div class="section-head"><h3>Recent airport activity</h3><span>SELECTED AIRPORT</span></div><div id="opsRecent" class="activity"></div></div>
 </section>
 
+<!-- HISTORY -->
 <section class="page" id="history">
- <div class="welcome"><div><div class="eyebrow">RECORDS / FLIGHT ACTIVITY</div><h1>Flight history</h1><div class="sub">Search, filter, edit, duplicate and export your reports.</div></div><button class="btn" onclick="exportCSV()">↓ Export CSV</button></div>
- <div class="card"><div class="search-row"><input id="historySearch" placeholder="Search flight, airline, aircraft or airport..." oninput="renderHistory()"><select id="historyFilter" style="max-width:140px" onchange="renderHistory()"><option>All</option><option>Arrival</option><option>Departure</option></select><input type="date" id="historyDate" style="max-width:160px" onchange="renderHistory()"></div><div class="table-wrap"><table><thead><tr><th>Movement</th><th>Flight</th><th>Aircraft</th><th>Route</th><th>Runway</th><th>Recorded</th><th>Actions</th></tr></thead><tbody id="historyRows"></tbody></table></div></div>
+<div class="welcome"><div><div class="eyebrow">RECORDS / FLIGHT ACTIVITY</div><h1>Flight history</h1><div class="sub">Search, filter, edit, duplicate and export your reports.</div></div><button class="btn" onclick="exportCSV()">↓ Export CSV</button></div>
+<div class="card">
+<div class="search-row"><input id="historySearch" placeholder="Search flight, airline, aircraft or airport..." oninput="renderHistory()"><select id="historyFilter" style="max-width:140px" onchange="renderHistory()"><option>All</option><option>Arrival</option><option>Departure</option></select><input type="date" id="historyDate" style="max-width:160px" onchange="renderHistory()"></div>
+<div class="table-wrap"><table><thead><tr><th>Movement</th><th>Flight</th><th>Aircraft</th><th>Route</th><th>Runway</th><th>Recorded</th><th>Actions</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+</div>
 </section>
 
+<!-- SESSIONS -->
 <section class="page" id="sessions">
- <div class="welcome"><div><div class="eyebrow">LIVESTREAM WORKSPACE / SESSION TRACKING</div><h1>Reporting sessions</h1><div class="sub">Organise the flights you report during each livestream.</div></div></div>
- <div class="grid two"><div class="card"><div class="section-head"><h3>Current session</h3><span>SESSION CONTROL</span></div><div id="activeSessionPanel"></div><div class="field" style="margin-top:12px"><label>Session name</label><input id="sessionName" placeholder="e.g. Toronto Pearson — Evening Operations"></div><button class="btn primary" style="margin-top:10px" onclick="startSession()">Start new session</button><button class="btn danger" style="margin-top:10px" onclick="endSession()">End active session</button></div><div class="card"><div class="section-head"><h3>Session history</h3><span>PAST REPORTING</span></div><div id="sessionHistory"></div></div></div>
+<div class="welcome"><div><div class="eyebrow">LIVESTREAM WORKSPACE / SESSION TRACKING</div><h1>Reporting sessions</h1><div class="sub">Organise the flights you report during each livestream.</div></div></div>
+<div class="grid two">
+<div class="card"><div class="section-head"><h3>Current session</h3><span>SESSION CONTROL</span></div><div id="activeSessionPanel"></div><div class="field" style="margin-top:12px"><label>Session name</label><input id="sessionName" placeholder="e.g. Toronto Pearson — Evening Operations"></div><button class="btn primary" style="margin-top:10px" onclick="startSession()">Start new session</button><button class="btn danger" style="margin-top:10px" onclick="endSession()">End active session</button></div>
+<div class="card"><div class="section-head"><h3>Session history</h3><span>PAST REPORTING</span></div><div id="sessionHistory"></div></div>
+</div>
 </section>
 
+<!-- AIRPORTS -->
 <section class="page" id="airports">
- <div class="welcome"><div><div class="eyebrow">AIRPORT DIRECTORY / CONFIGURATION</div><h1>Airports & runways</h1><div class="sub">Search worldwide airports, save favourites and configure runway choices.</div></div></div>
- <div class="grid two">
-  <div class="card"><div class="section-head"><h3>Airport directory</h3><span id="airportLoadStatus">Loading worldwide database</span></div><input id="airportSearch" placeholder="Search name, city, IATA or ICAO..." oninput="renderAirportDirectory()" style="margin-bottom:10px"><div class="table-wrap"><table><thead><tr><th>Airport</th><th>Codes</th><th>Country</th><th>Actions</th></tr></thead><tbody id="airportRows"></tbody></table></div><div class="hint">Worldwide airport data is provided by OurAirports. Search results require an internet connection until saved locally.</div></div>
-  <div class="card"><div class="section-head"><h3>Add a custom airport</h3><span>MANUAL ENTRY</span></div><div class="field-grid">
-   <div class="field full"><label>Airport name</label><input id="customName" placeholder="Airport name"></div><div class="field"><label>IATA code</label><input id="customIata" placeholder="ABC"></div><div class="field"><label>ICAO code</label><input id="customIcao" placeholder="KABC"></div><div class="field full"><label>City / country</label><input id="customLocation" placeholder="City, Country"></div><div class="field full"><label>Time zone (IANA)</label><input id="customTimezone" placeholder="America/Toronto"></div>
-  </div><button class="btn primary" style="margin-top:11px" onclick="addCustomAirport()">Add airport</button><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="section-head"><h3>Active airport runways</h3><span id="runwayAirportTitle"></span></div><div id="manageRunways" class="runways"></div><div class="field" style="margin-top:13px"><label>Add runway direction or pair</label><input id="customRunway" placeholder="e.g. 05/23"></div><button class="btn" style="margin-top:9px" onclick="addRunway()">＋ Add runway</button></div>
- </div>
+<div class="welcome"><div><div class="eyebrow">AIRPORT DIRECTORY / CONFIGURATION</div><h1>Airports & runways</h1><div class="sub">Search worldwide airports, save favourites and configure runway choices.</div></div></div>
+<div class="grid two">
+<div class="card"><div class="section-head"><h3>Airport directory</h3><span id="airportLoadStatus">Loading worldwide database</span></div><input id="airportSearch" placeholder="Search name, city, IATA or ICAO..." oninput="renderAirportDirectory()" style="margin-bottom:10px"><div class="table-wrap"><table><thead><tr><th>Airport</th><th>Codes</th><th>Country</th><th>Actions</th></tr></thead><tbody id="airportRows"></tbody></table></div><div class="hint">Worldwide airport data is provided by OurAirports. Search results require an internet connection until saved locally.</div></div>
+<div class="card">
+<div class="section-head"><h3>Add a custom airport</h3><span>MANUAL ENTRY</span></div>
+<div class="field-grid">
+<div class="field full"><label>Airport name</label><input id="customName" placeholder="Airport name"></div>
+<div class="field"><label>IATA code</label><input id="customIata" placeholder="ABC"></div>
+<div class="field"><label>ICAO code</label><input id="customIcao" placeholder="KABC"></div>
+<div class="field full"><label>City / country</label><input id="customLocation" placeholder="City, Country"></div>
+<div class="field full"><label>Time zone (IANA)</label><input id="customTimezone" placeholder="America/Toronto"></div>
+</div>
+<button class="btn primary" style="margin-top:11px" onclick="addCustomAirport()">Add airport</button>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<div class="section-head"><h3>Active airport runways</h3><span id="runwayAirportTitle"></span></div>
+<div id="manageRunways" class="runways"></div>
+<div class="field" style="margin-top:13px"><label>Add runway direction or pair</label><input id="customRunway" placeholder="e.g. 05/23"></div>
+<button class="btn" style="margin-top:9px" onclick="addRunway()">＋ Add runway</button>
+</div>
+</div>
 </section>
 
+<!-- DATABASES -->
 <section class="page" id="databases">
- <div class="welcome"><div><div class="eyebrow">REFERENCE DATA / SUGGESTIONS</div><h1>Airlines & aircraft</h1><div class="sub">Manage the quick suggestions available in the reporting form.</div></div></div>
- <div class="grid two"><div class="card"><div class="section-head"><h3>Airlines</h3></div><input id="newAirline" placeholder="Add airline name"><button class="btn primary" style="margin-top:9px" onclick="addReference('airlines','newAirline')">Add airline</button><div id="airlineItems" style="margin-top:12px"></div></div><div class="card"><div class="section-head"><h3>Aircraft</h3></div><input id="newAircraft" placeholder="Add aircraft model"><button class="btn primary" style="margin-top:9px" onclick="addReference('aircraft','newAircraft')">Add aircraft</button><div id="aircraftItems" style="margin-top:12px"></div></div></div>
+<div class="welcome"><div><div class="eyebrow">REFERENCE DATA / SUGGESTIONS</div><h1>Airlines & aircraft</h1><div class="sub">Manage the quick suggestions available in the reporting form.</div></div></div>
+<div class="grid two">
+<div class="card"><div class="section-head"><h3>Airlines</h3></div><input id="newAirline" placeholder="Add airline name"><button class="btn primary" style="margin-top:9px" onclick="addReference('airlines','newAirline')">Add airline</button><div id="airlineItems" style="margin-top:12px"></div></div>
+<div class="card"><div class="section-head"><h3>Aircraft</h3></div><input id="newAircraft" placeholder="Add aircraft model"><button class="btn primary" style="margin-top:9px" onclick="addReference('aircraft','newAircraft')">Add aircraft</button><div id="aircraftItems" style="margin-top:12px"></div></div>
+</div>
 </section>
 
+<!-- TEMPLATES -->
 <section class="page" id="templates">
- <div class="welcome"><div><div class="eyebrow">MESSAGE DESIGN / OUTPUT SETTINGS</div><h1>Callout templates</h1><div class="sub">Choose a built-in format or create and reuse your own message styles.</div></div></div>
- <div class="grid two">
-  <div class="card"><div class="section-head"><h3>Custom template editor</h3></div><div class="field"><label>Template name</label><input id="templateName" placeholder="e.g. My YYZ callout"></div><div class="field" style="margin-top:12px"><label>Heading style</label><select id="templateHeading"><option value="emoji">Emoji heading</option><option value="plain">Plain text heading</option></select></div><div class="field" style="margin-top:12px"><label>Separator line</label><input id="templateSeparator" value="━━━━━━━━━━━━━━━━━━━━"></div><div class="field" style="margin-top:12px"><label>Show registration</label><select id="templateRegistration"><option value="yes">Yes</option><option value="no">No</option></select></div><div class="field" style="margin-top:12px"><label>Show runway</label><select id="templateRunway"><option value="yes">Yes</option><option value="no">No</option></select></div><button class="btn primary" style="margin-top:13px" onclick="saveTemplate()">Save custom template</button></div>
-  <div class="card"><div class="section-head"><h3>Saved custom templates</h3></div><div id="templateList"></div><p class="hint">Built-in styles are available on the Flight Reporting page. Your custom templates appear underneath them in the callout dropdown.</p></div>
- </div>
+<div class="welcome"><div><div class="eyebrow">MESSAGE DESIGN / OUTPUT SETTINGS</div><h1>Callout templates</h1><div class="sub">Choose a built-in format or create and reuse your own message styles.</div></div></div>
+<div class="grid two">
+<div class="card">
+<div class="section-head"><h3>Custom template editor</h3></div>
+<div class="field"><label>Template name</label><input id="templateName" placeholder="e.g. My YYZ callout"></div>
+<div class="field" style="margin-top:12px"><label>Heading style</label><select id="templateHeading"><option value="emoji">Emoji heading</option><option value="plain">Plain text heading</option></select></div>
+<div class="field" style="margin-top:12px"><label>Separator line</label><input id="templateSeparator" value="━━━━━━━━━━━━━━━━━━━━"></div>
+<div class="field" style="margin-top:12px"><label>Show registration</label><select id="templateRegistration"><option value="yes">Yes</option><option value="no">No</option></select></div>
+<div class="field" style="margin-top:12px"><label>Show runway</label><select id="templateRunway"><option value="yes">Yes</option><option value="no">No</option></select></div>
+<button class="btn primary" style="margin-top:13px" onclick="saveTemplate()">Save custom template</button>
+</div>
+<div class="card"><div class="section-head"><h3>Saved custom templates</h3></div><div id="templateList"></div><p class="hint">Built-in styles are available on the Flight Reporting page.</p></div>
+</div>
 </section>
 
+<!-- STATISTICS -->
 <section class="page" id="statistics">
- <div class="welcome"><div><div class="eyebrow">ANALYTICS / REPORTING PERFORMANCE</div><h1>Statistics</h1><div class="sub">Insights calculated from your saved flight reports.</div></div><button class="btn" onclick="exportCSV()">↓ Export data</button></div>
- <div class="grid metrics"><div class="card"><div class="metric-top">Total movements</div><div class="metric-value" id="statTotal">0</div></div><div class="card"><div class="metric-top">Arrivals</div><div class="metric-value" id="statArrivals">0</div></div><div class="card"><div class="metric-top">Departures</div><div class="metric-value" id="statDepartures">0</div></div><div class="card"><div class="metric-top">Sessions</div><div class="metric-value" id="statSessions">0</div></div></div>
- <div class="grid two"><div class="card"><div class="section-head"><h3>Most reported airlines</h3></div><div id="airlineStats"></div></div><div class="card"><div class="section-head"><h3>Most reported aircraft</h3></div><div id="aircraftStats"></div></div></div>
- <div class="grid two" style="margin-top:14px"><div class="card"><div class="section-head"><h3>Most reported routes</h3></div><div id="routeStats"></div></div><div class="card"><div class="section-head"><h3>Runway usage</h3></div><div id="runwayStats"></div></div></div>
+<div class="welcome"><div><div class="eyebrow">ANALYTICS / REPORTING PERFORMANCE</div><h1>Statistics</h1><div class="sub">Insights calculated from your saved flight reports.</div></div><button class="btn" onclick="exportCSV()">↓ Export data</button></div>
+<div class="grid metrics">
+<div class="card"><div class="metric-top">Total movements</div><div class="metric-value" id="statTotal">0</div></div>
+<div class="card"><div class="metric-top">Arrivals</div><div class="metric-value" id="statArrivals">0</div></div>
+<div class="card"><div class="metric-top">Departures</div><div class="metric-value" id="statDepartures">0</div></div>
+<div class="card"><div class="metric-top">Sessions</div><div class="metric-value" id="statSessions">0</div></div>
+</div>
+<div class="grid two">
+<div class="card"><div class="section-head"><h3>Most reported airlines</h3></div><div id="airlineStats"></div></div>
+<div class="card"><div class="section-head"><h3>Most reported aircraft</h3></div><div id="aircraftStats"></div></div>
+</div>
+<div class="grid two" style="margin-top:14px">
+<div class="card"><div class="section-head"><h3>Most reported routes</h3></div><div id="routeStats"></div></div>
+<div class="card"><div class="section-head"><h3>Runway usage</h3></div><div id="runwayStats"></div></div>
+</div>
 </section>
 
-<section class="page" id="settings">
- <div class="welcome"><div><div class="eyebrow">PREFERENCES / DATA MANAGEMENT</div><h1>Settings & backup</h1><div class="sub">Personalise your workspace and protect your records.</div></div></div>
- <div class="grid two">
-  <div class="card"><div class="section-head"><h3>Workspace preferences</h3></div><label>Default movement</label><select id="defaultMode"><option>Arrival</option><option>Departure</option></select><label style="margin-top:13px">Clock format</label><select id="clockFormat"><option value="12">12-hour</option><option value="24">24-hour</option></select><label style="margin-top:13px">Display density</label><select id="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select><button class="btn primary" style="margin-top:13px" onclick="saveSettings()">Save preferences</button></div>
-  <div class="card"><div class="section-head"><h3>Backup & restore</h3></div><p class="sub">Download a complete backup of flights, airports, runway settings, sessions, templates and preferences.</p><div class="btn-row"><button class="btn primary" onclick="backupData()">↓ Download backup</button><button class="btn" onclick="$('backupFile').click()">↑ Import backup</button><input type="file" id="backupFile" accept=".json,application/json" hidden onchange="importBackup(event)"></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>Keyboard shortcuts</h3><div class="stat-line"><span>New arrival</span><strong>Alt + A</strong></div><div class="stat-line"><span>New departure</span><strong>Alt + D</strong></div><div class="stat-line"><span>Copy callout</span><strong>Alt + C</strong></div><div class="stat-line"><span>Save flight</span><strong>Alt + S</strong></div><p class="hint">Your information is stored locally in this browser. It does not automatically sync to other devices. Back up regularly.</p><button class="btn danger" onclick="clearAllData()">Clear all saved data</button></div>
- </div>
+<!-- NEW: PRE-LIVESTREAM CHECKLIST -->
+<section class="page" id="checklist">
+<div class="welcome">
+<div>
+<div class="eyebrow">LIVESTREAM PREPARATION / READINESS</div>
+<h1>Pre-Livestream Checklist</h1>
+<div class="sub">Complete these checks before starting your aviation livestream callouts.</div>
+</div>
+<button class="btn" onclick="resetChecklist()">↻ Reset checklist</button>
+</div>
+
+<div class="card">
+<div class="section-head"><h3>Livestream readiness progress</h3><span id="checklistPercent">0% COMPLETE</span></div>
+<div class="checklist-progress">
+<div class="progress-track"><div class="progress-fill" id="checkProgress"></div></div>
+<div class="progress-count" id="checkCount">0 / 0</div>
+</div>
+<div id="checklistGroups"></div>
+<div class="readiness" id="readinessStatus">
+<strong>Waiting for checklist completion</strong>
+<p>Complete your checks to see your readiness status.</p>
+</div>
+</div>
+
+<div class="grid two" style="margin-top:14px">
+<div class="card">
+<div class="section-head"><h3>Important reminders</h3><span>BEFORE GOING LIVE</span></div>
+<div class="activity">
+<div class="activity-item"><span class="activity-dot"></span><div><strong>Verify your airport</strong><small>Make sure the selected airport is the one you are reporting.</small></div></div>
+<div class="activity-item"><span class="activity-dot"></span><div><strong>Check your information</strong><small>Confirm flight numbers, aircraft types and airport codes before announcing.</small></div></div>
+<div class="activity-item"><span class="activity-dot"></span><div><strong>Test copying</strong><small>Make sure your browser allows clipboard access.</small></div></div>
+<div class="activity-item"><span class="activity-dot"></span><div><strong>Keep a backup</strong><small>Export your saved data periodically.</small></div></div>
+</div>
+</div>
+<div class="card">
+<div class="section-head"><h3>Quick access</h3><span>USEFUL PAGES</span></div>
+<div class="btn-row">
+<button class="btn" onclick="go('report')">Flight Reporting</button>
+<button class="btn" onclick="go('airports')">Airport Directory</button>
+<button class="btn" onclick="go('databases')">Airlines & Aircraft</button>
+<button class="btn" onclick="go('sessions')">Sessions</button>
+<button class="btn" onclick="go('settings')">Backup & Settings</button>
+<button class="btn" onclick="go('help')">Help Centre</button>
+</div>
+</div>
+</div>
 </section>
-</div></main></div>
-<datalist id="airlineList"></datalist><datalist id="aircraftList"></datalist>
+
+<!-- NEW: HELP CENTRE -->
+<section class="page" id="help">
+<div class="welcome">
+<div>
+<div class="eyebrow">SUPPORT / KNOWLEDGE BASE</div>
+<h1>Help Centre & Website Guide</h1>
+<div class="sub">Find instructions, explanations and troubleshooting for every part of your Flight Operations Manager.</div>
+</div>
+</div>
+
+<div class="card">
+<div class="section-head"><h3>What do you need help with?</h3><span>SEARCH THE GUIDE</span></div>
+<div class="help-search"><input id="helpSearch" placeholder="Search anything... e.g. add an airport, copy callout, runway..." oninput="searchHelp()"></div>
+<div class="help-result" id="helpResultCount">Browse the topics below or search for a question.</div>
+<div id="helpContent"></div>
+</div>
+
+<div class="grid two" style="margin-top:14px">
+<div class="card">
+<h3>Keyboard shortcuts</h3>
+<div class="stat-line"><span>New arrival</span><strong>Alt + A</strong></div>
+<div class="stat-line"><span>New departure</span><strong>Alt + D</strong></div>
+<div class="stat-line"><span>Copy callout</span><strong>Alt + C</strong></div>
+<div class="stat-line"><span>Save flight</span><strong>Alt + S</strong></div>
+<p class="hint">Shortcuts work when the page is not using the Alt key for another browser function.</p>
+</div>
+<div class="card">
+<h3>Important information</h3>
+<p class="sub">This website is a manual flight reporting tool. It does not automatically detect aircraft, track live flights, verify runway conditions or connect to airport operations systems.</p>
+<p class="sub">Airport directory information comes from OurAirports when an internet connection is available. Always verify important operational information independently.</p>
+<p class="sub">Your saved information is stored in your browser. It does not automatically synchronize between computers or browsers.</p>
+</div>
+</div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+<div class="welcome"><div><div class="eyebrow">PREFERENCES / DATA MANAGEMENT</div><h1>Settings & backup</h1><div class="sub">Personalise your workspace and protect your records.</div></div></div>
+<div class="grid two">
+<div class="card">
+<div class="section-head"><h3>Workspace preferences</h3></div>
+<label>Default movement</label><select id="defaultMode"><option>Arrival</option><option>Departure</option></select>
+<label style="margin-top:13px">Clock format</label><select id="clockFormat"><option value="12">12-hour</option><option value="24">24-hour</option></select>
+<label style="margin-top:13px">Display density</label><select id="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select>
+<button class="btn primary" style="margin-top:13px" onclick="saveSettings()">Save preferences</button>
+</div>
+<div class="card">
+<div class="section-head"><h3>Backup & restore</h3></div>
+<p class="sub">Download a complete backup of flights, airports, runway settings, sessions, templates and preferences.</p>
+<div class="btn-row"><button class="btn primary" onclick="backupData()">↓ Download backup</button><button class="btn" onclick="$('backupFile').click()">↑ Import backup</button><input type="file" id="backupFile" accept=".json,application/json" hidden onchange="importBackup(event)"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3>Keyboard shortcuts</h3>
+<div class="stat-line"><span>New arrival</span><strong>Alt + A</strong></div>
+<div class="stat-line"><span>New departure</span><strong>Alt + D</strong></div>
+<div class="stat-line"><span>Copy callout</span><strong>Alt + C</strong></div>
+<div class="stat-line"><span>Save flight</span><strong>Alt + S</strong></div>
+<p class="hint">Your information is stored locally in this browser. It does not automatically sync to other devices. Back up regularly.</p>
+<button class="btn danger" onclick="clearAllData()">Clear all saved data</button>
+</div>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+
+<datalist id="airlineList"></datalist>
+<datalist id="aircraftList"></datalist>
 <div class="toast" id="toast"></div>
+
 <script>
 const $=id=>document.getElementById(id);
 const KEY='flightOperationsManager_v3';
+const CHECK_KEY='flightOperationsManager_checklist_v1';
+
 const starterAirports=[
 {name:'Toronto Pearson International Airport',iata:'YYZ',icao:'CYYZ',city:'Toronto',country:'Canada',timezone:'America/Toronto',runways:['05/23','06L/24R','06R/24L','15L/33R','15R/33L']},
 {name:'Halifax Stanfield International Airport',iata:'YHZ',icao:'CYHZ',city:'Halifax',country:'Canada',timezone:'America/Halifax',runways:['05/23','14/32']},
@@ -183,13 +534,258 @@ const starterAirports=[
 {name:'Tokyo Haneda Airport',iata:'HND',icao:'RJTT',city:'Tokyo',country:'Japan',timezone:'Asia/Tokyo',runways:['04/22','05/23','16L/34R','16R/34L']},
 {name:'Sydney Kingsford Smith Airport',iata:'SYD',icao:'YSSY',city:'Sydney',country:'Australia',timezone:'Australia/Sydney',runways:['07/25','16L/34R','16R/34L']}
 ];
+
 const defaults={
 airports:starterAirports,active:'YYZ',flights:[],
 airlines:['Air Canada','WestJet','Porter Airlines','Air Transat','United Airlines','American Airlines','Delta Air Lines','British Airways','Lufthansa','Emirates','Qatar Airways','KLM','Air France','Ryanair','easyJet','Qantas','Japan Airlines'],
 aircraft:['Boeing 737-700','Boeing 737-800','Boeing 737 MAX 8','Boeing 737 MAX 9','Boeing 757-200','Boeing 767-300','Boeing 777-300ER','Boeing 787-9','Airbus A220-300','Airbus A319','Airbus A320','Airbus A321','Airbus A321neo','Airbus A330','Airbus A350','Embraer E175','Embraer E195-E2','De Havilland Dash 8 Q400','ATR 72','Cessna 172','Pilatus PC-12'],
 templates:[{id:'standard',name:'Standard callout',heading:'emoji',separator:'━━━━━━━━━━━━━━━━━━━━',registration:'yes',runway:'yes'}],
-sessions:[],activeSession:null,favourites:['YYZ','YHZ'],settings:{mode:'Arrival',clock:'12',density:'comfortable',calloutStyle:'style-standard'}
+sessions:[],activeSession:null,favourites:['YYZ','YHZ'],
+settings:{mode:'Arrival',clock:'12',density:'comfortable',calloutStyle:'style-standard'}
 };
+
+const CHECK_GROUPS=[
+{
+title:'01 · Website & browser preparation',
+items:[
+['browser','Open the website and confirm it loads correctly.','Make sure your published website is accessible.'],
+['internet','Check that your internet connection is working.','The worldwide airport directory requires internet access.'],
+['browser-test','Check that you are using your usual browser.','Use the same browser where your saved flight information is stored.'],
+['zoom','Check the website layout and screen size.','Make sure important controls are visible.']
+]},
+{
+title:'02 · Airport setup',
+items:[
+['airport','Select the correct active airport.','Check the airport selector in the top-right corner.'],
+['airport-name','Verify the airport name and IATA code.','For example, Toronto Pearson (YYZ).'],
+['clock','Check the airport local clock.','Confirm the displayed time zone is correct.'],
+['runway','Check runway choices for your airport.','Open Airports & Runways to inspect or add runway information.'],
+['favourites','Check your favourite airports.','Make sure frequently used airports are easy to access.']
+]},
+{
+title:'03 · Airlines & aircraft database',
+items:[
+['airlines','Check your airline suggestions.','Open Airlines & Aircraft and make sure the airlines you expect are listed.'],
+['aircraft','Check your aircraft suggestions.','Add missing aircraft models before the stream.'],
+['codes','Check airport codes and spelling.','Use the correct IATA or ICAO identifiers.']
+]},
+{
+title:'04 · Flight reporting test',
+items:[
+['arrival-test','Test an arrival report.','Create a test arrival and inspect the preview.'],
+['departure-test','Test a departure report.','Switch to Departure and inspect the preview.'],
+['route-test','Check origin and destination fields.','Confirm the correct airports are being used.'],
+['runway-test','Test selecting a runway.','Make sure the correct runway appears for the destination on arrivals or origin on departures.'],
+['preview-test','Check the callout preview.','Look for spelling mistakes and missing details.'],
+['copy-test','Test the Copy Message button.','Confirm the message can be pasted into a text editor or livestream chat.'],
+['save-test','Check that saving a flight works.','Use a test entry if needed, then remove it from Flight History.']
+]},
+{
+title:'05 · Callout formatting',
+items:[
+['template','Choose your preferred callout template.','Select the style from the Flight Reporting page.'],
+['registration','Check registration display settings.','Confirm your template includes or excludes registration as intended.'],
+['format','Check the separator and heading.','Make sure the message is easy to read in chat.']
+]},
+{
+title:'06 · Livestream session',
+items:[
+['session','Start a new reporting session.','Open Sessions and enter a name for your livestream.'],
+['session-airport','Check the session airport.','Make sure the session is associated with the correct airport.'],
+['session-name','Check the session name.','Use a name that will make it easy to identify later.'],
+['session-test','Confirm the session is active.','The Sessions page should show your current session.']
+]},
+{
+title:'07 · Data protection',
+items:[
+['backup','Download a fresh backup.','Open Settings & Backup and select Download backup.'],
+['storage','Check your browser storage.','Your saved information is stored in this browser, not automatically online.'],
+['history','Check Flight History.','Make sure previous records you need are still available.']
+]},
+{
+title:'08 · Final livestream readiness',
+items:[
+['stream-ready','Make sure your livestream software is ready.','Check your stream setup separately from this website.'],
+['chat-ready','Make sure your livestream chat is accessible.','You should be able to paste callouts into the correct chat.'],
+['final-airport','Confirm your active airport one final time.','Avoid reporting movements for the wrong airport.'],
+['final-check','Complete your final website check.','You are ready to begin reporting when everything is working.']
+]}
+];
+
+let checklistState={};
+try{checklistState=JSON.parse(localStorage.getItem(CHECK_KEY))||{}}catch{checklistState={}}
+
+function saveChecklist(){
+try{localStorage.setItem(CHECK_KEY,JSON.stringify(checklistState))}catch{toast('Could not save checklist progress.')}
+}
+
+function renderChecklist(){
+const total=CHECK_GROUPS.reduce((n,g)=>n+g.items.length,0);
+const completed=Object.values(checklistState).filter(Boolean).length;
+const percent=Math.round(completed/total*100);
+
+$('checkProgress').style.width=percent+'%';
+$('checkCount').textContent=completed+' / '+total;
+$('checklistPercent').textContent=percent+'% COMPLETE';
+
+$('checklistGroups').innerHTML=CHECK_GROUPS.map(group=>`
+<div class="check-group">
+<h3>${esc(group.title)}</h3>
+${group.items.map(item=>`
+<label class="check-item ${checklistState[item[0]]?'done':''}">
+<input type="checkbox" ${checklistState[item[0]]?'checked':''} onchange="toggleChecklist('${item[0]}',this.checked)">
+<span>${esc(item[1])}<small>${esc(item[2])}</small></span>
+</label>`).join('')}
+</div>`).join('');
+
+$('readinessStatus').innerHTML=percent===100?
+'<strong style="color:var(--green)">✓ Checklist completed</strong><p>You have completed all website preparation checks. Remember that this is a preparation checklist, not a guarantee that your livestream or flight information is accurate.</p>':
+`<strong>${percent>=75?'Almost ready':'Preparation in progress'}</strong><p>${completed} of ${total} checks completed. ${total-completed} remaining.</p>`;
+
+$('dashboardChecklistStatus').textContent=completed+' of '+total+' pre-livestream checks completed ('+percent+'%).';
+}
+
+function toggleChecklist(id,checked){
+checklistState[id]=checked;
+saveChecklist();
+renderChecklist();
+}
+
+function resetChecklist(){
+if(!confirm('Reset all pre-livestream checklist items?'))return;
+checklistState={};
+saveChecklist();
+renderChecklist();
+toast('Checklist reset');
+}
+
+/* HELP CENTRE KNOWLEDGE BASE */
+const HELP=[
+{category:'Getting started',articles:[
+['What is Flight Operations Manager?','This website is a personal aviation reporting workspace. It allows you to record arrivals and departures, create formatted callouts, maintain an airport directory and organise livestream sessions. It is a manual reporting tool, not an automatic flight tracker.'],
+['What should I do first?','Start by selecting your active airport in the top-right corner. Then check your airport directory, airline and aircraft suggestions, and callout template. Finally, complete the Pre-Livestream Checklist.'],
+['What does the dashboard show?','The dashboard shows total saved reports, arrivals, departures, saved airports, recent flight activity, the active airport, quick actions and your checklist progress.'],
+['How do I navigate the website?','Use the navigation menu on the left. On smaller screens, the menu may be hidden. You can use the page links available in the website or widen your browser window.']
+]},
+{category:'Flight reporting',articles:[
+['How do I create a new flight report?','Open Flight Reporting. Choose Arrival or Departure. Enter the airline, flight number, aircraft model, registration and both airports. Select a runway if applicable. Inspect the preview, then choose Save flight or Save & Copy.'],
+['How do I switch between arrivals and departures?','At the top of Flight Reporting, use the Arrival and Departure buttons. The form labels and runway label will update to match the selected movement.'],
+['What is the difference between origin and destination?','Origin is where the flight starts. Destination is where it is going. For an arrival, the destination is normally your selected reporting airport. For a departure, the origin is normally your selected reporting airport.'],
+['Do I have to enter a flight number?','Yes. The Save Flight function requires a flight number and both airport fields. Other fields can be left blank if you do not have that information.'],
+['How do I choose a runway?','The runway buttons appear below the airport fields. For an arrival, runway choices are based on the destination. For a departure, they are based on the origin. Click a runway to select it.'],
+['Why is the preview changing?','The preview updates as you type or change the movement type, runway or template. It shows the message that will be copied.'],
+['How do I save and copy at once?','Complete the required fields, then select Save & Copy. The website will attempt to copy the callout and save the report.'],
+['How do I copy only the message?','Select Copy Message beside the preview. You can then paste the message into your livestream chat.'],
+['Can I edit a report before saving?','Yes. Change the fields in Flight Reporting. The preview updates automatically.'],
+['How do I clear the form?','Select Clear form at the bottom of the reporting form. This clears the current report fields. Your saved flight records are not deleted.']
+]},
+{category:'Airports & runways',articles:[
+['How do I change my active airport?','Use the airport dropdown in the top-right corner. Choose the airport you want to report. The dashboard, clock and operations board will update.'],
+['How do I add an airport?','Open Airports & Runways. Complete the Add a custom airport form. Enter an airport name and at least one airport code. Add the city and IANA time zone if available, then select Add airport.'],
+['How do I search for an airport?','Open Airports & Runways and use the search field. You can search by airport name, city, IATA code, ICAO code or country.'],
+['What is an IATA code?','An IATA code is the familiar three-letter airport identifier, such as YYZ for Toronto Pearson.'],
+['What is an ICAO code?','An ICAO code is generally a four-letter airport identifier, such as CYYZ for Toronto Pearson.'],
+['How do I add a runway?','Select the airport you want to edit, enter the runway direction or pair in the Add runway field, such as 05/23, and click Add runway.'],
+['How do I remove a runway?','Open Airports & Runways and click the runway button in the Active airport runways section. The x on the button removes it.'],
+['Why are no runways appearing?','First confirm the correct airport is entered in the relevant field. Check that the airport has runway information saved. You can add a runway manually under Airports & Runways. Some worldwide airport records may not contain runway data.'],
+['How do I favourite an airport?','In the airport directory, click the star beside the airport. Favourite airports appear on the dashboard for quicker access.'],
+['Why is the airport clock wrong?','Check the airport time zone in Airports & Runways. Custom airports require a valid IANA time zone, such as America/Toronto or America/Halifax. Also check the Clock format setting.'],
+['Can I use an airport that is not in the list?','Yes. Add it manually with its name and at least one airport code. You can also type an airport manually into a flight report even if it is not in the suggestion list.']
+]},
+{category:'Airlines & aircraft',articles:[
+['How do I add an airline?','Open Airlines & Aircraft. Enter the airline name in the Airlines box and click Add airline. It will become available as a suggestion in Flight Reporting.'],
+['How do I add an aircraft?','Open Airlines & Aircraft. Enter the aircraft model in the Aircraft box and click Add aircraft.'],
+['How do I remove an airline or aircraft?','Find the item in the list on the Airlines & Aircraft page and click Remove.'],
+['Why is my aircraft not appearing?','Check the spelling and whether it has been added to your aircraft database. You can still type an aircraft name manually into the report field.'],
+['Can I use different aircraft naming formats?','Yes. You can add the exact aircraft names you prefer, such as Boeing 737-800 or Airbus A220-300.']
+]},
+{category:'Callout templates',articles:[
+['How do I change the callout style?','Open Flight Reporting and use the dropdown beside Copy Message. Select a built-in or custom template.'],
+['How do I create a custom template?','Open Callout Templates. Enter a template name, choose the heading style, separator, registration display and runway display. Select Save custom template.'],
+['How do I use a saved template?','On the Callout Templates page, select Use beside your template, or select it from the dropdown on Flight Reporting.'],
+['How do I delete a custom template?','Open Callout Templates and select Delete beside the template. Built-in templates cannot be deleted.'],
+['Why is registration missing from my callout?','Check whether the registration field is filled in. Then check whether the selected template is configured to show registration.'],
+['Why is the runway missing?','Check that a runway has been selected and that the selected template is configured to show runway information.']
+]},
+{category:'Live operations & sessions',articles:[
+['What is Live Operations?','Live Operations is a manual movement board for the currently selected airport. It shows arrivals and departures that you have recorded. It does not automatically receive live aircraft data.'],
+['How do I start a reporting session?','Open Sessions. Enter a session name and select Start new session. The current active airport will be associated with that session.'],
+['How do I end a session?','Open Sessions and click End active session. The session will move into your session history.'],
+['How do I see how many reports were in a session?','Open Sessions and inspect the current session or session history. The website counts flights associated with each session.'],
+['Why should I use sessions?','Sessions help organise the flights recorded during individual livestreams. You can review how many reports were created during each session.'],
+['Why is my operations board empty?','The board only displays flights saved for the currently selected active airport. Check the airport selector and make sure you have saved reports associated with that airport.']
+]},
+{category:'Flight history & statistics',articles:[
+['How do I find an old report?','Open Flight History and use the search box. Search by flight number, airline, aircraft or airport. You can also filter by movement type and date.'],
+['How do I edit a previous flight?','Find the flight in Flight History and click Edit. Its information will open in the reporting form. Make your changes and save the report.'],
+['How do I duplicate a flight?','Click Copy beside a saved report in Flight History. The details will be copied into a new draft. Update the information before saving.'],
+['How do I delete a flight?','Click Delete beside the report in Flight History. The website provides an Undo option immediately after deletion.'],
+['How do I export my flight history?','Open Flight History or Statistics and click Export CSV. The file can be opened in spreadsheet software.'],
+['What do Statistics show?','Statistics calculate the number of reports, arrivals, departures and sessions, plus your most reported airlines, aircraft, routes and runways.']
+]},
+{category:'Backup, settings & storage',articles:[
+['How do I download a backup?','Open Settings & Backup and select Download backup. Save the JSON file somewhere safe. It contains your saved workspace information.'],
+['How do I restore a backup?','Open Settings & Backup, click Import backup and select your previously downloaded JSON file. Confirm the replacement when prompted. Importing replaces the current saved workspace.'],
+['Where is my data stored?','The website uses your browser local storage. Data is stored in the browser on your device. It does not automatically synchronize between different browsers or computers.'],
+['Why did my information disappear?','You may be using a different browser, device or browser profile. Private browsing, cleared browser data or website storage problems can also cause saved information to disappear. Try restoring a backup.'],
+['Will my information transfer to another computer?','No, not automatically. Download a backup on the original computer and import that file on the other computer.'],
+['What does Clear all saved data do?','It deletes your saved workspace information and draft from this browser. This includes saved flights, airports, sessions and settings. Download a backup first if you want to keep your information.'],
+['What is display density?','Comfortable uses more spacing between elements. Compact reduces spacing so more information fits on the screen.'],
+['What is the default movement setting?','It controls which movement type is selected when the website starts. Choose Arrival or Departure in Settings & Backup.']
+]},
+{category:'Troubleshooting',articles:[
+['The website will not load. What should I do?','Refresh the page. Check your internet connection and try opening the published website again. If you recently changed the code, check that the updated index.html file was published successfully.'],
+['I cannot find an airport. What should I do?','Check your spelling and try its IATA or ICAO code. Check your internet connection so the worldwide directory can load. If it is still missing, add the airport manually or type its details into the report.'],
+['I cannot find an aircraft. What should I do?','Open Airlines & Aircraft and add the aircraft model. You can also type the name directly into the Aircraft field.'],
+['I cannot find an airline. What should I do?','Open Airlines & Aircraft and add the airline. You can also type its name manually into the Airline field.'],
+['The airport directory says Offline. What does that mean?','The website could not load the OurAirports data. Check your internet connection. Your locally saved airports should still be available.'],
+['The copy button does not work. What should I do?','Try using the website through its published HTTPS address. Some browsers restrict clipboard access on local or insecure pages. You can also manually select the preview text and copy it using Ctrl+C.'],
+['My report will not save. What should I do?','Check that a flight number, origin and destination have been entered. If storage is full, download a backup and reduce older saved records.'],
+['The preview is not updating. What should I do?','Refresh the page and try again. Check that JavaScript is enabled. If you are using an edited version of the website, verify that the script has not been accidentally changed.'],
+['I accidentally deleted a report. Can I get it back?','Immediately after deletion, use the Undo option in the notification. If you have already left the page, you may need to restore a previous backup.'],
+['My saved information is not appearing on another device. Why?','Your information is stored locally in the original browser. Export a backup from that device and import it on the other device.'],
+['The clock is showing the wrong time. What should I do?','Check the active airport and its time zone. For a custom airport, use a valid IANA time zone identifier.'],
+['The page looks strange on my phone. What should I do?','Try refreshing the page and rotating your phone. The desktop sidebar is hidden on small screens. For the most complete experience, use a desktop browser.']
+]}
+];
+
+function renderHelp(query=''){
+const target=$('helpContent');
+if(!target)return;
+const q=query.trim().toLowerCase();
+let count=0;
+target.innerHTML=HELP.map(group=>{
+const articles=group.articles.filter(a=>!q||(group.category+' '+a[0]+' '+a[1]).toLowerCase().includes(q));
+if(!articles.length)return '';
+count+=articles.length;
+return `<div class="help-category">
+<h3>${esc(group.category)}</h3>
+${articles.map((a,i)=>`
+<div class="help-article">
+<button class="help-question" onclick="this.parentElement.classList.toggle('open')">
+<span>${esc(a[0])}</span><span>＋</span>
+</button>
+<div class="help-answer">${esc(a[1])}</div>
+</div>`).join('')}
+</div>`;
+}).join('');
+$('helpResultCount').textContent=q?
+(count?count+' matching help articles found.':'No matching articles. Try different search words.'):'Browse the topics below or search for a question.';
+}
+
+function searchHelp(){renderHelp($('helpSearch').value)}
+
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function load(){
+try{
+const x=JSON.parse(localStorage.getItem(KEY));
+if(!x)return clone(defaults);
+return {...clone(defaults),...x,settings:{...defaults.settings,...x.settings},airports:Array.isArray(x.airports)?x.airports:clone(defaults.airports),flights:Array.isArray(x.flights)?x.flights:[],sessions:Array.isArray(x.sessions)?x.sessions:[],templates:Array.isArray(x.templates)&&x.templates.length?x.templates:clone(defaults.templates),airlines:Array.isArray(x.airlines)?x.airlines:clone(defaults.airlines),aircraft:Array.isArray(x.aircraft)?x.aircraft:clone(defaults.aircraft)};
+}catch{return clone(defaults)}
+}
+
+let data=load(),worldAirports=[],worldRunways=[],mode=data.settings.mode||'Arrival',selectedRunway='',editingId=null,undoRecord=null,templateId=data.settings.calloutStyle||'style-standard';
+
 const CALL_OUT_STYLES=[
 {id:'style-standard',name:'Standard Callout'},
 {id:'style-compact',name:'Compact Callout'},
@@ -203,350 +799,512 @@ const CALL_OUT_STYLES=[
 {id:'style-registration',name:'Full Registration Style'},
 {id:'style-custom',name:'Custom Callout'}
 ];
-function clone(x){return JSON.parse(JSON.stringify(x))}
-function load(){
- try{
-  const x=JSON.parse(localStorage.getItem(KEY));
-  if(!x)return clone(defaults);
-  return {...clone(defaults),...x,settings:{...defaults.settings,...x.settings},airports:Array.isArray(x.airports)?x.airports:clone(defaults.airports),flights:Array.isArray(x.flights)?x.flights:[],sessions:Array.isArray(x.sessions)?x.sessions:[],templates:Array.isArray(x.templates)&&x.templates.length?x.templates:clone(defaults.templates),airlines:Array.isArray(x.airlines)?x.airlines:clone(defaults.airlines),aircraft:Array.isArray(x.aircraft)?x.aircraft:clone(defaults.aircraft)};
- }catch{return clone(defaults)}
+
+function persist(){
+try{localStorage.setItem(KEY,JSON.stringify(data))}
+catch(e){toast('Storage is full. Download a backup and remove older records.')}
 }
-let data=load(),worldAirports=[],worldRunways=[],mode=data.settings.mode||'Arrival',selectedRunway='',editingId=null,undoRecord=null,templateId=data.settings.calloutStyle||'style-standard';
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('Storage is full. Download a backup and remove older records.')}}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function esc(s=''){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+}
+function toast(s){
+const t=$('toast');t.textContent=s;t.classList.add('show');
+setTimeout(()=>t.classList.remove('show'),2400)
+}
 function code(a){return a?.iata||a?.icao||''}
 function label(a){return a?(a.name||'Unknown airport')+(a.iata?' ('+a.iata+')':a.icao?' ('+a.icao+')':''):''}
 function allAirports(){return [...data.airports,...worldAirports]}
 function lookup(v){
- const q=(v||'').trim().toLowerCase();if(!q)return null;
- return allAirports().find(a=>[a.iata,a.icao,a.name,a.city,label(a)].some(z=>z&&String(z).toLowerCase()===q))||allAirports().find(a=>a.iata&&a.iata.toLowerCase()===q)||allAirports().find(a=>a.icao&&a.icao.toLowerCase()===q);
+const q=(v||'').trim().toLowerCase();
+if(!q)return null;
+return allAirports().find(a=>[a.iata,a.icao,a.name,a.city,label(a)].some(z=>z&&String(z).toLowerCase()===q))||allAirports().find(a=>a.iata&&a.iata.toLowerCase()===q)||allAirports().find(a=>a.icao&&a.icao.toLowerCase()===q)
 }
 function activeAirport(){return data.airports.find(a=>code(a)===data.active)||data.airports[0]}
-function saveAirport(a){const k=code(a);if(!k)return;const i=data.airports.findIndex(x=>code(x)===k);if(i>=0)data.airports[i]={...data.airports[i],...a};else data.airports.push(a);persist()}
+function saveAirport(a){
+const k=code(a);if(!k)return;
+const i=data.airports.findIndex(x=>code(x)===k);
+if(i>=0)data.airports[i]={...data.airports[i],...a};else data.airports.push(a);
+persist()
+}
+
 function go(p){
- document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));
- document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
- const names={dashboard:'Operations Overview',report:'Flight Reporting',operations:'Live Operations',history:'Flight History',sessions:'Reporting Sessions',airports:'Airports & Runways',databases:'Airlines & Aircraft',templates:'Callout Templates',statistics:'Statistics',settings:'Settings & Backup'};
- $('pageTitle').textContent=names[p]||'Flight Operations Manager';
- if(p==='history')renderHistory();if(p==='operations')renderOperations();if(p==='airports')renderAirportDirectory();if(p==='sessions')renderSessions();if(p==='databases')renderReferences();if(p==='templates')renderTemplates();if(p==='statistics')renderStatistics();
+document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));
+document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+const names={
+dashboard:'Operations Overview',report:'Flight Reporting',
+operations:'Live Operations',history:'Flight History',
+sessions:'Reporting Sessions',airports:'Airports & Runways',
+databases:'Airlines & Aircraft',templates:'Callout Templates',
+statistics:'Statistics',checklist:'Pre-Livestream Checklist',
+help:'Help Centre & Website Guide',settings:'Settings & Backup'
+};
+$('pageTitle').textContent=names[p]||'Flight Operations Manager';
+if(p==='history')renderHistory();
+if(p==='operations')renderOperations();
+if(p==='airports')renderAirportDirectory();
+if(p==='sessions')renderSessions();
+if(p==='databases')renderReferences();
+if(p==='templates')renderTemplates();
+if(p==='statistics')renderStatistics();
+if(p==='checklist')renderChecklist();
+if(p==='help')renderHelp($('helpSearch').value);
 }
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+
 function setupAirport(){
- const a=activeAirport();
- $('activeAirport').innerHTML=data.airports.map(x=>`<option value="${esc(code(x))}">${esc(x.name)} (${esc(code(x))})</option>`).join('');
- $('activeAirport').value=data.active;
- $('dashAirportName').textContent=a?.name||'Airport not selected';
- $('dashAirportCode').textContent=[a?.iata,a?.country].filter(Boolean).join(' · ');
- $('airportMetric').textContent=data.airports.length;
- $('opsAirportName').textContent=a?.name||'Active airport';
- $('opsAirportMeta').textContent=[a?.iata,a?.icao,a?.country].filter(Boolean).join(' · ');
- updateClock();renderFavourites();
+const a=activeAirport();
+$('activeAirport').innerHTML=data.airports.map(x=>`<option value="${esc(code(x))}">${esc(x.name)} (${esc(code(x))})</option>`).join('');
+$('activeAirport').value=data.active;
+$('dashAirportName').textContent=a?.name||'Airport not selected';
+$('dashAirportCode').textContent=[a?.iata,a?.country].filter(Boolean).join(' · ');
+$('airportMetric').textContent=data.airports.length;
+$('opsAirportName').textContent=a?.name||'Active airport';
+$('opsAirportMeta').textContent=[a?.iata,a?.icao,a?.country].filter(Boolean).join(' · ');
+updateClock();renderFavourites()
 }
 $('activeAirport').onchange=e=>{
- data.active=e.target.value;persist();setupAirport();applyDefaults();renderRunways();renderDashboard();renderOperations();renderManagedRunways();toast('Active airport changed');
+data.active=e.target.value;persist();setupAirport();applyDefaults();renderRunways();renderDashboard();renderOperations();renderManagedRunways();toast('Active airport changed')
 };
+
 function updateClock(){
- const a=activeAirport(),tz=a?.timezone;
- if(!tz){$('clockTime').textContent='--:--:--';$('clockDate').textContent='Time zone not set';return}
- try{
-  $('clockTime').textContent=new Intl.DateTimeFormat('en-CA',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:data.settings.clock!=='24'}).format(new Date());
-  $('clockDate').textContent=new Intl.DateTimeFormat('en-CA',{timeZone:tz,weekday:'short',month:'short',day:'numeric',year:'numeric'}).format(new Date())+' · '+tz;
- }catch{$('clockTime').textContent='--:--:--';$('clockDate').textContent='Invalid time zone'}
+const a=activeAirport(),tz=a?.timezone;
+if(!tz){$('clockTime').textContent='--:--:--';$('clockDate').textContent='Time zone not set';return}
+try{
+$('clockTime').textContent=new Intl.DateTimeFormat('en-CA',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:data.settings.clock!=='24'}).format(new Date());
+$('clockDate').textContent=new Intl.DateTimeFormat('en-CA',{timeZone:tz,weekday:'short',month:'short',day:'numeric',year:'numeric'}).format(new Date())+' · '+tz;
+}catch{$('clockTime').textContent='--:--:--';$('clockDate').textContent='Invalid time zone'}
 }
 setInterval(updateClock,1000);
+
 function parseCSV(s){
- const rows=[];let row=[],v='',q=false;
- for(let i=0;i<s.length;i++){let c=s[i],n=s[i+1];if(c==='"'&&q&&n==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;row.push(v);if(row.length>1)rows.push(row);row=[];v=''}else v+=c}
- if(v||row.length){row.push(v);rows.push(row)}
- const h=rows.shift()||[];return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]||''])));
+const rows=[];let row=[],v='',q=false;
+for(let i=0;i<s.length;i++){
+let c=s[i],n=s[i+1];
+if(c==='"'&&q&&n==='"'){v+='"';i++}
+else if(c==='"')q=!q;
+else if(c===','&&!q){row.push(v);v=''}
+else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;row.push(v);if(row.length>1)rows.push(row);row=[];v=''}
+else v+=c
 }
+if(v||row.length){row.push(v);rows.push(row)}
+const h=rows.shift()||[];
+return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]||''])))
+}
+
 async function loadWorld(){
- $('airportLoadStatus').textContent='Loading global airport data...';
- try{
-  const [a,r]=await Promise.all([fetch('https://ourairports.com/data/airports.csv'),fetch('https://ourairports.com/data/runways.csv')]);
-  if(!a.ok||!r.ok)throw Error();
-  const [at,rt]=await Promise.all([a.text(),r.text()]);
-  worldAirports=parseCSV(at).filter(x=>x.iata_code&&['large_airport','medium_airport','small_airport'].includes(x.type)).map(x=>({name:x.name,iata:x.iata_code,icao:x.ident,city:x.municipality,country:x.iso_country,lat:+x.latitude_deg,lon:+x.longitude_deg,runways:[]}));
-  worldRunways=parseCSV(rt).filter(x=>x.closed!=='1').map(x=>({ident:x.airport_ident,ends:[x.le_ident,x.he_ident].filter(Boolean)}));
-  $('airportLoadStatus').textContent=worldAirports.length.toLocaleString()+' airports available';renderAirportDirectory();toast('Worldwide airport database loaded');
- }catch{$('airportLoadStatus').textContent='Offline · saved airports available'}
+$('airportLoadStatus').textContent='Loading global airport data...';
+try{
+const [a,r]=await Promise.all([fetch('https://ourairports.com/data/airports.csv'),fetch('https://ourairports.com/data/runways.csv')]);
+if(!a.ok||!r.ok)throw Error();
+const [at,rt]=await Promise.all([a.text(),r.text()]);
+worldAirports=parseCSV(at).filter(x=>x.iata_code&&['large_airport','medium_airport','small_airport'].includes(x.type)).map(x=>({name:x.name,iata:x.iata_code,icao:x.ident,city:x.municipality,country:x.iso_country,lat:+x.latitude_deg,lon:+x.longitude_deg,runways:[]}));
+worldRunways=parseCSV(rt).filter(x=>x.closed!=='1').map(x=>({ident:x.airport_ident,ends:[x.le_ident,x.he_ident].filter(Boolean)}));
+$('airportLoadStatus').textContent=worldAirports.length.toLocaleString()+' airports available';
+renderAirportDirectory();toast('Worldwide airport database loaded')
+}catch{$('airportLoadStatus').textContent='Offline · saved airports available'}
 }
+
 function findRunways(a){
- let opts=[...(a?.runways||[])];const match=worldAirports.find(x=>code(x)===code(a));
- if(match){const ends=worldRunways.filter(r=>r.ident===match.icao).flatMap(r=>r.ends);opts=[...opts,...ends]}
- return [...new Set(opts.filter(Boolean))];
+let opts=[...(a?.runways||[])];
+const match=worldAirports.find(x=>code(x)===code(a));
+if(match){const ends=worldRunways.filter(r=>r.ident===match.icao).flatMap(r=>r.ends);opts=[...opts,...ends]}
+return [...new Set(opts.filter(Boolean))]
 }
 function airportForRunway(){return lookup($(mode==='Arrival'?'destination':'origin').value)}
+
 function setMode(m){
- mode=m;
- $('arrivalMode').classList.toggle('active',m==='Arrival');
- $('departureMode').classList.toggle('active',m==='Departure');
- $('originLabel').textContent=m==='Arrival'?'Origin / Where the aircraft is coming from':'Departure airport / Where the aircraft is leaving from';
- $('destinationLabel').textContent=m==='Arrival'?'Arrival airport / Where the aircraft is landing':'Destination / Where the aircraft is going';
- $('runwayLabel').textContent=m==='Arrival'?'Landing runway':'Departure runway';
- applyDefaults();selectedRunway='';renderRunways();updatePreview();saveDraft();
+mode=m;
+$('arrivalMode').classList.toggle('active',m==='Arrival');
+$('departureMode').classList.toggle('active',m==='Departure');
+$('originLabel').textContent=m==='Arrival'?'Origin / Where the aircraft is coming from':'Departure airport / Where the aircraft is leaving from';
+$('destinationLabel').textContent=m==='Arrival'?'Arrival airport / Where the aircraft is landing':'Destination / Where the aircraft is going';
+$('runwayLabel').textContent=m==='Arrival'?'Landing runway':'Departure runway';
+applyDefaults();selectedRunway='';renderRunways();updatePreview();saveDraft()
 }
 function applyDefaults(){
- const a=activeAirport();if(!a)return;
- const activeLabel=label(a);
- if(mode==='Arrival'){if(!$('destination').value||lookup($('destination').value)?.iata===a.iata)$('destination').value=activeLabel}
- else{if(!$('origin').value||lookup($('origin').value)?.iata===a.iata)$('origin').value=activeLabel}
+const a=activeAirport();if(!a)return;
+const activeLabel=label(a);
+if(mode==='Arrival'){if(!$('destination').value||lookup($('destination').value)?.iata===a.iata)$('destination').value=activeLabel}
+else{if(!$('origin').value||lookup($('origin').value)?.iata===a.iata)$('origin').value=activeLabel}
 }
 function newReport(m){go('report');clearForm();setMode(m||data.settings.mode)}
 function clearForm(){
- ['airline','flightNumber','aircraft','registration','origin','destination','notes'].forEach(id=>$(id).value='');
- editingId=null;selectedRunway='';applyDefaults();renderRunways();updatePreview();saveDraft();
+['airline','flightNumber','aircraft','registration','origin','destination','notes'].forEach(id=>$(id).value='');
+editingId=null;selectedRunway='';applyDefaults();renderRunways();updatePreview();saveDraft()
 }
 function renderRunways(){
- const a=airportForRunway(),opts=findRunways(a);
- $('runwayChoices').innerHTML=opts.length?opts.map(r=>`<button class="runway ${selectedRunway===r?'selected':''}" onclick="chooseRunway('${esc(r)}')">${esc(r)}</button>`).join(''):'<span class="hint">No saved runway options. Add airport runways in Airports & Runways.</span>';
- $('runwayHint').textContent=a?'Runways for '+label(a)+'. These are reference choices, not live runway status.':'Select an airport to display its runway choices.';
+const a=airportForRunway(),opts=findRunways(a);
+$('runwayChoices').innerHTML=opts.length?opts.map(r=>`<button class="runway ${selectedRunway===r?'selected':''}" onclick="chooseRunway('${esc(r)}')">${esc(r)}</button>`).join(''):'<span class="hint">No saved runway options. Add airport runways in Airports & Runways.</span>';
+$('runwayHint').textContent=a?'Runways for '+label(a)+'. These are reference choices, not live runway status.':'Select an airport to display its runway choices.'
 }
 function chooseRunway(r){selectedRunway=r;renderRunways();updatePreview();saveDraft()}
 function displayAirport(raw){const a=lookup(raw);return a?label(a):raw||''}
 function currentTemplate(){return CALL_OUT_STYLES.find(t=>t.id===templateId)||data.templates.find(t=>t.id===templateId)||CALL_OUT_STYLES[0]}
+
 function makeMessage(){
- const style=currentTemplate(),airline=$('airline').value.trim(),flight=$('flightNumber').value.trim(),aircraft=$('aircraft').value.trim(),reg=$('registration').value.trim(),from=displayAirport($('origin').value),to=displayAirport($('destination').value),runway=selectedRunway,notes=$('notes').value.trim();
- const flightName=[airline,flight].filter(Boolean).join(' ')||'Flight report',direction=mode==='Arrival'?'ARRIVAL':'DEPARTURE',heading=mode==='Arrival'?'🛬':'🛫',route=[from||'—',to||'—'].join(' → '),runwayLabel=mode==='Arrival'?'Landing runway':'Departure runway',lines=[];
- switch(style.id){
-  case 'style-compact':
-   lines.push(`${heading} ${flightName}${aircraft?' | '+aircraft:''}`);lines.push(`${from||'—'} → ${to||'—'}${runway?' | RWY '+runway:''}`);break;
-  case 'style-detailed':
-   lines.push(`${heading} ${direction} REPORT`,'━━━━━━━━━━━━━━━━━━━━');if(airline)lines.push('Airline: '+airline);if(flight)lines.push('Flight: '+flight);if(aircraft)lines.push('Aircraft: '+aircraft);if(reg)lines.push('Registration: '+reg);if(from)lines.push('Origin: '+from);if(to)lines.push('Destination: '+to);if(runway)lines.push(runwayLabel+': '+runway);if(notes)lines.push('Notes: '+notes);break;
-  case 'style-spotter':
-   lines.push(`📸 AIRCRAFT ${mode==='Arrival'?'LANDING':'DEPARTING'}`,flightName);if(aircraft)lines.push('Aircraft: '+aircraft);if(reg)lines.push('Registration: '+reg);lines.push(route);if(runway)lines.push('Runway: '+runway);break;
-  case 'style-professional':
-   lines.push(`${direction} — ${flightName}`.toUpperCase());if(aircraft)lines.push('Aircraft: '+aircraft);if(reg)lines.push('Registration: '+reg);if(from)lines.push('Origin: '+from);if(to)lines.push('Destination: '+to);if(runway)lines.push(runwayLabel+': '+runway);if(notes)lines.push('Notes: '+notes);break;
-  case 'style-operations':
-   lines.push(`[${direction}] ${flightName}`);if(aircraft)lines.push('TYPE: '+aircraft);if(reg)lines.push('REG: '+reg);lines.push('ROUTE: '+route);if(runway)lines.push('RWY: '+runway);if(notes)lines.push('INFO: '+notes);break;
-  case 'style-tracking':
-   lines.push('✈ FLIGHT INFORMATION','Flight: '+flightName);if(aircraft)lines.push('Aircraft type: '+aircraft);if(reg)lines.push('Aircraft registration: '+reg);lines.push('Route: '+route);if(runway)lines.push('Runway: '+runway);lines.push('Movement: '+direction);break;
-  case 'style-radio':
-   lines.push(`${direction} | ${flightName}`);if(aircraft)lines.push('TYPE '+aircraft);lines.push(`${from||'—'} TO ${to||'—'}`);if(runway)lines.push('RWY '+runway);if(reg)lines.push('REG '+reg);break;
-  case 'style-minimal':
-   lines.push(`${flightName}${aircraft?' · '+aircraft:''}`,route);break;
-  case 'style-registration':
-   lines.push(`${heading} ${direction} | ${flightName}`);if(reg)lines.push('✈ REGISTRATION: '+reg);if(aircraft)lines.push('Aircraft: '+aircraft);lines.push(route);if(runway)lines.push(runwayLabel+': '+runway);if(notes)lines.push('Notes: '+notes);break;
-  case 'style-custom':
-   lines.push(`${heading} ${direction} | ${flightName}`,'━━━━━━━━━━━━━━━━━━━━');if(aircraft)lines.push('✈️ Aircraft: '+aircraft);if(reg)lines.push('🔖 Registration: '+reg);if(from)lines.push('📍 From: '+from);if(to)lines.push('➡️ To: '+to);if(runway)lines.push('🛫 Runway: '+runway);if(notes)lines.push('📝 Notes: '+notes);break;
-  default:{
-   const t=data.templates.find(x=>x.id===templateId)||{};
-   lines.push(`${t.heading==='plain'?direction:heading+' '+direction} | ${flightName}`,t.separator||'━━━━━━━━━━━━━━━━━━━━');
-   if(aircraft)lines.push('✈️ Aircraft: '+aircraft);if(reg&&t.registration!=='no')lines.push('🔖 Registration: '+reg);if(from)lines.push('📍 From: '+from);if(to)lines.push('➡️ To: '+to);if(runway&&t.runway!=='no')lines.push('🛫 Runway: '+runway);if(notes)lines.push('📝 Notes: '+notes);
-  }
- }
- return lines.join('\n');
+const style=currentTemplate(),airline=$('airline').value.trim(),flight=$('flightNumber').value.trim(),aircraft=$('aircraft').value.trim(),reg=$('registration').value.trim(),from=displayAirport($('origin').value),to=displayAirport($('destination').value),runway=selectedRunway,notes=$('notes').value.trim();
+const flightName=[airline,flight].filter(Boolean).join(' ')||'Flight report',direction=mode==='Arrival'?'ARRIVAL':'DEPARTURE',heading=mode==='Arrival'?'🛬':'🛫',route=[from||'—',to||'—'].join(' → '),runwayLabel=mode==='Arrival'?'Landing runway':'Departure runway',lines=[];
+switch(style.id){
+case 'style-compact':
+lines.push(`${heading} ${flightName}${aircraft?' | '+aircraft:''}`);
+lines.push(`${from||'—'} → ${to||'—'}${runway?' | RWY '+runway:''}`);break;
+case 'style-detailed':
+lines.push(`${heading} ${direction} REPORT`,'━━━━━━━━━━━━━━━━━━━━');
+if(airline)lines.push('Airline: '+airline);
+if(flight)lines.push('Flight: '+flight);
+if(aircraft)lines.push('Aircraft: '+aircraft);
+if(reg)lines.push('Registration: '+reg);
+if(from)lines.push('Origin: '+from);
+if(to)lines.push('Destination: '+to);
+if(runway)lines.push(runwayLabel+': '+runway);
+if(notes)lines.push('Notes: '+notes);break;
+case 'style-spotter':
+lines.push(`📸 AIRCRAFT ${mode==='Arrival'?'LANDING':'DEPARTING'}`,flightName);
+if(aircraft)lines.push('Aircraft: '+aircraft);
+if(reg)lines.push('Registration: '+reg);
+lines.push(route);if(runway)lines.push('Runway: '+runway);break;
+case 'style-professional':
+lines.push(`${direction} — ${flightName}`.toUpperCase());
+if(aircraft)lines.push('Aircraft: '+aircraft);
+if(reg)lines.push('Registration: '+reg);
+if(from)lines.push('Origin: '+from);
+if(to)lines.push('Destination: '+to);
+if(runway)lines.push(runwayLabel+': '+runway);
+if(notes)lines.push('Notes: '+notes);break;
+case 'style-operations':
+lines.push(`[${direction}] ${flightName}`);
+if(aircraft)lines.push('TYPE: '+aircraft);
+if(reg)lines.push('REG: '+reg);
+lines.push('ROUTE: '+route);
+if(runway)lines.push('RWY: '+runway);
+if(notes)lines.push('INFO: '+notes);break;
+case 'style-tracking':
+lines.push('✈ FLIGHT INFORMATION','Flight: '+flightName);
+if(aircraft)lines.push('Aircraft type: '+aircraft);
+if(reg)lines.push('Aircraft registration: '+reg);
+lines.push('Route: '+route);
+if(runway)lines.push('Runway: '+runway);
+lines.push('Movement: '+direction);break;
+case 'style-radio':
+lines.push(`${direction} | ${flightName}`);
+if(aircraft)lines.push('TYPE '+aircraft);
+lines.push(`${from||'—'} TO ${to||'—'}`);
+if(runway)lines.push('RWY '+runway);
+if(reg)lines.push('REG '+reg);break;
+case 'style-minimal':
+lines.push(`${flightName}${aircraft?' · '+aircraft:''}`,route);break;
+case 'style-registration':
+lines.push(`${heading} ${direction} | ${flightName}`);
+if(reg)lines.push('✈ REGISTRATION: '+reg);
+if(aircraft)lines.push('Aircraft: '+aircraft);
+lines.push(route);
+if(runway)lines.push(runwayLabel+': '+runway);
+if(notes)lines.push('Notes: '+notes);break;
+case 'style-custom':
+lines.push(`${heading} ${direction} | ${flightName}`,'━━━━━━━━━━━━━━━━━━━━');
+if(aircraft)lines.push('✈️ Aircraft: '+aircraft);
+if(reg)lines.push('🔖 Registration: '+reg);
+if(from)lines.push('📍 From: '+from);
+if(to)lines.push('➡️ To: '+to);
+if(runway)lines.push('🛫 Runway: '+runway);
+if(notes)lines.push('📝 Notes: '+notes);break;
+default:{
+const t=data.templates.find(x=>x.id===templateId)||{};
+lines.push(`${t.heading==='plain'?direction:heading+' '+direction} | ${flightName}`,t.separator||'━━━━━━━━━━━━━━━━━━━━');
+if(aircraft)lines.push('✈️ Aircraft: '+aircraft);
+if(reg&&t.registration!=='no')lines.push('🔖 Registration: '+reg);
+if(from)lines.push('📍 From: '+from);
+if(to)lines.push('➡️ To: '+to);
+if(runway&&t.runway!=='no')lines.push('🛫 Runway: '+runway);
+if(notes)lines.push('📝 Notes: '+notes)
+}
+}
+return lines.join('\n')
 }
 function updatePreview(){$('preview').textContent=makeMessage();saveDraft()}
 function saveDraft(){
- try{localStorage.setItem(KEY+'_draft',JSON.stringify({mode,values:['airline','flightNumber','aircraft','registration','origin','destination','notes'].reduce((o,id)=>(o[id]=$(id).value,o),{}),selectedRunway,editingId,templateId}))}catch{}
+try{localStorage.setItem(KEY+'_draft',JSON.stringify({mode,values:['airline','flightNumber','aircraft','registration','origin','destination','notes'].reduce((o,id)=>(o[id]=$(id).value,o),{}),selectedRunway,editingId,templateId}))}catch{}
 }
 function restoreDraft(){
- try{
-  const d=JSON.parse(localStorage.getItem(KEY+'_draft'));if(!d)return;
-  mode=d.mode||mode;
-  Object.entries(d.values||{}).forEach(([id,v])=>{if($(id))$(id).value=v});
-  templateId=d.templateId||templateId;selectedRunway=d.selectedRunway||'';editingId=d.editingId||null;
-  setMode(mode);selectedRunway=d.selectedRunway||'';renderTemplates();renderRunways();updatePreview();
- }catch{}
+try{
+const d=JSON.parse(localStorage.getItem(KEY+'_draft'));if(!d)return;
+mode=d.mode||mode;
+Object.entries(d.values||{}).forEach(([id,v])=>{if($(id))$(id).value=v});
+templateId=d.templateId||templateId;selectedRunway=d.selectedRunway||'';editingId=d.editingId||null;
+setMode(mode);selectedRunway=d.selectedRunway||'';renderTemplates();renderRunways();updatePreview()
+}catch{}
 }
 function copyText(text){
- if(navigator.clipboard?.writeText)return navigator.clipboard.writeText(text);
- return new Promise((resolve,reject)=>{const x=document.createElement('textarea');x.value=text;document.body.appendChild(x);x.select();try{document.execCommand('copy');resolve()}catch(e){reject(e)}x.remove()});
+if(navigator.clipboard?.writeText)return navigator.clipboard.writeText(text);
+return new Promise((resolve,reject)=>{
+const x=document.createElement('textarea');x.value=text;document.body.appendChild(x);x.select();
+try{document.execCommand('copy');resolve()}catch(e){reject(e)}
+x.remove()
+})
 }
-async function copyCallout(){try{await copyText(makeMessage());toast('Callout copied')}catch{toast('Could not copy. Select the preview text manually.')}}
+async function copyCallout(){
+try{await copyText(makeMessage());toast('Callout copied')}
+catch{toast('Could not copy. Select the preview text manually.')}
+}
 function saveFlight(){
- const flight=$('flightNumber').value.trim(),from=$('origin').value.trim(),to=$('destination').value.trim();
- if(!flight){toast('Enter a flight number');$('flightNumber').focus();return false}
- if(!from||!to){toast('Enter both airports');return false}
- const record={id:editingId||String(Date.now()),mode,airline:$('airline').value.trim(),flight,aircraft:$('aircraft').value.trim(),registration:$('registration').value.trim(),origin:from,destination:to,runway:selectedRunway,notes:$('notes').value.trim(),airport:data.active,sessionId:data.activeSession?.id||null,message:makeMessage(),time:new Date().toISOString()};
- if(editingId){const i=data.flights.findIndex(x=>x.id===editingId);if(i>=0)data.flights[i]=record;else data.flights.unshift(record)}else data.flights.unshift(record);
- persist();localStorage.removeItem(KEY+'_draft');renderAll();toast(editingId?'Flight updated':'Flight saved');clearForm();go('history');return true;
+const flight=$('flightNumber').value.trim(),from=$('origin').value.trim(),to=$('destination').value.trim();
+if(!flight){toast('Enter a flight number');$('flightNumber').focus();return false}
+if(!from||!to){toast('Enter both airports');return false}
+const record={id:editingId||String(Date.now()),mode,airline:$('airline').value.trim(),flight,aircraft:$('aircraft').value.trim(),registration:$('registration').value.trim(),origin:from,destination:to,runway:selectedRunway,notes:$('notes').value.trim(),airport:data.active,sessionId:data.activeSession?.id||null,message:makeMessage(),time:new Date().toISOString()};
+if(editingId){const i=data.flights.findIndex(x=>x.id===editingId);if(i>=0)data.flights[i]=record;else data.flights.unshift(record)}
+else data.flights.unshift(record);
+persist();localStorage.removeItem(KEY+'_draft');renderAll();toast(editingId?'Flight updated':'Flight saved');clearForm();go('history');return true
 }
 async function saveAndCopy(){
- const flight=$('flightNumber').value.trim();
- if(!flight){toast('Enter a flight number');$('flightNumber').focus();return}
- if(!$('origin').value.trim()||!$('destination').value.trim()){toast('Enter both airports');return}
- try{await copyText(makeMessage());const saved=saveFlight();if(saved)toast('Flight saved and callout copied')}catch{toast('Copy failed. Your flight was not saved.')}
+const flight=$('flightNumber').value.trim();
+if(!flight){toast('Enter a flight number');$('flightNumber').focus();return}
+if(!$('origin').value.trim()||!$('destination').value.trim()){toast('Enter both airports');return}
+try{await copyText(makeMessage());const saved=saveFlight();if(saved)toast('Flight saved and callout copied')}
+catch{toast('Copy failed. Your flight was not saved.')}
 }
+
 function renderDashboard(){
- const f=data.flights;$('totalMetric').textContent=f.length;$('arrivalMetric').textContent=f.filter(x=>x.mode==='Arrival').length;$('departureMetric').textContent=f.filter(x=>x.mode==='Departure').length;
- $('airportMetric').textContent=data.airports.length;
- $('recentActivity').innerHTML=f.slice(0,6).map(x=>`<div class="activity-item"><span class="activity-dot"></span><div style="flex:1"><strong>${esc(x.airline)} ${esc(x.flight)}</strong><small>${esc(x.origin)} → ${esc(x.destination)}</small></div><span class="pill ${x.mode==='Arrival'?'arr':'dep'}">${x.mode}</span></div>`).join('')||'<div class="empty">No flights recorded yet.</div>';
- $('sessionStatus').textContent=data.activeSession?'Active session: '+data.activeSession.name:'No active reporting session.';renderFavourites();
+const f=data.flights;
+$('totalMetric').textContent=f.length;
+$('arrivalMetric').textContent=f.filter(x=>x.mode==='Arrival').length;
+$('departureMetric').textContent=f.filter(x=>x.mode==='Departure').length;
+$('airportMetric').textContent=data.airports.length;
+$('recentActivity').innerHTML=f.slice(0,6).map(x=>`<div class="activity-item"><span class="activity-dot"></span><div style="flex:1"><strong>${esc(x.airline)} ${esc(x.flight)}</strong><small>${esc(x.origin)} → ${esc(x.destination)}</small></div><span class="pill ${x.mode==='Arrival'?'arr':'dep'}">${x.mode}</span></div>`).join('')||'<div class="empty">No flights recorded yet.</div>';
+$('sessionStatus').textContent=data.activeSession?'Active session: '+data.activeSession.name:'No active reporting session.';
+renderFavourites();renderChecklist()
 }
 function renderFavourites(){
- $('favouriteAirports').innerHTML=data.favourites.map(c=>data.airports.find(a=>code(a)===c)).filter(Boolean).map(a=>`<button class="btn small" onclick="useAirport('${esc(code(a))}')">${esc(a.iata||a.icao)} · ${esc(a.city||a.name)}</button>`).join('')||'<span class="hint">No favourite airports yet.</span>';
+$('favouriteAirports').innerHTML=data.favourites.map(c=>data.airports.find(a=>code(a)===c)).filter(Boolean).map(a=>`<button class="btn small" onclick="useAirport('${esc(code(a))}')">${esc(a.iata||a.icao)} · ${esc(a.city||a.name)}</button>`).join('')||'<span class="hint">No favourite airports yet.</span>'
 }
 function renderOperations(){
- const a=activeAirport(),f=data.flights.filter(x=>x.airport===data.active),arr=f.filter(x=>x.mode==='Arrival'),dep=f.filter(x=>x.mode==='Departure');
- $('opsAirportName').textContent=a?.name||'Airport';$('opsAirportMeta').textContent=[a?.iata,a?.icao,a?.country].filter(Boolean).join(' · ');
- $('opsArrivalCount').textContent=arr.length;$('opsDepartureCount').textContent=dep.length;
- const board=xs=>xs.slice(0,20).map(x=>`<div class="board-flight"><div><strong>${esc(x.airline)} ${esc(x.flight)}</strong><small>${esc(x.mode==='Arrival'?'From: '+displayAirport(x.origin):'To: '+displayAirport(x.destination))}</small></div><div style="text-align:right"><span class="pill">${esc(x.runway||'—')}</span><small>${new Date(x.time).toLocaleTimeString()}</small></div></div>`).join('')||'<div class="empty">No movements reported for this airport.</div>';
- $('opsArrivals').innerHTML=board(arr);$('opsDepartures').innerHTML=board(dep);
- $('opsRecent').innerHTML=f.slice(0,8).map(x=>`<div class="activity-item"><span class="activity-dot"></span><div style="flex:1"><strong>${esc(x.airline)} ${esc(x.flight)}</strong><small>${esc(x.origin)} → ${esc(x.destination)}</small></div><span class="pill ${x.mode==='Arrival'?'arr':'dep'}">${x.mode}</span></div>`).join('')||'<div class="empty">No recent activity.</div>';
+const a=activeAirport(),f=data.flights.filter(x=>x.airport===data.active),arr=f.filter(x=>x.mode==='Arrival'),dep=f.filter(x=>x.mode==='Departure');
+$('opsAirportName').textContent=a?.name||'Airport';
+$('opsAirportMeta').textContent=[a?.iata,a?.icao,a?.country].filter(Boolean).join(' · ');
+$('opsArrivalCount').textContent=arr.length;$('opsDepartureCount').textContent=dep.length;
+const board=xs=>xs.slice(0,20).map(x=>`<div class="board-flight"><div><strong>${esc(x.airline)} ${esc(x.flight)}</strong><small>${esc(x.mode==='Arrival'?'From: '+displayAirport(x.origin):'To: '+displayAirport(x.destination))}</small></div><div style="text-align:right"><span class="pill">${esc(x.runway||'—')}</span><small>${new Date(x.time).toLocaleTimeString()}</small></div></div>`).join('')||'<div class="empty">No movements reported for this airport.</div>';
+$('opsArrivals').innerHTML=board(arr);$('opsDepartures').innerHTML=board(dep);
+$('opsRecent').innerHTML=f.slice(0,8).map(x=>`<div class="activity-item"><span class="activity-dot"></span><div style="flex:1"><strong>${esc(x.airline)} ${esc(x.flight)}</strong><small>${esc(x.origin)} → ${esc(x.destination)}</small></div><span class="pill ${x.mode==='Arrival'?'arr':'dep'}">${x.mode}</span></div>`).join('')||'<div class="empty">No recent activity.</div>'
 }
 function renderHistory(){
- const q=($('historySearch')?.value||'').toLowerCase(),filter=$('historyFilter')?.value||'All',date=$('historyDate')?.value||'';
- const rows=data.flights.filter(x=>(filter==='All'||x.mode===filter)&&(!date||x.time.slice(0,10)===date)&&[x.flight,x.airline,x.aircraft,x.origin,x.destination,x.registration].join(' ').toLowerCase().includes(q));
- $('historyRows').innerHTML=rows.map(x=>`<tr><td><span class="pill ${x.mode==='Arrival'?'arr':'dep'}">${x.mode}</span></td><td><strong>${esc(x.airline)} ${esc(x.flight)}</strong></td><td>${esc(x.aircraft)}</td><td>${esc(displayAirport(x.origin))}<br><span class="muted">to ${esc(displayAirport(x.destination))}</span></td><td>${esc(x.runway||'—')}</td><td>${new Date(x.time).toLocaleString()}</td><td><div class="btn-row"><button class="btn small" onclick="editFlight('${esc(x.id)}')">Edit</button><button class="btn small" onclick="duplicateFlight('${esc(x.id)}')">Copy</button><button class="btn small danger" onclick="deleteFlight('${esc(x.id)}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No matching reports.</td></tr>';
+const q=($('historySearch')?.value||'').toLowerCase(),filter=$('historyFilter')?.value||'All',date=$('historyDate')?.value||'';
+const rows=data.flights.filter(x=>(filter==='All'||x.mode===filter)&&(!date||x.time.slice(0,10)===date)&&[x.flight,x.airline,x.aircraft,x.origin,x.destination,x.registration].join(' ').toLowerCase().includes(q));
+$('historyRows').innerHTML=rows.map(x=>`<tr><td><span class="pill ${x.mode==='Arrival'?'arr':'dep'}">${x.mode}</span></td><td><strong>${esc(x.airline)} ${esc(x.flight)}</strong></td><td>${esc(x.aircraft)}</td><td>${esc(displayAirport(x.origin))}<br><span class="muted">to ${esc(displayAirport(x.destination))}</span></td><td>${esc(x.runway||'—')}</td><td>${new Date(x.time).toLocaleString()}</td><td><div class="btn-row"><button class="btn small" onclick="editFlight('${esc(x.id)}')">Edit</button><button class="btn small" onclick="duplicateFlight('${esc(x.id)}')">Copy</button><button class="btn small danger" onclick="deleteFlight('${esc(x.id)}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No matching reports.</td></tr>'
 }
 function editFlight(id){
- const x=data.flights.find(f=>f.id===id);if(!x)return;go('report');editingId=x.id;
- ['airline','flightNumber','aircraft','registration','origin','destination','notes'].forEach((id,i)=>$(id).value=[x.airline,x.flight,x.aircraft,x.registration,x.origin,x.destination,x.notes][i]||'');
- mode=x.mode;setMode(x.mode);selectedRunway=x.runway||'';renderRunways();updatePreview();saveDraft();
+const x=data.flights.find(f=>f.id===id);if(!x)return;
+go('report');editingId=x.id;
+['airline','flightNumber','aircraft','registration','origin','destination','notes'].forEach((id,i)=>$(id).value=[x.airline,x.flight,x.aircraft,x.registration,x.origin,x.destination,x.notes][i]||'');
+mode=x.mode;setMode(x.mode);selectedRunway=x.runway||'';renderRunways();updatePreview();saveDraft()
 }
 function duplicateFlight(id){
- const x=data.flights.find(f=>f.id===id);if(!x)return;go('report');clearForm();setMode(x.mode);
- $('airline').value=x.airline;$('flightNumber').value=x.flight;$('aircraft').value=x.aircraft;$('registration').value=x.registration;$('origin').value=x.origin;$('destination').value=x.destination;$('notes').value=x.notes;selectedRunway=x.runway||'';renderRunways();updatePreview();saveDraft();toast('Flight duplicated. Update details before saving.');
+const x=data.flights.find(f=>f.id===id);if(!x)return;
+go('report');clearForm();setMode(x.mode);
+$('airline').value=x.airline;$('flightNumber').value=x.flight;$('aircraft').value=x.aircraft;$('registration').value=x.registration;$('origin').value=x.origin;$('destination').value=x.destination;$('notes').value=x.notes;
+selectedRunway=x.runway||'';renderRunways();updatePreview();saveDraft();toast('Flight duplicated. Update details before saving.')
 }
 function deleteFlight(id){
- const i=data.flights.findIndex(x=>x.id===id);if(i<0)return;undoRecord={item:data.flights[i],index:i};data.flights.splice(i,1);persist();renderAll();toast('Flight deleted. Use Undo to restore.');
- const t=$('toast'),b=document.createElement('button');b.textContent=' Undo';b.style.cssText='background:transparent;border:0;color:white;font-weight:bold;cursor:pointer';b.onclick=undoDelete;t.appendChild(b);
+const i=data.flights.findIndex(x=>x.id===id);if(i<0)return;
+undoRecord={item:data.flights[i],index:i};data.flights.splice(i,1);persist();renderAll();toast('Flight deleted. Use Undo to restore.');
+const t=$('toast'),b=document.createElement('button');
+b.textContent=' Undo';b.style.cssText='background:transparent;border:0;color:white;font-weight:bold;cursor:pointer';b.onclick=undoDelete;t.appendChild(b)
 }
-function undoDelete(){if(!undoRecord)return;data.flights.splice(undoRecord.index,0,undoRecord.item);undoRecord=null;persist();renderAll();toast('Deletion undone')}
+function undoDelete(){
+if(!undoRecord)return;
+data.flights.splice(undoRecord.index,0,undoRecord.item);undoRecord=null;persist();renderAll();toast('Deletion undone')
+}
+
 function renderAirportDirectory(){
- const q=($('airportSearch')?.value||'').toLowerCase(),seen=new Set();
- const rows=allAirports().filter(a=>{const k=code(a);if(!k||seen.has(k))return false;seen.add(k);return [a.name,a.iata,a.icao,a.city,a.country].join(' ').toLowerCase().includes(q)}).slice(0,100);
- $('airportRows').innerHTML=rows.map(a=>`<tr><td><strong>${esc(a.name)}</strong><br><span class="muted">${esc(a.city||'')}</span></td><td>${esc(a.iata||'—')}<br><span class="muted">${esc(a.icao||'')}</span></td><td>${esc(a.country||'')}</td><td><div class="btn-row"><button class="btn small" onclick="useAirport('${esc(code(a))}')">Select</button><button class="fav" title="Favourite" onclick="toggleFavourite('${esc(code(a))}')">${data.favourites.includes(code(a))?'★':'☆'}</button></div></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No matching airports.</td></tr>';
- renderManagedRunways();
+const q=($('airportSearch')?.value||'').toLowerCase(),seen=new Set();
+const rows=allAirports().filter(a=>{const k=code(a);if(!k||seen.has(k))return false;seen.add(k);return [a.name,a.iata,a.icao,a.city,a.country].join(' ').toLowerCase().includes(q)}).slice(0,100);
+$('airportRows').innerHTML=rows.map(a=>`<tr><td><strong>${esc(a.name)}</strong><br><span class="muted">${esc(a.city||'')}</span></td><td>${esc(a.iata||'—')}<br><span class="muted">${esc(a.icao||'')}</span></td><td>${esc(a.country||'')}</td><td><div class="btn-row"><button class="btn small" onclick="useAirport('${esc(code(a))}')">Select</button><button class="fav" title="Favourite" onclick="toggleFavourite('${esc(code(a))}')">${data.favourites.includes(code(a))?'★':'☆'}</button></div></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No matching airports.</td></tr>';
+renderManagedRunways()
 }
 function useAirport(k){
- const a=allAirports().find(x=>code(x)===k);if(!a)return;saveAirport(a);data.active=k;persist();setupAirport();applyDefaults();renderRunways();renderManagedRunways();renderDashboard();toast('Active airport set');
+const a=allAirports().find(x=>code(x)===k);if(!a)return;
+saveAirport(a);data.active=k;persist();setupAirport();applyDefaults();renderRunways();renderManagedRunways();renderDashboard();toast('Active airport set')
 }
 function toggleFavourite(k){
- if(data.favourites.includes(k))data.favourites=data.favourites.filter(x=>x!==k);else data.favourites.push(k);
- const a=allAirports().find(x=>code(x)===k);if(a)saveAirport(a);persist();renderAirportDirectory();renderFavourites();
+if(data.favourites.includes(k))data.favourites=data.favourites.filter(x=>x!==k);else data.favourites.push(k);
+const a=allAirports().find(x=>code(x)===k);if(a)saveAirport(a);
+persist();renderAirportDirectory();renderFavourites()
 }
 function addCustomAirport(){
- const name=$('customName').value.trim(),iata=$('customIata').value.trim().toUpperCase(),icao=$('customIcao').value.trim().toUpperCase();
- if(!name||(!iata&&!icao)){toast('Enter a name and at least one airport code');return}
- const a={name,iata,icao,city:$('customLocation').value.trim(),country:'',timezone:$('customTimezone').value.trim(),runways:[]};
- saveAirport(a);data.active=code(a);persist();setupAirport();['customName','customIata','customIcao','customLocation','customTimezone'].forEach(id=>$(id).value='');renderAirportDirectory();applyDefaults();renderRunways();toast('Airport added');
+const name=$('customName').value.trim(),iata=$('customIata').value.trim().toUpperCase(),icao=$('customIcao').value.trim().toUpperCase();
+if(!name||(!iata&&!icao)){toast('Enter a name and at least one airport code');return}
+const a={name,iata,icao,city:$('customLocation').value.trim(),country:'',timezone:$('customTimezone').value.trim(),runways:[]};
+saveAirport(a);data.active=code(a);persist();setupAirport();
+['customName','customIata','customIcao','customLocation','customTimezone'].forEach(id=>$(id).value='');
+renderAirportDirectory();applyDefaults();renderRunways();toast('Airport added')
 }
 function renderManagedRunways(){
- const a=activeAirport();if(!a||!$('manageRunways'))return;$('runwayAirportTitle').textContent=a.iata||a.icao;
- $('manageRunways').innerHTML=(a.runways||[]).map(r=>`<button class="runway" onclick="removeRunway('${esc(r)}')">${esc(r)} ×</button>`).join('')||'<span class="hint">No custom runways saved.</span>';
+const a=activeAirport();if(!a||!$('manageRunways'))return;
+$('runwayAirportTitle').textContent=a.iata||a.icao;
+$('manageRunways').innerHTML=(a.runways||[]).map(r=>`<button class="runway" onclick="removeRunway('${esc(r)}')">${esc(r)} ×</button>`).join('')||'<span class="hint">No custom runways saved.</span>'
 }
 function addRunway(){
- const v=$('customRunway').value.trim().toUpperCase(),a=activeAirport();if(!v||!a)return;
- a.runways=a.runways||[];if(!a.runways.includes(v))a.runways.push(v);persist();$('customRunway').value='';renderManagedRunways();renderRunways();toast('Runway added');
+const v=$('customRunway').value.trim().toUpperCase(),a=activeAirport();if(!v||!a)return;
+a.runways=a.runways||[];if(!a.runways.includes(v))a.runways.push(v);
+persist();$('customRunway').value='';renderManagedRunways();renderRunways();toast('Runway added')
 }
-function removeRunway(v){const a=activeAirport();a.runways=(a.runways||[]).filter(x=>x!==v);persist();renderManagedRunways();renderRunways();toast('Runway removed')}
-function addReference(type,id){const v=$(id).value.trim();if(!v)return;data[type]=[...new Set([...data[type],v])];$(id).value='';persist();renderReferences();toast('Added')}
+function removeRunway(v){
+const a=activeAirport();a.runways=(a.runways||[]).filter(x=>x!==v);
+persist();renderManagedRunways();renderRunways();toast('Runway removed')
+}
+function addReference(type,id){
+const v=$(id).value.trim();if(!v)return;
+data[type]=[...new Set([...data[type],v])];$(id).value='';persist();renderReferences();toast('Added')
+}
 function removeReference(type,v){data[type]=data[type].filter(x=>x!==v);persist();renderReferences()}
 function renderReferences(){
- $('airlineList').innerHTML=data.airlines.map(x=>`<option value="${esc(x)}">`).join('');
- $('aircraftList').innerHTML=data.aircraft.map(x=>`<option value="${esc(x)}">`).join('');
- $('airlineItems').innerHTML=data.airlines.map(x=>`<div class="activity-item"><strong style="flex:1">${esc(x)}</strong><button class="btn small danger" onclick="removeReference('airlines','${esc(x)}')">Remove</button></div>`).join('');
- $('aircraftItems').innerHTML=data.aircraft.map(x=>`<div class="activity-item"><strong style="flex:1">${esc(x)}</strong><button class="btn small danger" onclick="removeReference('aircraft','${esc(x)}')">Remove</button></div>`).join('');
+$('airlineList').innerHTML=data.airlines.map(x=>`<option value="${esc(x)}">`).join('');
+$('aircraftList').innerHTML=data.aircraft.map(x=>`<option value="${esc(x)}">`).join('');
+$('airlineItems').innerHTML=data.airlines.map(x=>`<div class="activity-item"><strong style="flex:1">${esc(x)}</strong><button class="btn small danger" onclick="removeReference('airlines','${esc(x)}')">Remove</button></div>`).join('');
+$('aircraftItems').innerHTML=data.aircraft.map(x=>`<div class="activity-item"><strong style="flex:1">${esc(x)}</strong><button class="btn small danger" onclick="removeReference('aircraft','${esc(x)}')">Remove</button></div>`).join('')
 }
 function renderTemplates(){
- $('templateList').innerHTML=data.templates.map(t=>`<div class="activity-item"><div style="flex:1"><strong>${esc(t.name)}</strong><small>${t.heading==='plain'?'Plain heading':'Emoji heading'} · Registration ${esc(t.registration)} · Runway ${esc(t.runway)}</small></div><button class="btn small" onclick="applyTemplate('${esc(t.id)}')">Use</button><button class="btn small danger" onclick="deleteTemplate('${esc(t.id)}')">Delete</button></div>`).join('')||'<div class="empty">No custom templates saved.</div>';
- const built=CALL_OUT_STYLES.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
- const custom=data.templates.map(t=>`<option value="${esc(t.id)}">Custom: ${esc(t.name)}</option>`).join('');
- $('templateSelect').innerHTML='<optgroup label="Built-in callout styles">'+built+'</optgroup>'+(data.templates.length?'<optgroup label="Your saved templates">'+custom+'</optgroup>':'');
- if(!CALL_OUT_STYLES.some(t=>t.id===templateId)&&!data.templates.some(t=>t.id===templateId))templateId='style-standard';
- $('templateSelect').value=templateId;
+$('templateList').innerHTML=data.templates.map(t=>`<div class="activity-item"><div style="flex:1"><strong>${esc(t.name)}</strong><small>${t.heading==='plain'?'Plain heading':'Emoji heading'} · Registration ${esc(t.registration)} · Runway ${esc(t.runway)}</small></div><button class="btn small" onclick="applyTemplate('${esc(t.id)}')">Use</button><button class="btn small danger" onclick="deleteTemplate('${esc(t.id)}')">Delete</button></div>`).join('')||'<div class="empty">No custom templates saved.</div>';
+const built=CALL_OUT_STYLES.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+const custom=data.templates.map(t=>`<option value="${esc(t.id)}">Custom: ${esc(t.name)}</option>`).join('');
+$('templateSelect').innerHTML='<optgroup label="Built-in callout styles">'+built+'</optgroup>'+(data.templates.length?'<optgroup label="Your saved templates">'+custom+'</optgroup>':'');
+if(!CALL_OUT_STYLES.some(t=>t.id===templateId)&&!data.templates.some(t=>t.id===templateId))templateId='style-standard';
+$('templateSelect').value=templateId
 }
 function saveTemplate(){
- const name=$('templateName').value.trim();if(!name){toast('Enter a template name');return}
- const t={id:'custom-'+Date.now(),name,heading:$('templateHeading').value,separator:$('templateSeparator').value,registration:$('templateRegistration').value,runway:$('templateRunway').value};
- data.templates.push(t);templateId=t.id;data.settings.calloutStyle=templateId;persist();renderTemplates();updatePreview();toast('Custom template saved');
+const name=$('templateName').value.trim();if(!name){toast('Enter a template name');return}
+const t={id:'custom-'+Date.now(),name,heading:$('templateHeading').value,separator:$('templateSeparator').value,registration:$('templateRegistration').value,runway:$('templateRunway').value};
+data.templates.push(t);templateId=t.id;data.settings.calloutStyle=templateId;persist();renderTemplates();updatePreview();toast('Custom template saved')
 }
 function applyTemplate(id){templateId=id;data.settings.calloutStyle=id;persist();$('templateSelect').value=id;updatePreview();toast('Template applied')}
 function selectTemplate(id){templateId=id;data.settings.calloutStyle=id;persist();updatePreview();saveDraft();toast('Callout style changed')}
 function deleteTemplate(id){
- if(data.templates.length<1){toast('No custom templates to delete');return}
- data.templates=data.templates.filter(t=>t.id!==id);
- if(templateId===id){templateId='style-standard';data.settings.calloutStyle=templateId}
- persist();renderTemplates();updatePreview();
+if(data.templates.length<1){toast('No custom templates to delete');return}
+data.templates=data.templates.filter(t=>t.id!==id);
+if(templateId===id){templateId='style-standard';data.settings.calloutStyle=templateId}
+persist();renderTemplates();updatePreview()
 }
+
 function startSession(){
- if(data.activeSession){toast('End your current session first');return}
- const name=$('sessionName').value.trim()||activeAirport().name+' — Reporting Session';
- data.activeSession={id:String(Date.now()),name,airport:data.active,started:new Date().toISOString(),ended:null};
- persist();$('sessionName').value='';renderSessions();renderDashboard();toast('Session started');
+if(data.activeSession){toast('End your current session first');return}
+const name=$('sessionName').value.trim()||activeAirport().name+' — Reporting Session';
+data.activeSession={id:String(Date.now()),name,airport:data.active,started:new Date().toISOString(),ended:null};
+persist();$('sessionName').value='';renderSessions();renderDashboard();toast('Session started')
 }
 function endSession(){
- if(!data.activeSession){toast('No active session');return}
- const s=data.activeSession;s.ended=new Date().toISOString();data.sessions.unshift(s);data.activeSession=null;persist();renderSessions();renderDashboard();renderStatistics();toast('Session ended');
+if(!data.activeSession){toast('No active session');return}
+const s=data.activeSession;s.ended=new Date().toISOString();data.sessions.unshift(s);data.activeSession=null;
+persist();renderSessions();renderDashboard();renderStatistics();toast('Session ended')
 }
 function renderSessions(){
- const s=data.activeSession;
- $('activeSessionPanel').innerHTML=s?`<strong>${esc(s.name)}</strong><p class="sub">Started ${new Date(s.started).toLocaleString()}</p><div class="stat-line"><span>Airport</span><strong>${esc(s.airport)}</strong></div><div class="stat-line"><span>Reports in session</span><strong>${data.flights.filter(f=>f.sessionId===s.id).length}</strong></div>`:'<div class="empty">No active session. Start one before your next livestream.</div>';
- $('sessionHistory').innerHTML=data.sessions.map(s=>`<div class="activity-item"><div style="flex:1"><strong>${esc(s.name)}</strong><small>${new Date(s.started).toLocaleString()} · ${esc(s.airport)}</small></div><span class="pill">${data.flights.filter(f=>f.sessionId===s.id).length} reports</span></div>`).join('')||'<div class="empty">No completed sessions yet.</div>';
+const s=data.activeSession;
+$('activeSessionPanel').innerHTML=s?`<strong>${esc(s.name)}</strong><p class="sub">Started ${new Date(s.started).toLocaleString()}</p><div class="stat-line"><span>Airport</span><strong>${esc(s.airport)}</strong></div><div class="stat-line"><span>Reports in session</span><strong>${data.flights.filter(f=>f.sessionId===s.id).length}</strong></div>`:'<div class="empty">No active session. Start one before your next livestream.</div>';
+$('sessionHistory').innerHTML=data.sessions.map(s=>`<div class="activity-item"><div style="flex:1"><strong>${esc(s.name)}</strong><small>${new Date(s.started).toLocaleString()} · ${esc(s.airport)}</small></div><span class="pill">${data.flights.filter(f=>f.sessionId===s.id).length} reports</span></div>`).join('')||'<div class="empty">No completed sessions yet.</div>'
 }
+
 function rankCounts(key){
- const map={};data.flights.forEach(f=>{const v=(f[key]||'').trim();if(v)map[v]=(map[v]||0)+1});
- return Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,8);
+const map={};data.flights.forEach(f=>{const v=(f[key]||'').trim();if(v)map[v]=(map[v]||0)+1});
+return Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,8)
 }
 function renderRank(id,rows){
- const max=rows[0]?.[1]||1;
- $(id).innerHTML=rows.map(([name,n])=>`<div class="stat-line"><div style="flex:1"><strong>${esc(name)}</strong><div class="bar"><span style="width:${n/max*100}%"></span></div></div><strong>${n}</strong></div>`).join('')||'<div class="empty">No data available yet.</div>';
+const max=rows[0]?.[1]||1;
+$(id).innerHTML=rows.map(([name,n])=>`<div class="stat-line"><div style="flex:1"><strong>${esc(name)}</strong><div class="bar"><span style="width:${n/max*100}%"></span></div></div><strong>${n}</strong></div>`).join('')||'<div class="empty">No data available yet.</div>'
 }
 function renderStatistics(){
- const f=data.flights;$('statTotal').textContent=f.length;$('statArrivals').textContent=f.filter(x=>x.mode==='Arrival').length;$('statDepartures').textContent=f.filter(x=>x.mode==='Departure').length;$('statSessions').textContent=data.sessions.length+(data.activeSession?1:0);
- renderRank('airlineStats',rankCounts('airline'));renderRank('aircraftStats',rankCounts('aircraft'));
- const routes={};f.forEach(x=>{const k=x.origin+' → '+x.destination;routes[k]=(routes[k]||0)+1});
- renderRank('routeStats',Object.entries(routes).sort((a,b)=>b[1]-a[1]).slice(0,8));renderRank('runwayStats',rankCounts('runway'));
+const f=data.flights;
+$('statTotal').textContent=f.length;
+$('statArrivals').textContent=f.filter(x=>x.mode==='Arrival').length;
+$('statDepartures').textContent=f.filter(x=>x.mode==='Departure').length;
+$('statSessions').textContent=data.sessions.length+(data.activeSession?1:0);
+renderRank('airlineStats',rankCounts('airline'));
+renderRank('aircraftStats',rankCounts('aircraft'));
+const routes={};f.forEach(x=>{const k=x.origin+' → '+x.destination;routes[k]=(routes[k]||0)+1});
+renderRank('routeStats',Object.entries(routes).sort((a,b)=>b[1]-a[1]).slice(0,8));
+renderRank('runwayStats',rankCounts('runway'))
 }
+
 function exportCSV(){
- const keys=['mode','airline','flight','aircraft','registration','origin','destination','runway','notes','airport','time','sessionId'];
- const csv=[keys.join(','),...data.flights.map(f=>keys.map(k=>'"'+String(f[k]||'').replace(/"/g,'""')+'"').join(','))].join('\n');
- download(csv,'flight-history.csv','text/csv');toast('CSV exported');
+const keys=['mode','airline','flight','aircraft','registration','origin','destination','runway','notes','airport','time','sessionId'];
+const csv=[keys.join(','),...data.flights.map(f=>keys.map(k=>'"'+String(f[k]||'').replace(/"/g,'""')+'"').join(','))].join('\n');
+download(csv,'flight-history.csv','text/csv');toast('CSV exported')
 }
 function download(content,name,type){
- const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
-function backupData(){download(JSON.stringify(data,null,2),'flight-operations-backup.json','application/json');toast('Backup downloaded')}
+function backupData(){
+const backup={...data,checklist:checklistState};
+download(JSON.stringify(backup,null,2),'flight-operations-backup.json','application/json');
+toast('Backup downloaded')
+}
 function importBackup(e){
- const f=e.target.files[0];if(!f)return;const reader=new FileReader();
- reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!Array.isArray(x.airports)||!Array.isArray(x.flights))throw Error();
- if(!confirm('Import this backup? It replaces the current saved workspace. Download a backup first if needed.'))return;
- data={...clone(defaults),...x,settings:{...defaults.settings,...x.settings}};persist();location.reload()}catch{toast('Invalid backup file')}};
- reader.readAsText(f);e.target.value='';
+const f=e.target.files[0];if(!f)return;
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const x=JSON.parse(reader.result);
+if(!Array.isArray(x.airports)||!Array.isArray(x.flights))throw Error();
+if(!confirm('Import this backup? It replaces the current saved workspace. Download a backup first if needed.'))return;
+const importedChecklist=x.checklist;
+delete x.checklist;
+data={...clone(defaults),...x,settings:{...defaults.settings,...x.settings}};
+if(importedChecklist&&typeof importedChecklist==='object'){
+checklistState=importedChecklist;saveChecklist()
+}
+persist();location.reload()
+}catch{toast('Invalid backup file')}
+};
+reader.readAsText(f);e.target.value=''
 }
 function saveSettings(){
- data.settings.mode=$('defaultMode').value;data.settings.clock=$('clockFormat').value;data.settings.density=$('density').value;
- document.body.classList.toggle('compact',data.settings.density==='compact');persist();updateClock();toast('Settings saved');
+data.settings.mode=$('defaultMode').value;
+data.settings.clock=$('clockFormat').value;
+data.settings.density=$('density').value;
+document.body.classList.toggle('compact',data.settings.density==='compact');
+persist();updateClock();toast('Settings saved')
 }
 function clearAllData(){
- if(!confirm('This permanently deletes your saved flights, airports, sessions and settings from this browser. Continue?'))return;
- localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_draft');location.reload();
+if(!confirm('This permanently deletes your saved flights, airports, sessions and settings from this browser. Continue?'))return;
+localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_draft');localStorage.removeItem(CHECK_KEY);location.reload()
 }
-function renderAll(){setupAirport();renderDashboard();renderHistory();renderOperations();renderSessions();renderStatistics();renderManagedRunways();renderTemplates()}
+function renderAll(){
+setupAirport();renderDashboard();renderHistory();renderOperations();renderSessions();renderStatistics();renderManagedRunways();renderTemplates();renderChecklist()
+}
+
 function showSuggestions(id){
- const input=$(id),box=$(id+'Suggestions'),q=input.value.trim().toLowerCase();
- if(q.length<2){box.hidden=true;return}
- const matches=allAirports().filter(a=>[a.name,a.iata,a.icao,a.city,a.country].join(' ').toLowerCase().includes(q)).slice(0,9);
- box.innerHTML=matches.map(a=>`<button class="suggestion" type="button" data-code="${esc(code(a))}"><strong>${esc(a.name)}</strong><br><span class="muted">${esc(a.city||'')} · ${esc(a.iata||'')} · ${esc(a.icao||'')}</span></button>`).join('')||'<div class="suggestion">No match in loaded data. You can still enter an airport manually.</div>';
- box.hidden=false;
- box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  const a=allAirports().find(x=>code(x)===b.dataset.code);if(!a)return;
-  input.value=label(a);saveAirport(a);box.hidden=true;selectedRunway='';renderRunways();updatePreview();saveDraft();
- });
+const input=$(id),box=$(id+'Suggestions'),q=input.value.trim().toLowerCase();
+if(q.length<2){box.hidden=true;return}
+const matches=allAirports().filter(a=>[a.name,a.iata,a.icao,a.city,a.country].join(' ').toLowerCase().includes(q)).slice(0,9);
+box.innerHTML=matches.map(a=>`<button class="suggestion" type="button" data-code="${esc(code(a))}"><strong>${esc(a.name)}</strong><br><span class="muted">${esc(a.city||'')} · ${esc(a.iata||'')} · ${esc(a.icao||'')}</span></button>`).join('')||'<div class="suggestion">No match in loaded data. You can still enter an airport manually.</div>';
+box.hidden=false;
+box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+const a=allAirports().find(x=>code(x)===b.dataset.code);if(!a)return;
+input.value=label(a);saveAirport(a);box.hidden=true;selectedRunway='';renderRunways();updatePreview();saveDraft()
+})
 }
+
 ['origin','destination'].forEach(id=>{
- $(id).addEventListener('input',()=>{showSuggestions(id);selectedRunway='';renderRunways();updatePreview();saveDraft()});
- $(id).addEventListener('focus',()=>showSuggestions(id));
- $(id).addEventListener('blur',()=>setTimeout(()=>$(id+'Suggestions').hidden=true,180));
+$(id).addEventListener('input',()=>{showSuggestions(id);selectedRunway='';renderRunways();updatePreview();saveDraft()});
+$(id).addEventListener('focus',()=>showSuggestions(id));
+$(id).addEventListener('blur',()=>setTimeout(()=>$(id+'Suggestions').hidden=true,180))
 });
 ['airline','flightNumber','aircraft','registration','notes'].forEach(id=>$(id).addEventListener('input',()=>{updatePreview();saveDraft()}));
+
 document.addEventListener('keydown',e=>{
- if(!e.altKey)return;
- if(e.key.toLowerCase()==='a'){e.preventDefault();newReport('Arrival')}
- if(e.key.toLowerCase()==='d'){e.preventDefault();newReport('Departure')}
- if(e.key.toLowerCase()==='c'){e.preventDefault();copyCallout()}
- if(e.key.toLowerCase()==='s'){e.preventDefault();saveFlight()}
+if(!e.altKey)return;
+if(e.key.toLowerCase()==='a'){e.preventDefault();newReport('Arrival')}
+if(e.key.toLowerCase()==='d'){e.preventDefault();newReport('Departure')}
+if(e.key.toLowerCase()==='c'){e.preventDefault();copyCallout()}
+if(e.key.toLowerCase()==='s'){e.preventDefault();saveFlight()}
 });
+
 function init(){
- $('defaultMode').value=data.settings.mode;$('clockFormat').value=data.settings.clock;$('density').value=data.settings.density;
- document.body.classList.toggle('compact',data.settings.density==='compact');
- setupAirport();renderReferences();renderTemplates();renderAll();setMode(mode);
- try{const d=JSON.parse(localStorage.getItem(KEY+'_draft'));if(d)restoreDraft()}catch{}
- loadWorld();
+$('defaultMode').value=data.settings.mode;
+$('clockFormat').value=data.settings.clock;
+$('density').value=data.settings.density;
+document.body.classList.toggle('compact',data.settings.density==='compact');
+setupAirport();renderReferences();renderTemplates();renderAll();setMode(mode);
+try{const d=JSON.parse(localStorage.getItem(KEY+'_draft'));if(d)restoreDraft()}catch{}
+renderHelp();
+loadWorld()
 }
 init();
 </script>
