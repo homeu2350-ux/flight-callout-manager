@@ -4,62 +4,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0a0a0d">
+<meta name="theme-color" content="#09090c">
 <title>Flight Operations Manager</title>
 
 <style>
 :root {
-  --bg: #09090c;
-  --panel: #111116;
-  --panel2: #18181f;
-  --panel3: #202027;
-  --red: #e32636;
-  --red2: #ff394b;
-  --white: #f5f5f7;
-  --muted: #92929d;
-  --border: rgba(255,255,255,.09);
-  --green: #39c98a;
+  --bg:#09090c;
+  --panel:#111116;
+  --panel2:#18181f;
+  --panel3:#22222b;
+  --red:#e32636;
+  --red2:#ff394b;
+  --white:#f5f5f7;
+  --muted:#92929d;
+  --border:rgba(255,255,255,.09);
+  --green:#39c98a;
+  --font-scale:1;
+  --content-gap:18px;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
+
+html { min-height:100%; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--white);
-  background: var(--bg);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  overflow-x: hidden;
+  margin:0;
+  min-height:100vh;
+  color:var(--white);
+  background:var(--bg);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-size:calc(14px * var(--font-scale));
+  overflow-x:hidden;
 }
 
-/* ANIMATED BACKGROUND */
+button,input,select,textarea { font:inherit; }
+
+/* LIVE BACKGROUND */
 
 .background {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  pointer-events: none;
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  overflow:hidden;
+  pointer-events:none;
   background:
-    radial-gradient(ellipse at 15% 15%, rgba(227,38,54,.13), transparent 40%),
-    radial-gradient(ellipse at 85% 70%, rgba(227,38,54,.09), transparent 42%),
+    radial-gradient(ellipse at 12% 15%,rgba(227,38,54,.17),transparent 38%),
+    radial-gradient(ellipse at 85% 75%,rgba(227,38,54,.11),transparent 40%),
     #09090c;
 }
 
 .background::before,
 .background::after {
-  content: "";
-  position: absolute;
-  width: 650px;
-  height: 650px;
-  border: 1px solid rgba(227,38,54,.12);
-  border-radius: 50%;
-  animation: float 22s ease-in-out infinite alternate;
+  content:"";
+  position:absolute;
+  width:650px;
+  height:650px;
+  border:1px solid rgba(227,38,54,.13);
+  border-radius:50%;
+  animation:orbit 24s ease-in-out infinite alternate;
 }
 
 .background::before {
-  top: -350px;
-  right: -150px;
+  top:-390px;
+  right:-170px;
   box-shadow:
     0 0 0 55px rgba(227,38,54,.025),
     0 0 0 110px rgba(227,38,54,.018),
@@ -67,668 +74,900 @@ body {
 }
 
 .background::after {
-  bottom: -500px;
-  left: -180px;
-  animation-delay: -9s;
+  bottom:-490px;
+  left:-200px;
+  animation-delay:-10s;
+  animation-duration:30s;
   box-shadow:
     0 0 0 55px rgba(227,38,54,.025),
     0 0 0 110px rgba(227,38,54,.018);
 }
 
-@keyframes float {
-  from { transform: translate(0,0) rotate(0deg); }
-  to { transform: translate(45px,-35px) rotate(18deg); }
+.background-glow {
+  position:absolute;
+  width:450px;
+  height:450px;
+  border-radius:50%;
+  background:rgba(227,38,54,.055);
+  filter:blur(100px);
+  left:35%;
+  top:35%;
+  animation:glowMove 18s ease-in-out infinite alternate;
 }
 
-/* LAYOUT */
+@keyframes orbit {
+  from { transform:translate(0,0) rotate(0deg); }
+  to { transform:translate(55px,-40px) rotate(20deg); }
+}
+
+@keyframes glowMove {
+  from { transform:translate(-100px,-50px); }
+  to { transform:translate(140px,100px); }
+}
+
+body.no-background .background {
+  display:none;
+}
+
+body.no-background {
+  background:#09090c;
+}
+
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration:.01ms !important;
+  animation-iteration-count:1 !important;
+  transition-duration:.01ms !important;
+  scroll-behavior:auto !important;
+}
+
+/* APPLICATION LAYOUT */
 
 .app {
-  display: flex;
-  min-height: 100vh;
+  display:flex;
+  min-height:100vh;
 }
 
 .sidebar {
-  width: 245px;
-  flex-shrink: 0;
-  background: rgba(12,12,16,.94);
-  border-right: 1px solid var(--border);
-  padding: 25px 17px;
-  display: flex;
-  flex-direction: column;
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 10;
-  backdrop-filter: blur(20px);
+  width:245px;
+  flex-shrink:0;
+  background:rgba(12,12,16,.94);
+  border-right:1px solid var(--border);
+  padding:25px 17px;
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:0;
+  z-index:20;
+  backdrop-filter:blur(20px);
+  transition:transform .25s,width .25s;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 5px 8px 29px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:5px 8px 29px;
 }
 
 .brand-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg,var(--red),#971522);
-  font-size: 21px;
-  box-shadow: 0 5px 25px rgba(227,38,54,.22);
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--red),#971522);
+  font-size:21px;
+  box-shadow:0 5px 25px rgba(227,38,54,.22);
 }
 
 .brand-name {
-  font-weight: 850;
-  font-size: 13px;
-  letter-spacing: .6px;
+  font-weight:850;
+  font-size:13px;
+  letter-spacing:.6px;
 }
 
 .brand-sub {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 1.7px;
-  margin-top: 4px;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1.7px;
+  margin-top:4px;
 }
 
 .nav-label {
-  color: #666671;
-  font-size: 9px;
-  letter-spacing: 1.8px;
-  font-weight: 800;
-  padding: 17px 11px 9px;
+  color:#666671;
+  font-size:9px;
+  letter-spacing:1.8px;
+  font-weight:800;
+  padding:17px 11px 9px;
 }
 
 .nav-btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 12px 13px;
-  margin: 3px 0;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: #aaaab4;
-  cursor: pointer;
-  text-align: left;
-  font-size: 12px;
-  font-weight: 650;
-  transition: .2s;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:12px 13px;
+  margin:3px 0;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#aaaab4;
+  cursor:pointer;
+  text-align:left;
+  font-size:12px;
+  font-weight:650;
+  transition:.2s;
 }
 
 .nav-btn:hover {
-  background: rgba(255,255,255,.055);
-  color: white;
+  background:rgba(255,255,255,.055);
+  color:white;
 }
 
 .nav-btn.active {
-  background: linear-gradient(90deg,rgba(227,38,54,.2),rgba(227,38,54,.045));
-  color: white;
-  box-shadow: inset 3px 0 var(--red);
+  background:linear-gradient(90deg,rgba(227,38,54,.2),rgba(227,38,54,.045));
+  color:white;
+  box-shadow:inset 3px 0 var(--red);
 }
 
 .nav-icon {
-  font-size: 17px;
-  width: 20px;
-  text-align: center;
+  font-size:17px;
+  width:20px;
+  text-align:center;
 }
 
 .sidebar-bottom {
-  margin-top: auto;
-  padding: 13px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  margin-top:auto;
+  padding:13px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
 }
 
 .system-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 700;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:11px;
+  font-weight:700;
 }
 
 .status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 10px rgba(57,201,138,.7);
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 10px rgba(57,201,138,.7);
 }
 
 .sidebar-small {
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 7px;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:7px;
 }
 
 .main {
-  margin-left: 245px;
-  width: calc(100% - 245px);
-  min-width: 0;
+  margin-left:245px;
+  width:calc(100% - 245px);
+  min-width:0;
 }
 
 .topbar {
-  height: 72px;
-  border-bottom: 1px solid var(--border);
-  background: rgba(10,10,14,.76);
-  backdrop-filter: blur(18px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 34px;
-  position: sticky;
-  top: 0;
-  z-index: 5;
+  height:72px;
+  border-bottom:1px solid var(--border);
+  background:rgba(10,10,14,.76);
+  backdrop-filter:blur(18px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 34px;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
 
 .topbar-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
 .page-context {
-  font-size: 11px;
-  color: var(--muted);
+  font-size:11px;
+  color:var(--muted);
+  margin-top:3px;
 }
 
 .topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 17px;
+  display:flex;
+  align-items:center;
+  gap:17px;
 }
 
 .airport-pill {
-  background: rgba(227,38,54,.11);
-  border: 1px solid rgba(227,38,54,.25);
-  color: #ff7782;
-  border-radius: 7px;
-  padding: 8px 12px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  background:rgba(227,38,54,.11);
+  border:1px solid rgba(227,38,54,.25);
+  color:#ff7782;
+  border-radius:7px;
+  padding:8px 12px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
 }
 
 .clock {
-  color: #c5c5cc;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
+  color:#c5c5cc;
+  font-size:12px;
+  font-variant-numeric:tabular-nums;
 }
 
 .content {
-  max-width: 1500px;
-  margin: auto;
-  padding: 35px;
+  max-width:1550px;
+  margin:auto;
+  padding:35px;
 }
 
-.page { display: none; }
-.page.active { display: block; animation: appear .25s ease; }
+.page { display:none; }
+
+.page.active {
+  display:block;
+  animation:appear .25s ease;
+}
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity:0;transform:translateY(7px); }
+  to { opacity:1;transform:translateY(0); }
 }
 
 .page-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px;
-  margin-bottom: 27px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:20px;
+  margin-bottom:27px;
 }
 
 .eyebrow {
-  color: var(--red2);
-  font-size: 9px;
-  letter-spacing: 2.5px;
-  font-weight: 850;
-  margin-bottom: 10px;
+  color:var(--red2);
+  font-size:9px;
+  letter-spacing:2.5px;
+  font-weight:850;
+  margin-bottom:10px;
 }
 
 h1 {
-  font-size: clamp(25px,3vw,35px);
-  letter-spacing: -1.3px;
-  margin: 0;
-  font-weight: 850;
+  font-size:clamp(25px,3vw,35px);
+  letter-spacing:-1.3px;
+  margin:0;
+  font-weight:850;
 }
 
 .subtitle {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 8px;
-  line-height: 1.6;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:8px;
+  line-height:1.6;
 }
 
-/* COMPONENTS */
+/* CARDS */
 
 .card {
-  background: linear-gradient(145deg,rgba(24,24,31,.96),rgba(15,15,20,.96));
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 21px;
-  min-width: 0;
+  background:linear-gradient(145deg,rgba(24,24,31,.96),rgba(15,15,20,.96));
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:21px;
+  min-width:0;
 }
 
 .card-title {
-  font-size: 12px;
-  font-weight: 800;
-  margin-bottom: 17px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:17px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
 }
 
 .stats {
-  display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 14px;
-  margin-bottom: 19px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:19px;
 }
 
 .stat-card {
-  padding: 20px;
-  background: rgba(20,20,26,.91);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  position: relative;
-  overflow: hidden;
+  padding:20px;
+  background:rgba(20,20,26,.91);
+  border:1px solid var(--border);
+  border-radius:13px;
+  position:relative;
+  overflow:hidden;
 }
 
 .stat-card::after {
-  content: "";
-  position: absolute;
-  height: 2px;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(90deg,var(--red),transparent);
+  content:"";
+  position:absolute;
+  height:2px;
+  left:0;
+  right:0;
+  bottom:0;
+  background:linear-gradient(90deg,var(--red),transparent);
 }
 
 .stat-label {
-  font-size: 10px;
-  color: var(--muted);
-  font-weight: 750;
-  letter-spacing: 1px;
+  font-size:10px;
+  color:var(--muted);
+  font-weight:750;
+  letter-spacing:1px;
 }
 
 .stat-number {
-  font-size: 30px;
-  font-weight: 850;
-  margin-top: 12px;
-  letter-spacing: -1px;
+  font-size:30px;
+  font-weight:850;
+  margin-top:12px;
+  letter-spacing:-1px;
 }
 
 .stat-icon {
-  float: right;
-  font-size: 20px;
-  opacity: .7;
+  float:right;
+  font-size:20px;
+  opacity:.7;
 }
 
 .dashboard-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 17px;
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:17px;
 }
 
 .activity-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
 }
 
-.activity-item:last-child { border: 0; }
+.activity-item:last-child { border:0; }
 
 .activity-icon {
-  width: 33px;
-  height: 33px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  background: rgba(227,38,54,.12);
+  width:33px;
+  height:33px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:9px;
+  background:rgba(227,38,54,.12);
 }
 
 .activity-text {
-  font-size: 11px;
-  line-height: 1.5;
+  font-size:11px;
+  line-height:1.5;
 }
 
 .activity-time {
-  color: var(--muted);
-  font-size: 9px;
-  margin-top: 4px;
+  color:var(--muted);
+  font-size:9px;
+  margin-top:4px;
 }
 
 .quick-actions {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 10px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
 }
 
 .quick-action {
-  background: #1b1b23;
-  border: 1px solid var(--border);
-  color: white;
-  border-radius: 10px;
-  padding: 17px 12px;
-  cursor: pointer;
-  text-align: left;
-  transition: .2s;
+  background:#1b1b23;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:10px;
+  padding:17px 12px;
+  cursor:pointer;
+  text-align:left;
+  transition:.2s;
 }
 
 .quick-action:hover {
-  border-color: var(--red);
-  transform: translateY(-2px);
+  border-color:var(--red);
+  transform:translateY(-2px);
 }
 
 .quick-action span {
-  display: block;
-  font-size: 21px;
-  margin-bottom: 10px;
+  display:block;
+  font-size:21px;
+  margin-bottom:10px;
 }
 
-.quick-action strong { font-size: 11px; }
+.quick-action strong { font-size:11px; }
+
 .quick-action small {
-  display: block;
-  color: var(--muted);
-  margin-top: 5px;
-  font-size: 9px;
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+  font-size:9px;
 }
 
-/* BUTTONS AND FORMS */
+/* BUTTONS */
 
 .btn {
-  border: 1px solid var(--border);
-  background: var(--panel2);
-  color: white;
-  border-radius: 8px;
-  padding: 10px 15px;
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 750;
-  transition: .2s;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:white;
+  border-radius:8px;
+  padding:10px 15px;
+  cursor:pointer;
+  font-size:11px;
+  font-weight:750;
+  transition:.2s;
 }
 
-.btn:hover { border-color: var(--red); }
+.btn:hover { border-color:var(--red); }
 
 .btn-primary {
-  background: linear-gradient(135deg,var(--red),#b51525);
-  border-color: var(--red);
-  box-shadow: 0 5px 17px rgba(227,38,54,.15);
+  background:linear-gradient(135deg,var(--red),#b51525);
+  border-color:var(--red);
+  box-shadow:0 5px 17px rgba(227,38,54,.15);
 }
 
 .btn-primary:hover {
-  background: var(--red2);
-  box-shadow: 0 5px 22px rgba(227,38,54,.3);
+  background:var(--red2);
+  box-shadow:0 5px 22px rgba(227,38,54,.3);
 }
 
 .btn-danger {
-  color: #ff7883;
-  border-color: rgba(227,38,54,.3);
+  color:#ff7883;
+  border-color:rgba(227,38,54,.3);
 }
 
-.btn-small { padding: 7px 10px; font-size: 10px; }
+.btn-small {
+  padding:7px 10px;
+  font-size:10px;
+}
+
+/* FORMS */
 
 .form-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 15px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
 }
 
-.field { min-width: 0; }
-.field.full { grid-column: 1/-1; }
+.field { min-width:0; }
+.field.full { grid-column:1/-1; }
 
 label {
-  display: block;
-  color: #b9b9c2;
-  font-size: 10px;
-  font-weight: 750;
-  margin-bottom: 8px;
-  letter-spacing: .35px;
+  display:block;
+  color:#b9b9c2;
+  font-size:10px;
+  font-weight:750;
+  margin-bottom:8px;
+  letter-spacing:.35px;
 }
 
-input, select, textarea {
-  width: 100%;
-  color: white;
-  background: #0d0d12;
-  border: 1px solid #303039;
-  border-radius: 8px;
-  padding: 11px 12px;
-  font-family: inherit;
-  font-size: 12px;
-  outline: none;
-  transition: .2s;
+input,select,textarea {
+  width:100%;
+  color:white;
+  background:#0d0d12;
+  border:1px solid #303039;
+  border-radius:8px;
+  padding:11px 12px;
+  font-family:inherit;
+  font-size:12px;
+  outline:none;
+  transition:.2s;
 }
 
-input:focus, select:focus, textarea:focus {
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(227,38,54,.1);
+input:focus,select:focus,textarea:focus {
+  border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(227,38,54,.1);
 }
 
-input::placeholder, textarea::placeholder { color: #666671; }
+input::placeholder,textarea::placeholder { color:#666671; }
 
-select option { background: #15151b; }
+select option { background:#15151b; }
 
 textarea {
-  resize: vertical;
-  min-height: 75px;
+  resize:vertical;
+  min-height:75px;
 }
 
 .form-section {
-  color: var(--red2);
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 1.4px;
-  padding-bottom: 10px;
-  margin: 5px 0 14px;
-  border-bottom: 1px solid var(--border);
+  color:var(--red2);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:1.4px;
+  padding-bottom:10px;
+  margin:5px 0 14px;
+  border-bottom:1px solid var(--border);
 }
 
 .callout-layout {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 18px;
-  align-items: start;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:18px;
+  align-items:start;
 }
 
 .callout-preview {
-  background: #08080b;
-  border: 1px solid rgba(227,38,54,.32);
-  border-radius: 11px;
-  padding: 19px;
-  min-height: 200px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-family: "Segoe UI",Arial,sans-serif;
-  font-size: 12px;
-  line-height: 1.65;
-  color: #f2f2f4;
+  background:#08080b;
+  border:1px solid rgba(227,38,54,.32);
+  border-radius:11px;
+  padding:19px;
+  min-height:200px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-family:"Segoe UI",Arial,sans-serif;
+  font-size:12px;
+  line-height:1.65;
+  color:#f2f2f4;
 }
 
 .char-counter {
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--green);
+  font-size:11px;
+  font-weight:800;
+  color:var(--green);
 }
 
-.char-counter.warning { color: #ffb44b; }
+.char-counter.warning { color:#ffb44b; }
 
 .form-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 17px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:17px;
 }
 
 .helper {
-  font-size: 10px;
-  color: var(--muted);
-  line-height: 1.6;
-  margin-top: 9px;
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.6;
+  margin-top:9px;
 }
 
-/* TABLES AND LISTS */
+/* TABLES */
 
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x:auto; }
 
 table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 11px;
-  min-width: 500px;
+  width:100%;
+  border-collapse:collapse;
+  font-size:11px;
+  min-width:500px;
 }
 
 th {
-  color: #858590;
-  font-size: 9px;
-  letter-spacing: 1px;
-  text-align: left;
-  padding: 12px;
-  border-bottom: 1px solid var(--border);
+  color:#858590;
+  font-size:9px;
+  letter-spacing:1px;
+  text-align:left;
+  padding:12px;
+  border-bottom:1px solid var(--border);
 }
 
 td {
-  padding: 14px 12px;
-  border-bottom: 1px solid rgba(255,255,255,.055);
-  color: #d3d3da;
+  padding:14px 12px;
+  border-bottom:1px solid rgba(255,255,255,.055);
+  color:#d3d3da;
 }
 
-tr:last-child td { border-bottom: 0; }
+tr:last-child td { border-bottom:0; }
 
 .tag {
-  display: inline-block;
-  border-radius: 5px;
-  padding: 5px 7px;
-  font-size: 9px;
-  font-weight: 850;
-  background: rgba(227,38,54,.13);
-  color: #ff7b86;
+  display:inline-block;
+  border-radius:5px;
+  padding:5px 7px;
+  font-size:9px;
+  font-weight:850;
+  background:rgba(227,38,54,.13);
+  color:#ff7b86;
 }
 
 .empty {
-  color: var(--muted);
-  font-size: 11px;
-  padding: 25px 5px;
-  text-align: center;
+  color:var(--muted);
+  font-size:11px;
+  padding:25px 5px;
+  text-align:center;
 }
 
 .search-row {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 15px;
+  display:flex;
+  gap:10px;
+  margin-bottom:15px;
 }
 
-.search-row input { flex: 1; }
+.search-row input { flex:1; }
 
 .airport-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px;
-  background: #17171e;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  margin-bottom: 9px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px;
+  background:#17171e;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin-bottom:9px;
 }
 
 .airport-code {
-  font-size: 19px;
-  font-weight: 900;
-  color: white;
+  font-size:19px;
+  font-weight:900;
+  color:white;
 }
 
 .airport-name {
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 4px;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:4px;
 }
 
 .update-item {
-  padding: 17px 0;
-  border-bottom: 1px solid var(--border);
+  padding:17px 0;
+  border-bottom:1px solid var(--border);
 }
 
-.update-item:last-child { border: 0; }
+.update-item:last-child { border:0; }
 
 .update-version {
-  color: var(--red2);
-  font-size: 10px;
-  font-weight: 850;
+  color:var(--red2);
+  font-size:10px;
+  font-weight:850;
 }
 
 .update-title {
-  font-size: 13px;
-  font-weight: 800;
-  margin: 7px 0;
+  font-size:13px;
+  font-weight:800;
+  margin:7px 0;
 }
 
 .update-description {
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.6;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
 }
 
-.mobile-menu { display: none; }
+/* SETTINGS */
+
+.settings-section {
+  max-width:850px;
+  margin-bottom:17px;
+}
+
+.setting-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.setting-row:last-child { border-bottom:0; }
+
+.setting-info {
+  min-width:0;
+  flex:1;
+}
+
+.setting-name {
+  font-size:12px;
+  font-weight:750;
+}
+
+.setting-description {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+  margin-top:5px;
+}
+
+.setting-control {
+  width:min(230px,42%);
+  flex-shrink:0;
+}
+
+.setting-control select { width:100%; }
+
+.toggle {
+  width:43px;
+  height:24px;
+  appearance:none;
+  background:#383840;
+  border-radius:30px;
+  position:relative;
+  cursor:pointer;
+  transition:.2s;
+  border:0;
+  flex-shrink:0;
+}
+
+.toggle::before {
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:white;
+  left:3px;
+  top:3px;
+  transition:.2s;
+}
+
+.toggle:checked {
+  background:var(--red);
+}
+
+.toggle:checked::before {
+  transform:translateX(19px);
+}
+
+.setting-row .toggle {
+  width:43px;
+  padding:0;
+}
+
+.settings-note {
+  padding:13px;
+  background:rgba(227,38,54,.07);
+  border:1px solid rgba(227,38,54,.17);
+  border-radius:9px;
+  color:#c5c5cc;
+  font-size:10px;
+  line-height:1.6;
+  margin-top:14px;
+}
+
+/* LAYOUT MODES */
+
+body.compact-mode .content { padding:22px; }
+body.compact-mode .card { padding:16px; }
+body.compact-mode .stats { gap:9px; }
+body.compact-mode .stat-card { padding:15px; }
+
+body.spacious-mode .content { padding:45px; }
+body.spacious-mode .card { padding:26px; }
+body.spacious-mode .stats { gap:19px; }
+
+body.large-text { --font-scale:1.13; }
+body.small-text { --font-scale:.91; }
+
+body.orientation-portrait .stats {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+body.orientation-portrait .dashboard-grid,
+body.orientation-portrait .callout-layout {
+  grid-template-columns:1fr;
+}
+
+body.orientation-landscape .stats {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+body.orientation-landscape .dashboard-grid {
+  grid-template-columns:1.4fr 1fr;
+}
+
+body.orientation-landscape .callout-layout {
+  grid-template-columns:1.1fr .9fr;
+}
+
+/* MOBILE */
+
+.mobile-menu { display:none; }
 
 .toast {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  background: #1a1a22;
-  border: 1px solid rgba(57,201,138,.4);
-  color: white;
-  padding: 13px 17px;
-  border-radius: 9px;
-  font-size: 11px;
-  z-index: 50;
-  box-shadow: 0 10px 35px rgba(0,0,0,.4);
-  animation: appear .2s ease;
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:#1a1a22;
+  border:1px solid rgba(57,201,138,.4);
+  color:white;
+  padding:13px 17px;
+  border-radius:9px;
+  font-size:11px;
+  z-index:50;
+  box-shadow:0 10px 35px rgba(0,0,0,.4);
+  animation:appear .2s ease;
 }
 
-.hidden { display: none !important; }
-
-/* RESPONSIVE */
+.hidden { display:none !important; }
 
 @media(max-width:1050px) {
-  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .dashboard-grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dashboard-grid { grid-template-columns:1fr; }
 }
 
 @media(max-width:760px) {
   .sidebar {
-    transform: translateX(-100%);
-    transition: .25s;
+    transform:translateX(-100%);
+    width:260px;
   }
-  .sidebar.open { transform: translateX(0); }
-  .main { margin-left: 0; width: 100%; }
-  .mobile-menu { display: inline-block; }
-  .topbar { padding: 0 16px; }
-  .content { padding: 23px 16px; }
-  .callout-layout { grid-template-columns: 1fr; }
-  .page-heading { align-items: flex-start; flex-direction: column; }
-  .form-grid { grid-template-columns: 1fr; }
-  .field.full { grid-column: auto; }
-  .clock { display: none; }
+
+  .sidebar.open { transform:translateX(0); }
+
+  .main {
+    margin-left:0;
+    width:100%;
+  }
+
+  .mobile-menu { display:inline-block; }
+  .topbar { padding:0 16px; }
+  .content { padding:23px 16px; }
+
+  .callout-layout,
+  .dashboard-grid { grid-template-columns:1fr; }
+
+  .page-heading {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .form-grid { grid-template-columns:1fr; }
+  .field.full { grid-column:auto; }
+  .clock { display:none; }
+
+  body.orientation-landscape .callout-layout,
+  body.orientation-landscape .dashboard-grid {
+    grid-template-columns:1fr;
+  }
+
+  .setting-row {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .setting-control { width:100%; }
+}
+
+@media(max-width:430px) {
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .stat-number { font-size:24px; }
+  .topbar-right { gap:7px; }
+  .airport-pill { font-size:9px;padding:7px; }
+  .quick-actions { grid-template-columns:1fr 1fr; }
+}
+
+@media(orientation:portrait) {
+  body.orientation-auto .stats {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  body.orientation-auto .dashboard-grid,
+  body.orientation-auto .callout-layout {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(orientation:landscape) {
+  body.orientation-auto .stats {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+
+  body.orientation-auto .dashboard-grid {
+    grid-template-columns:1.4fr 1fr;
+  }
+
+  body.orientation-auto .callout-layout {
+    grid-template-columns:1.1fr .9fr;
+  }
 }
 </style>
 </head>
 
-<body>
+<body class="orientation-auto">
 
-<div class="background"></div>
+<div class="background" id="background">
+  <div class="background-glow"></div>
+</div>
 
 <div class="app">
-
-<!-- SIDEBAR -->
 
 <aside class="sidebar" id="sidebar">
 
@@ -779,458 +1018,610 @@ tr:last-child td { border-bottom: 0; }
       <span class="status-dot"></span>
       ALL SYSTEMS OPERATIONAL
     </div>
-    <div class="sidebar-small">Flight Operations Manager · v2.0</div>
+    <div class="sidebar-small">Flight Operations Manager · v2.1</div>
   </div>
 
 </aside>
 
-<!-- MAIN -->
-
 <main class="main">
 
-  <header class="topbar">
-    <div class="topbar-left">
-      <button class="btn mobile-menu" onclick="toggleSidebar()">☰</button>
-      <div>
-        <div style="font-size:12px;font-weight:850">OPERATIONS CENTRE</div>
-        <div class="page-context" id="breadcrumb">Dashboard / Overview</div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="btn mobile-menu" onclick="toggleSidebar()">☰</button>
+    <div>
+      <div style="font-size:12px;font-weight:850">OPERATIONS CENTRE</div>
+      <div class="page-context" id="breadcrumb">Dashboard / Overview</div>
+    </div>
+  </div>
+
+  <div class="topbar-right">
+    <div class="airport-pill" id="topAirport">YYZ · TORONTO</div>
+    <div class="clock" id="clock">--:--:--</div>
+  </div>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="page-dashboard">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">FLIGHT OPERATIONS / OVERVIEW</div>
+      <h1>Operations Dashboard</h1>
+      <div class="subtitle">Your central workspace for flight reporting and operations.</div>
+    </div>
+    <button class="btn btn-primary" onclick="showPage('create')">＋ New Callout</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <span class="stat-icon">🛫</span>
+      <div class="stat-label">DEPARTURES</div>
+      <div class="stat-number" id="departureCount">0</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">🛬</span>
+      <div class="stat-label">ARRIVALS</div>
+      <div class="stat-number" id="arrivalCount">0</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">✈</span>
+      <div class="stat-label">TOTAL CALLOUTS</div>
+      <div class="stat-number" id="totalCount">0</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">☆</span>
+      <div class="stat-label">SAVED CALLOUTS</div>
+      <div class="stat-number" id="savedCount">0</div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <div class="card">
+      <div class="card-title">
+        RECENT ACTIVITY
+        <span class="tag">LIVE LOCAL DATA</span>
+      </div>
+      <div id="recentActivity">
+        <div class="empty">No flight activity yet. Create your first callout.</div>
       </div>
     </div>
 
-    <div class="topbar-right">
-      <div class="airport-pill" id="topAirport">YYZ · TORONTO</div>
-      <div class="clock" id="clock">--:--:--</div>
+    <div class="card">
+      <div class="card-title">QUICK ACTIONS</div>
+      <div class="quick-actions">
+        <button class="quick-action" onclick="startCallout('Departure')">
+          <span>🛫</span>
+          <strong>Departure</strong>
+          <small>Create departure report</small>
+        </button>
+        <button class="quick-action" onclick="startCallout('Arrival')">
+          <span>🛬</span>
+          <strong>Arrival</strong>
+          <small>Create arrival report</small>
+        </button>
+        <button class="quick-action" onclick="showPage('history')">
+          <span>◷</span>
+          <strong>History</strong>
+          <small>Review past reports</small>
+        </button>
+        <button class="quick-action" onclick="showPage('settings')">
+          <span>⚙</span>
+          <strong>Settings</strong>
+          <small>Configure your workspace</small>
+        </button>
+      </div>
     </div>
-  </header>
-
-  <div class="content">
-
-    <!-- DASHBOARD -->
-
-    <section class="page active" id="page-dashboard">
-
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">FLIGHT OPERATIONS / OVERVIEW</div>
-          <h1>Operations Dashboard</h1>
-          <div class="subtitle">Your central workspace for flight reporting and operations.</div>
-        </div>
-        <button class="btn btn-primary" onclick="showPage('create')">＋ New Callout</button>
-      </div>
-
-      <div class="stats">
-        <div class="stat-card">
-          <span class="stat-icon">🛫</span>
-          <div class="stat-label">DEPARTURES</div>
-          <div class="stat-number" id="departureCount">0</div>
-        </div>
-        <div class="stat-card">
-          <span class="stat-icon">🛬</span>
-          <div class="stat-label">ARRIVALS</div>
-          <div class="stat-number" id="arrivalCount">0</div>
-        </div>
-        <div class="stat-card">
-          <span class="stat-icon">✈</span>
-          <div class="stat-label">TOTAL CALLOUTS</div>
-          <div class="stat-number" id="totalCount">0</div>
-        </div>
-        <div class="stat-card">
-          <span class="stat-icon">☆</span>
-          <div class="stat-label">SAVED CALLOUTS</div>
-          <div class="stat-number" id="savedCount">0</div>
-        </div>
-      </div>
-
-      <div class="dashboard-grid">
-
-        <div class="card">
-          <div class="card-title">
-            RECENT ACTIVITY
-            <span class="tag">LIVE LOCAL DATA</span>
-          </div>
-          <div id="recentActivity">
-            <div class="empty">No flight activity yet. Create your first callout.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">QUICK ACTIONS</div>
-          <div class="quick-actions">
-            <button class="quick-action" onclick="startCallout('Departure')">
-              <span>🛫</span>
-              <strong>Departure</strong>
-              <small>Create departure report</small>
-            </button>
-            <button class="quick-action" onclick="startCallout('Arrival')">
-              <span>🛬</span>
-              <strong>Arrival</strong>
-              <small>Create arrival report</small>
-            </button>
-            <button class="quick-action" onclick="showPage('history')">
-              <span>◷</span>
-              <strong>History</strong>
-              <small>Review past reports</small>
-            </button>
-            <button class="quick-action" onclick="showPage('settings')">
-              <span>⚙</span>
-              <strong>Settings</strong>
-              <small>Configure your airport</small>
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="card" style="margin-top:17px">
-        <div class="card-title">OPERATIONS INFORMATION</div>
-        <div class="dashboard-grid">
-          <div>
-            <div class="stat-label">PRIMARY AIRPORT</div>
-            <div style="font-size:25px;font-weight:900;margin-top:7px" id="dashboardAirportCode">YYZ</div>
-            <div class="subtitle" id="dashboardAirportName">Toronto Pearson International Airport</div>
-          </div>
-          <div>
-            <div class="stat-label">SYSTEM VERSION</div>
-            <div style="font-size:25px;font-weight:900;margin-top:7px">2.0</div>
-            <div class="subtitle">Flight Operations Manager</div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- CREATE CALLOUT -->
-
-    <section class="page" id="page-create">
-
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">FLIGHT REPORTING / NEW ENTRY</div>
-          <h1>Create Flight Callout</h1>
-          <div class="subtitle">Enter flight information and generate your formatted report.</div>
-        </div>
-      </div>
-
-      <div class="callout-layout">
-
-        <div class="card">
-
-          <div class="card-title">FLIGHT INFORMATION</div>
-
-          <div class="form-grid">
-
-            <div class="field full">
-              <div class="form-section">01 / FLIGHT DETAILS</div>
-            </div>
-
-            <div class="field">
-              <label>CALLOUT TYPE</label>
-              <select id="type" onchange="updatePreview()">
-                <option value="Departure">Departure</option>
-                <option value="Arrival">Arrival</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label>FLIGHT NUMBER</label>
-              <input id="flightNumber" placeholder="Example: POE421" oninput="updatePreview()">
-            </div>
-
-            <div class="field">
-              <label>AIRLINE</label>
-              <input id="airline" placeholder="Example: Porter Airlines" oninput="updatePreview()">
-            </div>
-
-            <div class="field">
-              <label>AIRCRAFT TYPE</label>
-              <input id="aircraft" list="aircraftList" placeholder="Search aircraft..." oninput="updatePreview()">
-              <datalist id="aircraftList"></datalist>
-            </div>
-
-            <div class="field">
-              <label>REGISTRATION</label>
-              <input id="registration" placeholder="Example: C-GKQX" oninput="updatePreview()">
-            </div>
-
-            <div class="field">
-              <label>RUNWAY</label>
-              <input id="runway" placeholder="Example: 06L" oninput="updatePreview()">
-            </div>
-
-            <div class="field full">
-              <div class="form-section">02 / AIRPORT INFORMATION</div>
-            </div>
-
-            <div class="field">
-              <label>DEPARTURE AIRPORT</label>
-              <input id="departureAirport" placeholder="Example: YYZ" oninput="updatePreview()">
-            </div>
-
-            <div class="field">
-              <label>ARRIVAL AIRPORT</label>
-              <input id="arrivalAirport" placeholder="Example: YOW" oninput="updatePreview()">
-            </div>
-
-            <div class="field">
-              <label>GATE / TERMINAL</label>
-              <input id="gate" placeholder="Example: Gate 12" oninput="updatePreview()">
-            </div>
-
-            <div class="field">
-              <label>FLIGHT CATEGORY</label>
-              <select id="category" onchange="updatePreview()">
-                <option value="">Select category</option>
-                <option>Passenger</option>
-                <option>Cargo</option>
-                <option>Private</option>
-                <option>Charter</option>
-                <option>Training</option>
-                <option>Medical</option>
-                <option>Military</option>
-                <option>Other</option>
-              </select>
-            </div>
-
-            <div class="field full">
-              <div class="form-section">03 / ADDITIONAL INFORMATION</div>
-            </div>
-
-            <div class="field full">
-              <label>NOTES / ADDITIONAL DETAILS</label>
-              <textarea id="notes" placeholder="Optional information..." oninput="updatePreview()"></textarea>
-            </div>
-
-          </div>
-
-          <div class="form-actions">
-            <button class="btn btn-primary" onclick="saveCallout()">Save Callout</button>
-            <button class="btn" onclick="resetForm()">Clear Form</button>
-          </div>
-
-          <div class="helper">
-            Your main airport and configuration are saved separately and will not be cleared when you reset the flight form.
-          </div>
-
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            CALLOUT PREVIEW
-            <span class="char-counter" id="charCount">0 / 188</span>
-          </div>
-
-          <div class="callout-preview" id="preview">🛫 DEPARTURE - FLIGHT
-
-  - ✈️ Airline: 
-  - 🛩️ Aircraft: 
-  - 📝 Registration: 
-  - 📍 Route: </div>
-
-          <div class="helper">
-            The generated message is limited to 188 characters, including spaces and line breaks.
-          </div>
-
-          <div class="form-actions">
-            <button class="btn btn-primary" onclick="copyCallout()">▣ Copy Callout</button>
-            <button class="btn" onclick="saveCallout()">☆ Save</button>
-          </div>
-
-          <div class="helper" id="previewStatus">Your callout will appear here as you enter information.</div>
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- HISTORY -->
-
-    <section class="page" id="page-history">
-
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">FLIGHT RECORDS / ARCHIVE</div>
-          <h1>Flight History</h1>
-          <div class="subtitle">Review previously created flight reports.</div>
-        </div>
-        <button class="btn btn-danger" onclick="clearHistory()">Clear History</button>
-      </div>
-
-      <div class="card">
-        <div class="search-row">
-          <input id="historySearch" placeholder="Search flight number, airline or aircraft..." oninput="renderHistory()">
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>FLIGHT</th>
-                <th>TYPE</th>
-                <th>AIRLINE</th>
-                <th>AIRCRAFT</th>
-                <th>DATE</th>
-                <th>ACTIONS</th>
-              </tr>
-            </thead>
-            <tbody id="historyTable"></tbody>
-          </table>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- SAVED CALLOUTS -->
-
-    <section class="page" id="page-saved">
-
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">PERSONAL COLLECTION</div>
-          <h1>Saved Callouts</h1>
-          <div class="subtitle">Keep frequently used flight reports available.</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">YOUR SAVED REPORTS</div>
-        <div id="savedList"></div>
-      </div>
-
-    </section>
-
-    <!-- AIRPORTS -->
-
-    <section class="page" id="page-airports">
-
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">REFERENCE / AIRPORT DATABASE</div>
-          <h1>Airport Directory</h1>
-          <div class="subtitle">Look up airport codes and manage your airport list.</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="form-grid">
-          <div class="field">
-            <label>AIRPORT CODE</label>
-            <input id="newAirportCode" placeholder="Example: YHZ">
-          </div>
-          <div class="field">
-            <label>AIRPORT NAME</label>
-            <input id="newAirportName" placeholder="Example: Halifax Stanfield International Airport">
-          </div>
-        </div>
-        <div class="form-actions">
-          <button class="btn btn-primary" onclick="addAirport()">＋ Add Airport</button>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:17px">
-        <div class="search-row">
-          <input id="airportSearch" placeholder="Search airport code or name..." oninput="renderAirports()">
-        </div>
-        <div id="airportList"></div>
-      </div>
-
-    </section>
-
-    <!-- UPDATES -->
-
-    <section class="page" id="page-updates">
-
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">SYSTEM INFORMATION / CHANGELOG</div>
-          <h1>What's New</h1>
-          <div class="subtitle">Updates, improvements and new features.</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="update-item">
-          <div class="update-version">VERSION 2.0 · CURRENT</div>
-          <div class="update-title">Complete Operations Centre Redesign</div>
-          <div class="update-description">
-            A new dashboard, redesigned navigation, animated background, red and black visual theme, and improved flight reporting workspace.
-          </div>
-        </div>
-        <div class="update-item">
-          <div class="update-version">VERSION 2.0</div>
-          <div class="update-title">Improved Flight Callouts</div>
-          <div class="update-description">
-            Updated callout formatting, live preview, character counting and a strict 188-character message limit.
-          </div>
-        </div>
-        <div class="update-item">
-          <div class="update-version">VERSION 2.0</div>
-          <div class="update-title">Expanded Aircraft Directory</div>
-          <div class="update-description">
-            Searchable Airbus, Boeing and Embraer aircraft selections.
-          </div>
-        </div>
-        <div class="update-item">
-          <div class="update-version">VERSION 2.0</div>
-          <div class="update-title">Saved Reports and Airport Settings</div>
-          <div class="update-description">
-            Local saved callouts, history, airport directory and persistent main airport configuration.
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- SETTINGS -->
-
-    <section class="page" id="page-settings">
-
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">CONFIGURATION / PREFERENCES</div>
-          <h1>System Settings</h1>
-          <div class="subtitle">Manage your permanent airport and operations preferences.</div>
-        </div>
-      </div>
-
-      <div class="card" style="max-width:750px">
-        <div class="card-title">PRIMARY AIRPORT SETTINGS</div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label>MAIN AIRPORT CODE</label>
-            <input id="settingAirportCode" placeholder="YYZ">
-          </div>
-          <div class="field">
-            <label>AIRPORT NAME</label>
-            <input id="settingAirportName" placeholder="Toronto Pearson International Airport">
-          </div>
-          <div class="field full">
-            <label>DEFAULT AIRLINE (OPTIONAL)</label>
-            <input id="settingAirline" placeholder="Your preferred airline">
-          </div>
-        </div>
-
-        <div class="form-actions">
-          <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
-        </div>
-
-        <div class="helper">
-          These settings are permanent until you change them. Clearing a flight form will not affect these settings.
-        </div>
-      </div>
-
-      <div class="card" style="max-width:750px;margin-top:17px">
-        <div class="card-title">DATA MANAGEMENT</div>
-        <div class="subtitle" style="margin-top:0">
-          Your reports and settings are stored in this browser using local storage. They are not automatically synchronized across devices.
-        </div>
-        <div class="form-actions">
-          <button class="btn btn-danger" onclick="deleteAllData()">Reset All Website Data</button>
-        </div>
-      </div>
-
-    </section>
 
   </div>
+
+  <div class="card" style="margin-top:17px">
+    <div class="card-title">OPERATIONS INFORMATION</div>
+    <div class="dashboard-grid">
+      <div>
+        <div class="stat-label">PRIMARY AIRPORT</div>
+        <div style="font-size:25px;font-weight:900;margin-top:7px" id="dashboardAirportCode">YYZ</div>
+        <div class="subtitle" id="dashboardAirportName">Toronto Pearson International Airport</div>
+      </div>
+      <div>
+        <div class="stat-label">SYSTEM VERSION</div>
+        <div style="font-size:25px;font-weight:900;margin-top:7px">2.1</div>
+        <div class="subtitle">Flight Operations Manager</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- CREATE CALLOUT -->
+
+<section class="page" id="page-create">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">FLIGHT REPORTING / NEW ENTRY</div>
+      <h1>Create Flight Callout</h1>
+      <div class="subtitle">Enter flight information and generate your formatted report.</div>
+    </div>
+  </div>
+
+  <div class="callout-layout">
+
+    <div class="card">
+      <div class="card-title">FLIGHT INFORMATION</div>
+
+      <div class="form-grid">
+
+        <div class="field full">
+          <div class="form-section">01 / FLIGHT DETAILS</div>
+        </div>
+
+        <div class="field">
+          <label>CALLOUT TYPE</label>
+          <select id="type" onchange="updatePreview()">
+            <option value="Departure">Departure</option>
+            <option value="Arrival">Arrival</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>FLIGHT NUMBER</label>
+          <input id="flightNumber" placeholder="Example: POE421" oninput="updatePreview()">
+        </div>
+
+        <div class="field">
+          <label>AIRLINE</label>
+          <input id="airline" list="airlineList" placeholder="Example: Porter Airlines" oninput="updatePreview()">
+          <datalist id="airlineList">
+            <option value="Air Canada">
+            <option value="Air Canada Rouge">
+            <option value="Air Transat">
+            <option value="WestJet">
+            <option value="Porter Airlines">
+            <option value="Flair Airlines">
+            <option value="Jazz Aviation">
+            <option value="United Airlines">
+            <option value="American Airlines">
+            <option value="Delta Air Lines">
+            <option value="Lufthansa">
+            <option value="British Airways">
+            <option value="KLM">
+            <option value="Emirates">
+            <option value="Qatar Airways">
+          </datalist>
+        </div>
+
+        <div class="field">
+          <label>AIRCRAFT TYPE</label>
+          <input id="aircraft" list="aircraftList" placeholder="Search aircraft..." oninput="updatePreview()">
+          <datalist id="aircraftList"></datalist>
+        </div>
+
+        <div class="field">
+          <label>REGISTRATION</label>
+          <input id="registration" placeholder="Example: C-GKQX" oninput="updatePreview()">
+        </div>
+
+        <div class="field">
+          <label>RUNWAY</label>
+          <input id="runway" placeholder="Example: 06L" oninput="updatePreview()">
+        </div>
+
+        <div class="field full">
+          <div class="form-section">02 / AIRPORT INFORMATION</div>
+        </div>
+
+        <div class="field">
+          <label>DEPARTURE AIRPORT</label>
+          <input id="departureAirport" list="airportCodes" placeholder="Example: YYZ" oninput="updatePreview()">
+        </div>
+
+        <div class="field">
+          <label>ARRIVAL AIRPORT</label>
+          <input id="arrivalAirport" list="airportCodes" placeholder="Example: YOW" oninput="updatePreview()">
+        </div>
+
+        <datalist id="airportCodes"></datalist>
+
+        <div class="field">
+          <label>GATE / TERMINAL</label>
+          <input id="gate" placeholder="Example: Gate 12" oninput="updatePreview()">
+        </div>
+
+        <div class="field">
+          <label>FLIGHT CATEGORY</label>
+          <select id="category" onchange="updatePreview()">
+            <option value="">Select category</option>
+            <option>Passenger</option>
+            <option>Cargo</option>
+            <option>Private</option>
+            <option>Charter</option>
+            <option>Training</option>
+            <option>Medical</option>
+            <option>Military</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <div class="form-section">03 / ADDITIONAL INFORMATION</div>
+        </div>
+
+        <div class="field full">
+          <label>NOTES / ADDITIONAL DETAILS</label>
+          <textarea id="notes" placeholder="Optional information..." oninput="updatePreview()"></textarea>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="saveCallout()">Save Callout</button>
+        <button class="btn" onclick="resetForm()">Clear Form</button>
+      </div>
+
+      <div class="helper">
+        Your main airport and configuration are saved separately and will not be cleared when you reset the flight form.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        CALLOUT PREVIEW
+        <span class="char-counter" id="charCount">0 / 188</span>
+      </div>
+
+      <div class="callout-preview" id="preview"></div>
+
+      <div class="helper">
+        The generated message is limited to 188 characters, including spaces and line breaks.
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="copyCallout()">▣ Copy Callout</button>
+        <button class="btn" onclick="saveCallout()">☆ Save</button>
+      </div>
+
+      <div class="helper" id="previewStatus"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HISTORY -->
+
+<section class="page" id="page-history">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">FLIGHT RECORDS / ARCHIVE</div>
+      <h1>Flight History</h1>
+      <div class="subtitle">Review previously created flight reports.</div>
+    </div>
+    <button class="btn btn-danger" onclick="clearHistory()">Clear History</button>
+  </div>
+
+  <div class="card">
+    <div class="search-row">
+      <input id="historySearch" placeholder="Search flight number, airline or aircraft..." oninput="renderHistory()">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>FLIGHT</th>
+            <th>TYPE</th>
+            <th>AIRLINE</th>
+            <th>AIRCRAFT</th>
+            <th>DATE</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="historyTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<!-- SAVED CALLOUTS -->
+
+<section class="page" id="page-saved">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">PERSONAL COLLECTION</div>
+      <h1>Saved Callouts</h1>
+      <div class="subtitle">Keep frequently used flight reports available.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">YOUR SAVED REPORTS</div>
+    <div id="savedList"></div>
+  </div>
+
+</section>
+
+<!-- AIRPORT DIRECTORY -->
+
+<section class="page" id="page-airports">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">REFERENCE / AIRPORT DATABASE</div>
+      <h1>Airport Directory</h1>
+      <div class="subtitle">Look up airport codes and manage your airport list.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="form-grid">
+      <div class="field">
+        <label>AIRPORT CODE</label>
+        <input id="newAirportCode" placeholder="Example: YHZ">
+      </div>
+      <div class="field">
+        <label>AIRPORT NAME</label>
+        <input id="newAirportName" placeholder="Example: Halifax Stanfield International Airport">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" onclick="addAirport()">＋ Add Airport</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:17px">
+    <div class="search-row">
+      <input id="airportSearch" placeholder="Search airport code or name..." oninput="renderAirports()">
+    </div>
+    <div id="airportList"></div>
+  </div>
+
+</section>
+
+<!-- UPDATES -->
+
+<section class="page" id="page-updates">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">SYSTEM INFORMATION / CHANGELOG</div>
+      <h1>What's New</h1>
+      <div class="subtitle">Updates, improvements and new features.</div>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <div class="update-item">
+      <div class="update-version">VERSION 2.1 · CURRENT</div>
+      <div class="update-title">Expanded System Settings</div>
+      <div class="update-description">
+        New orientation options, automatic display adaptation, layout density, text sizing, clock preferences and motion controls.
+      </div>
+    </div>
+
+    <div class="update-item">
+      <div class="update-version">VERSION 2.1</div>
+      <div class="update-title">Live Background Controls</div>
+      <div class="update-description">
+        Animated red background effects with adjustable speed, background visibility and reduced-motion settings.
+      </div>
+    </div>
+
+    <div class="update-item">
+      <div class="update-version">VERSION 2.0</div>
+      <div class="update-title">Complete Operations Centre Redesign</div>
+      <div class="update-description">
+        A redesigned dashboard, navigation, red and black visual theme and improved flight reporting workspace.
+      </div>
+    </div>
+
+    <div class="update-item">
+      <div class="update-version">VERSION 2.0</div>
+      <div class="update-title">Improved Flight Callouts</div>
+      <div class="update-description">
+        Updated callout formatting, live preview, character counting and a strict 188-character message limit.
+      </div>
+    </div>
+
+    <div class="update-item">
+      <div class="update-version">VERSION 2.0</div>
+      <div class="update-title">Saved Reports and Airport Settings</div>
+      <div class="update-description">
+        Local saved callouts, history, airport directory and persistent main airport configuration.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SETTINGS -->
+
+<section class="page" id="page-settings">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">CONFIGURATION / PREFERENCES</div>
+      <h1>System Settings</h1>
+      <div class="subtitle">Customize the appearance and behaviour of your operations centre.</div>
+    </div>
+  </div>
+
+  <div class="card settings-section">
+    <div class="card-title">PRIMARY AIRPORT SETTINGS</div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>MAIN AIRPORT CODE</label>
+        <input id="settingAirportCode" placeholder="YYZ">
+      </div>
+      <div class="field">
+        <label>AIRPORT NAME</label>
+        <input id="settingAirportName" placeholder="Toronto Pearson International Airport">
+      </div>
+      <div class="field full">
+        <label>DEFAULT AIRLINE (OPTIONAL)</label>
+        <input id="settingAirline" placeholder="Your preferred airline">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" onclick="saveSettings()">Save Airport Settings</button>
+    </div>
+  </div>
+
+  <div class="card settings-section">
+    <div class="card-title">DISPLAY & ORIENTATION</div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Screen Orientation</div>
+        <div class="setting-description">Choose how the website arranges its panels and content.</div>
+      </div>
+      <div class="setting-control">
+        <select id="orientationSetting" onchange="changePreference('orientation',this.value)">
+          <option value="auto">Automatic</option>
+          <option value="portrait">Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Layout Density</div>
+        <div class="setting-description">Choose tighter spacing or more room between panels.</div>
+      </div>
+      <div class="setting-control">
+        <select id="layoutSetting" onchange="changePreference('layout',this.value)">
+          <option value="auto">Automatic</option>
+          <option value="compact">Compact</option>
+          <option value="spacious">Spacious</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Text Size</div>
+        <div class="setting-description">Adjust the general interface text size.</div>
+      </div>
+      <div class="setting-control">
+        <select id="textSetting" onchange="changePreference('textSize',this.value)">
+          <option value="normal">Normal</option>
+          <option value="small">Small</option>
+          <option value="large">Large</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Remember Display Preferences</div>
+        <div class="setting-description">Your selected layout and display settings are saved in this browser.</div>
+      </div>
+      <span class="tag">ENABLED</span>
+    </div>
+
+    <div class="settings-note">
+      Automatic orientation uses your screen's current orientation and available space. Portrait and Landscape change the website's layout, not your monitor's physical rotation.
+    </div>
+  </div>
+
+  <div class="card settings-section">
+    <div class="card-title">BACKGROUND & ANIMATION</div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Live Animated Background</div>
+        <div class="setting-description">Enable or disable the moving red background effects.</div>
+      </div>
+      <input class="toggle" type="checkbox" id="backgroundSetting" onchange="changePreference('background',this.checked)">
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Background Animation Speed</div>
+        <div class="setting-description">Change how quickly the background effects move.</div>
+      </div>
+      <div class="setting-control">
+        <select id="speedSetting" onchange="changePreference('backgroundSpeed',this.value)">
+          <option value="slow">Slow</option>
+          <option value="normal">Normal</option>
+          <option value="fast">Fast</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Reduced Motion</div>
+        <div class="setting-description">Minimize animations and transitions throughout the website.</div>
+      </div>
+      <input class="toggle" type="checkbox" id="motionSetting" onchange="changePreference('reducedMotion',this.checked)">
+    </div>
+  </div>
+
+  <div class="card settings-section">
+    <div class="card-title">GENERAL PREFERENCES</div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Clock Format</div>
+        <div class="setting-description">Choose between 12-hour and 24-hour time.</div>
+      </div>
+      <div class="setting-control">
+        <select id="clockSetting" onchange="changePreference('clockFormat',this.value)">
+          <option value="24">24-hour</option>
+          <option value="12">12-hour</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Confirm Before Deleting</div>
+        <div class="setting-description">Ask for confirmation before deleting records or clearing data.</div>
+      </div>
+      <input class="toggle" type="checkbox" id="confirmSetting" onchange="changePreference('confirmDelete',this.checked)">
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Default Callout Type</div>
+        <div class="setting-description">Choose which report type opens when creating a new callout.</div>
+      </div>
+      <div class="setting-control">
+        <select id="defaultTypeSetting" onchange="changePreference('defaultType',this.value)">
+          <option value="Departure">Departure</option>
+          <option value="Arrival">Arrival</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card settings-section">
+    <div class="card-title">DATA MANAGEMENT</div>
+
+    <div class="subtitle" style="margin-top:0">
+      Your reports, saved callouts, airport directory and preferences are stored in this browser. They are not automatically synchronized across devices.
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" onclick="exportData()">↓ Export Backup</button>
+      <button class="btn" onclick="document.getElementById('importFile').click()">↑ Import Backup</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importData(event)">
+      <button class="btn btn-danger" onclick="deleteAllData()">Reset All Website Data</button>
+    </div>
+  </div>
+
+</section>
+
+</div>
 </main>
 </div>
 
@@ -1238,105 +1629,44 @@ tr:last-child td { border-bottom: 0; }
 
 <script>
 
-/* --------------------------------------------------
-   AIRCRAFT DATABASE
--------------------------------------------------- */
+/* AIRCRAFT DATABASE */
 
 const aircraftTypes = [
-
-/* AIRBUS */
-"Airbus A220-100",
-"Airbus A220-300",
-"Airbus A300-600",
-"Airbus A310-200",
-"Airbus A310-300",
-"Airbus A318-100",
-"Airbus A319-100",
-"Airbus A319neo",
-"Airbus A320-200",
-"Airbus A320neo",
-"Airbus A321-200",
-"Airbus A321neo",
-"Airbus A321LR",
-"Airbus A321XLR",
-"Airbus A330-200",
-"Airbus A330-300",
-"Airbus A330-800neo",
-"Airbus A330-900neo",
-"Airbus A340-200",
-"Airbus A340-300",
-"Airbus A340-500",
-"Airbus A340-600",
-"Airbus A350-900",
-"Airbus A350-1000",
+"Airbus A220-100","Airbus A220-300","Airbus A300-600",
+"Airbus A310-200","Airbus A310-300","Airbus A318-100",
+"Airbus A319-100","Airbus A319neo","Airbus A320-200",
+"Airbus A320neo","Airbus A321-200","Airbus A321neo",
+"Airbus A321LR","Airbus A321XLR","Airbus A330-200",
+"Airbus A330-300","Airbus A330-800neo","Airbus A330-900neo",
+"Airbus A340-200","Airbus A340-300","Airbus A340-500",
+"Airbus A340-600","Airbus A350-900","Airbus A350-1000",
 "Airbus A380-800",
-
-/* BOEING */
-"Boeing 707",
-"Boeing 717-200",
-"Boeing 727-100",
-"Boeing 727-200",
-"Boeing 737-100",
-"Boeing 737-200",
-"Boeing 737-300",
-"Boeing 737-400",
-"Boeing 737-500",
-"Boeing 737-600",
-"Boeing 737-700",
-"Boeing 737-800",
-"Boeing 737-900",
-"Boeing 737-900ER",
-"Boeing 737 MAX 7",
-"Boeing 737 MAX 8",
-"Boeing 737 MAX 9",
-"Boeing 737 MAX 10",
-"Boeing 747-100",
-"Boeing 747-200",
-"Boeing 747-300",
-"Boeing 747-400",
-"Boeing 747-8",
-"Boeing 757-200",
-"Boeing 757-300",
-"Boeing 767-200",
-"Boeing 767-300",
-"Boeing 767-400",
-"Boeing 777-200",
-"Boeing 777-200ER",
-"Boeing 777-200LR",
-"Boeing 777-300",
-"Boeing 777-300ER",
-"Boeing 777-8",
-"Boeing 777-9",
-"Boeing 787-8",
-"Boeing 787-9",
-"Boeing 787-10",
-
-/* EMBRAER */
-"Embraer EMB 110 Bandeirante",
-"Embraer EMB 120 Brasilia",
-"Embraer ERJ 135",
-"Embraer ERJ 140",
-"Embraer ERJ 145",
-"Embraer E170",
-"Embraer E175",
-"Embraer E175-E2",
-"Embraer E190",
-"Embraer E190-E2",
-"Embraer E195",
-"Embraer E195-E2",
-"Embraer E190F",
-"Embraer E195F"
-
+"Boeing 707","Boeing 717-200","Boeing 727-100",
+"Boeing 727-200","Boeing 737-100","Boeing 737-200",
+"Boeing 737-300","Boeing 737-400","Boeing 737-500",
+"Boeing 737-600","Boeing 737-700","Boeing 737-800",
+"Boeing 737-900","Boeing 737-900ER","Boeing 737 MAX 7",
+"Boeing 737 MAX 8","Boeing 737 MAX 9","Boeing 737 MAX 10",
+"Boeing 747-100","Boeing 747-200","Boeing 747-300",
+"Boeing 747-400","Boeing 747-8","Boeing 757-200",
+"Boeing 757-300","Boeing 767-200","Boeing 767-300",
+"Boeing 767-400","Boeing 777-200","Boeing 777-200ER",
+"Boeing 777-200LR","Boeing 777-300","Boeing 777-300ER",
+"Boeing 777-8","Boeing 777-9","Boeing 787-8",
+"Boeing 787-9","Boeing 787-10",
+"Embraer EMB 110 Bandeirante","Embraer EMB 120 Brasilia",
+"Embraer ERJ 135","Embraer ERJ 140","Embraer ERJ 145",
+"Embraer E170","Embraer E175","Embraer E175-E2",
+"Embraer E190","Embraer E190-E2","Embraer E195",
+"Embraer E195-E2","Embraer E190F","Embraer E195F"
 ];
 
 document.getElementById("aircraftList").innerHTML =
-  aircraftTypes.map(a => `<option value="${a.replace(/&/g,"&amp;").replace(/"/g,"&quot;")}"></option>`).join("");
+  aircraftTypes.map(a => `<option value="${escapeHTML(a)}"></option>`).join("");
 
-/* --------------------------------------------------
-   STORAGE
--------------------------------------------------- */
+/* STORAGE */
 
-function readStore(key, fallback) {
+function readStore(key,fallback) {
   try {
     const value = localStorage.getItem(key);
     return value ? JSON.parse(value) : fallback;
@@ -1345,20 +1675,37 @@ function readStore(key, fallback) {
   }
 }
 
-function writeStore(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
+function writeStore(key,value) {
+  try {
+    localStorage.setItem(key,JSON.stringify(value));
+  } catch {
+    showToast("Unable to save data. Browser storage may be full.");
+  }
 }
 
-let history = readStore("fom_history", []);
-let saved = readStore("fom_saved", []);
+let history = readStore("fom_history",[]);
+let saved = readStore("fom_saved",[]);
 
-let settings = readStore("fom_settings", {
-  airportCode: "YYZ",
-  airportName: "Toronto Pearson International Airport",
-  airline: ""
+let settings = readStore("fom_settings",{
+  airportCode:"YYZ",
+  airportName:"Toronto Pearson International Airport",
+  airline:""
 });
 
-let airports = readStore("fom_airports", [
+let preferences = {
+  orientation:"auto",
+  layout:"auto",
+  textSize:"normal",
+  background:true,
+  backgroundSpeed:"normal",
+  reducedMotion:false,
+  clockFormat:"24",
+  confirmDelete:true,
+  defaultType:"Departure",
+  ...readStore("fom_preferences",{})
+};
+
+let airports = readStore("fom_airports",[
   {code:"YYZ",name:"Toronto Pearson International Airport"},
   {code:"YTZ",name:"Billy Bishop Toronto City Airport"},
   {code:"YVR",name:"Vancouver International Airport"},
@@ -1375,9 +1722,7 @@ let airports = readStore("fom_airports", [
   {code:"LHR",name:"London Heathrow Airport"}
 ]);
 
-/* --------------------------------------------------
-   NAVIGATION
--------------------------------------------------- */
+/* NAVIGATION */
 
 const pageNames = {
   dashboard:"Dashboard / Overview",
@@ -1393,65 +1738,137 @@ function showPage(name) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
 
-  document.getElementById("page-" + name).classList.add("active");
+  const page = document.getElementById("page-"+name);
+  if (!page) return;
+
+  page.classList.add("active");
 
   const button = document.querySelector(`[data-page="${name}"]`);
   if (button) button.classList.add("active");
 
   document.getElementById("breadcrumb").textContent = pageNames[name] || name;
-
   document.getElementById("sidebar").classList.remove("open");
 
-  if (name === "dashboard") renderDashboard();
-  if (name === "history") renderHistory();
-  if (name === "saved") renderSaved();
-  if (name === "airports") renderAirports();
-  if (name === "settings") loadSettings();
+  if (name==="dashboard") renderDashboard();
+  if (name==="history") renderHistory();
+  if (name==="saved") renderSaved();
+  if (name==="airports") renderAirports();
+  if (name==="settings") loadSettings();
 }
 
 document.querySelectorAll(".nav-btn").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
+  button.addEventListener("click",() => showPage(button.dataset.page));
 });
 
 function toggleSidebar() {
   document.getElementById("sidebar").classList.toggle("open");
 }
 
-/* --------------------------------------------------
-   CLOCK AND AIRPORT DISPLAY
--------------------------------------------------- */
+/* PREFERENCES */
 
-function updateClock() {
-  document.getElementById("clock").textContent =
-    new Date().toLocaleTimeString([], {
-      hour:"2-digit",
-      minute:"2-digit",
-      second:"2-digit"
-    });
+function applyPreferences() {
+  const body = document.body;
+
+  body.classList.remove(
+    "orientation-auto","orientation-portrait","orientation-landscape",
+    "compact-mode","spacious-mode","small-text","large-text",
+    "no-background","reduced-motion"
+  );
+
+  body.classList.add("orientation-"+preferences.orientation);
+
+  if (preferences.layout==="compact") body.classList.add("compact-mode");
+  if (preferences.layout==="spacious") body.classList.add("spacious-mode");
+
+  if (preferences.textSize==="small") body.classList.add("small-text");
+  if (preferences.textSize==="large") body.classList.add("large-text");
+
+  if (!preferences.background) body.classList.add("no-background");
+  if (preferences.reducedMotion) body.classList.add("reduced-motion");
+
+  const speed = {
+    slow:"38s",
+    normal:"24s",
+    fast:"12s"
+  }[preferences.backgroundSpeed] || "24s";
+
+  document.querySelectorAll(".background::before").forEach(() => {});
+  document.documentElement.style.setProperty("--background-speed",speed);
+
+  const beforeStyle = document.getElementById("dynamicBackgroundStyle");
+  if (beforeStyle) beforeStyle.remove();
+
+  const style = document.createElement("style");
+  style.id = "dynamicBackgroundStyle";
+  style.textContent = `
+    .background::before { animation-duration:${speed}; }
+    .background::after { animation-duration:calc(${speed} * 1.25); }
+    .background-glow { animation-duration:calc(${speed} * .85); }
+  `;
+  document.head.appendChild(style);
+
+  writeStore("fom_preferences",preferences);
 }
 
-setInterval(updateClock, 1000);
-updateClock();
+function changePreference(key,value) {
+  preferences[key] = value;
+  applyPreferences();
+  showToast("Preference updated.");
+}
+
+function loadPreferences() {
+  document.getElementById("orientationSetting").value = preferences.orientation;
+  document.getElementById("layoutSetting").value = preferences.layout;
+  document.getElementById("textSetting").value = preferences.textSize;
+  document.getElementById("backgroundSetting").checked = preferences.background;
+  document.getElementById("speedSetting").value = preferences.backgroundSpeed;
+  document.getElementById("motionSetting").checked = preferences.reducedMotion;
+  document.getElementById("clockSetting").value = preferences.clockFormat;
+  document.getElementById("confirmSetting").checked = preferences.confirmDelete;
+  document.getElementById("defaultTypeSetting").value = preferences.defaultType;
+}
+
+window.addEventListener("resize",() => {
+  if (preferences.orientation==="auto") {
+    document.body.classList.add("orientation-auto");
+  }
+});
+
+/* CLOCK */
+
+function updateClock() {
+  const options = {
+    hour:"2-digit",
+    minute:"2-digit",
+    second:"2-digit",
+    hour12:preferences.clockFormat==="12"
+  };
+
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString([],options);
+}
+
+setInterval(updateClock,1000);
+
+/* AIRPORT DISPLAY */
 
 function updateAirportDisplay() {
+  const firstWord = (settings.airportName || "").split(" ")[0].toUpperCase();
+
   document.getElementById("topAirport").textContent =
-    `${settings.airportCode} · ${(settings.airportName || "").split(" ")[0].toUpperCase()}`;
+    `${settings.airportCode} · ${firstWord}`;
 
   document.getElementById("dashboardAirportCode").textContent = settings.airportCode;
   document.getElementById("dashboardAirportName").textContent = settings.airportName;
 }
 
-/* --------------------------------------------------
-   CALLOUT FORMATTER
--------------------------------------------------- */
+/* CALLOUT FORMATTER */
 
 function makeCallout(data) {
-  const icon = data.type === "Arrival" ? "🛬" : "🛫";
+  const icon = data.type==="Arrival" ? "🛬" : "🛫";
   const flight = data.flightNumber.trim() || "FLIGHT";
 
-  const lines = [
-    `${icon} ${data.type.toUpperCase()} - ${flight}`
-  ];
+  const lines = [`${icon} ${data.type.toUpperCase()} - ${flight}`];
 
   const details = [
     ["✈️ Airline:",data.airline],
@@ -1464,37 +1881,18 @@ function makeCallout(data) {
     ["📋 Notes:",data.notes]
   ];
 
-  const optional = [];
-
   for (const [label,value] of details) {
-    if (value && value.trim()) {
-      optional.push(`  - ${label} ${value.trim()}`);
-    }
-  }
+    if (!value || !value.trim()) continue;
 
-  /*
-    The 188-character maximum includes:
-    - Header
-    - Spaces
-    - Newlines
-    - Emoji
-  */
-
-  for (const line of optional) {
+    const line = `  - ${label} ${value.trim()}`;
     const candidate = [...lines,line].join("\n");
 
-    if (Array.from(candidate).length <= 188) {
+    if (Array.from(candidate).length<=188) {
       lines.push(line);
     }
   }
 
-  let result = lines.join("\n");
-
-  if (Array.from(result).length > 188) {
-    result = Array.from(result).slice(0,188).join("");
-  }
-
-  return result;
+  return lines.join("\n");
 }
 
 function getFormData() {
@@ -1514,25 +1912,22 @@ function getFormData() {
 }
 
 function updatePreview() {
-  const data = getFormData();
-  const text = makeCallout(data);
+  const text = makeCallout(getFormData());
   const length = Array.from(text).length;
 
   document.getElementById("preview").textContent = text;
 
   const counter = document.getElementById("charCount");
   counter.textContent = `${length} / 188`;
-  counter.classList.toggle("warning",length >= 175);
+  counter.classList.toggle("warning",length>=175);
 
   document.getElementById("previewStatus").textContent =
-    length >= 188
-      ? "Maximum message length reached. Additional details have been omitted."
-      : "Live preview · " + (188-length) + " characters remaining.";
+    length>=188
+      ? "Maximum message length reached. Additional details may have been omitted."
+      : `Live preview · ${188-length} characters remaining.`;
 }
 
-/* --------------------------------------------------
-   FORM ACTIONS
--------------------------------------------------- */
+/* FORM ACTIONS */
 
 function startCallout(type) {
   resetForm();
@@ -1542,37 +1937,42 @@ function startCallout(type) {
 }
 
 function resetForm() {
-  document.getElementById("type").value = "Departure";
+  document.getElementById("type").value = preferences.defaultType || "Departure";
 
   [
     "flightNumber","airline","aircraft","registration",
     "departureAirport","arrivalAirport","gate","runway",
     "category","notes"
-  ].forEach(id => document.getElementById(id).value = "");
+  ].forEach(id => document.getElementById(id).value="");
 
   updatePreview();
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
 }
 
 async function copyCallout() {
   const text = makeCallout(getFormData());
 
-  if (Array.from(text).length > 188) {
+  if (Array.from(text).length>188) {
     showToast("Callout is too long.");
     return;
   }
 
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast("Callout copied to clipboard.");
-  } catch {
-    const area = document.createElement("textarea");
-    area.value = text;
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    area.remove();
-    showToast("Callout copied.");
-  }
+  await copyText(text);
+  showToast("Callout copied to clipboard.");
 }
 
 function saveCallout() {
@@ -1595,12 +1995,11 @@ function saveCallout() {
   writeStore("fom_history",history);
 
   renderDashboard();
+  renderHistory();
   showToast("Flight callout saved.");
 }
 
-/* --------------------------------------------------
-   HISTORY
--------------------------------------------------- */
+/* HISTORY */
 
 function renderHistory() {
   const query = (document.getElementById("historySearch")?.value || "").toLowerCase();
@@ -1627,16 +2026,18 @@ function renderHistory() {
       <td>${escapeHTML(item.aircraft || "—")}</td>
       <td>${escapeHTML(item.date || "—")}</td>
       <td>
-        <button class="btn btn-small" onclick="copyRecord('${item.id}')">Copy</button>
-        <button class="btn btn-small" onclick="saveRecord('${item.id}')">☆</button>
-        <button class="btn btn-small btn-danger" onclick="deleteRecord('${item.id}')">×</button>
+        <button class="btn btn-small" onclick="copyRecord('${escapeHTML(item.id)}')">Copy</button>
+        <button class="btn btn-small" onclick="saveRecord('${escapeHTML(item.id)}')">☆</button>
+        <button class="btn btn-small btn-danger" onclick="deleteRecord('${escapeHTML(item.id)}')">×</button>
       </td>
     </tr>
   `).join("");
 }
 
 function deleteRecord(id) {
-  history = history.filter(x => x.id !== id);
+  if (preferences.confirmDelete && !confirm("Delete this flight record?")) return;
+
+  history = history.filter(x => x.id!==id);
   writeStore("fom_history",history);
   renderHistory();
   renderDashboard();
@@ -1644,7 +2045,8 @@ function deleteRecord(id) {
 }
 
 function clearHistory() {
-  if (!confirm("Delete all flight history?")) return;
+  if (preferences.confirmDelete && !confirm("Delete all flight history?")) return;
+
   history = [];
   writeStore("fom_history",history);
   renderHistory();
@@ -1652,15 +2054,13 @@ function clearHistory() {
   showToast("Flight history cleared.");
 }
 
-/* --------------------------------------------------
-   SAVED CALLOUTS
--------------------------------------------------- */
+/* SAVED CALLOUTS */
 
 function saveRecord(id) {
-  const record = history.find(x => x.id === id);
+  const record = history.find(x => x.id===id);
   if (!record) return;
 
-  if (!saved.some(x => x.id === id)) {
+  if (!saved.some(x => x.id===id)) {
     saved.unshift(record);
     writeStore("fom_saved",saved);
   }
@@ -1670,13 +2070,12 @@ function saveRecord(id) {
   showToast("Added to saved callouts.");
 }
 
-function copyRecord(id) {
-  const record = history.find(x => x.id === id) || saved.find(x => x.id === id);
+async function copyRecord(id) {
+  const record = history.find(x => x.id===id) || saved.find(x => x.id===id);
   if (!record) return;
 
-  navigator.clipboard.writeText(makeCallout(record))
-    .then(() => showToast("Callout copied."))
-    .catch(() => showToast("Clipboard access unavailable."));
+  await copyText(makeCallout(record));
+  showToast("Callout copied.");
 }
 
 function renderSaved() {
@@ -1689,13 +2088,13 @@ function renderSaved() {
 
   container.innerHTML = saved.map(item => `
     <div class="activity-item">
-      <div class="activity-icon">${item.type === "Arrival" ? "🛬" : "🛫"}</div>
+      <div class="activity-icon">${item.type==="Arrival" ? "🛬" : "🛫"}</div>
       <div style="flex:1;min-width:0">
         <strong style="font-size:12px">${escapeHTML(item.flightNumber)}</strong>
         <div class="activity-time">${escapeHTML(item.airline || "Unknown airline")} · ${escapeHTML(item.aircraft || "Unknown aircraft")}</div>
         <div class="form-actions">
-          <button class="btn btn-small btn-primary" onclick="copyRecord('${item.id}')">Copy</button>
-          <button class="btn btn-small btn-danger" onclick="removeSaved('${item.id}')">Remove</button>
+          <button class="btn btn-small btn-primary" onclick="copyRecord('${escapeHTML(item.id)}')">Copy</button>
+          <button class="btn btn-small btn-danger" onclick="removeSaved('${escapeHTML(item.id)}')">Remove</button>
         </div>
       </div>
     </div>
@@ -1703,40 +2102,48 @@ function renderSaved() {
 }
 
 function removeSaved(id) {
-  saved = saved.filter(x => x.id !== id);
+  if (preferences.confirmDelete && !confirm("Remove this saved callout?")) return;
+
+  saved = saved.filter(x => x.id!==id);
   writeStore("fom_saved",saved);
   renderSaved();
   renderDashboard();
   showToast("Saved callout removed.");
 }
 
-/* --------------------------------------------------
-   AIRPORT DIRECTORY
--------------------------------------------------- */
+/* AIRPORT DIRECTORY */
 
 function renderAirports() {
   const query = (document.getElementById("airportSearch")?.value || "").toLowerCase();
 
   const list = airports.filter(a =>
-    (a.code + " " + a.name).toLowerCase().includes(query)
+    (a.code+" "+a.name).toLowerCase().includes(query)
   );
 
   const container = document.getElementById("airportList");
 
   if (!list.length) {
     container.innerHTML = `<div class="empty">No matching airports found.</div>`;
+    updateAirportSuggestions();
     return;
   }
 
-  container.innerHTML = list.map((airport,index) => `
+  container.innerHTML = list.map(airport => `
     <div class="airport-card">
       <div>
         <div class="airport-code">${escapeHTML(airport.code)}</div>
         <div class="airport-name">${escapeHTML(airport.name)}</div>
       </div>
-      <button class="btn btn-small btn-danger" onclick="removeAirport(${index})">Remove</button>
+      <button class="btn btn-small btn-danger" onclick="removeAirport('${escapeHTML(airport.code)}')">Remove</button>
     </div>
   `).join("");
+
+  updateAirportSuggestions();
+}
+
+function updateAirportSuggestions() {
+  document.getElementById("airportCodes").innerHTML =
+    airports.map(a => `<option value="${escapeHTML(a.code)}"></option>`).join("");
 }
 
 function addAirport() {
@@ -1748,7 +2155,7 @@ function addAirport() {
     return;
   }
 
-  if (airports.some(a => a.code === code)) {
+  if (airports.some(a => a.code===code)) {
     showToast("That airport code already exists.");
     return;
   }
@@ -1763,23 +2170,22 @@ function addAirport() {
   showToast("Airport added.");
 }
 
-function removeAirport(index) {
-  if (!confirm("Remove this airport?")) return;
+function removeAirport(code) {
+  if (preferences.confirmDelete && !confirm("Remove this airport?")) return;
 
-  airports.splice(index,1);
+  airports = airports.filter(a => a.code!==code);
   writeStore("fom_airports",airports);
   renderAirports();
   showToast("Airport removed.");
 }
 
-/* --------------------------------------------------
-   SETTINGS
--------------------------------------------------- */
+/* SETTINGS */
 
 function loadSettings() {
   document.getElementById("settingAirportCode").value = settings.airportCode;
   document.getElementById("settingAirportName").value = settings.airportName;
   document.getElementById("settingAirline").value = settings.airline || "";
+  loadPreferences();
 }
 
 function saveSettings() {
@@ -1799,16 +2205,14 @@ function saveSettings() {
 
   writeStore("fom_settings",settings);
   updateAirportDisplay();
-  showToast("Settings saved.");
+  showToast("Airport settings saved.");
 }
 
-/* --------------------------------------------------
-   DASHBOARD
--------------------------------------------------- */
+/* DASHBOARD */
 
 function renderDashboard() {
-  const departures = history.filter(x => x.type === "Departure").length;
-  const arrivals = history.filter(x => x.type === "Arrival").length;
+  const departures = history.filter(x => x.type==="Departure").length;
+  const arrivals = history.filter(x => x.type==="Arrival").length;
 
   document.getElementById("departureCount").textContent = departures;
   document.getElementById("arrivalCount").textContent = arrivals;
@@ -1824,7 +2228,7 @@ function renderDashboard() {
 
   recent.innerHTML = history.slice(0,5).map(item => `
     <div class="activity-item">
-      <div class="activity-icon">${item.type === "Arrival" ? "🛬" : "🛫"}</div>
+      <div class="activity-icon">${item.type==="Arrival" ? "🛬" : "🛫"}</div>
       <div>
         <div class="activity-text">
           <strong>${escapeHTML(item.flightNumber)}</strong>
@@ -1836,12 +2240,87 @@ function renderDashboard() {
   `).join("");
 }
 
-/* --------------------------------------------------
-   UTILITIES
--------------------------------------------------- */
+/* BACKUP AND RESTORE */
+
+function exportData() {
+  const backup = {
+    history,
+    saved,
+    settings,
+    airports,
+    preferences,
+    exportedAt:new Date().toISOString()
+  };
+
+  const blob = new Blob([JSON.stringify(backup,null,2)],{
+    type:"application/json"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "flight-operations-backup.json";
+  link.click();
+  URL.revokeObjectURL(url);
+
+  showToast("Backup exported.");
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+
+      if (!data || typeof data!=="object") throw new Error("Invalid backup");
+
+      if (preferences.confirmDelete &&
+          !confirm("Import this backup? Existing website data will be replaced.")) {
+        event.target.value = "";
+        return;
+      }
+
+      history = Array.isArray(data.history) ? data.history : [];
+      saved = Array.isArray(data.saved) ? data.saved : [];
+      airports = Array.isArray(data.airports) ? data.airports : airports;
+      settings = data.settings && typeof data.settings==="object" ? data.settings : settings;
+      preferences = data.preferences && typeof data.preferences==="object"
+        ? {...preferences,...data.preferences}
+        : preferences;
+
+      writeStore("fom_history",history);
+      writeStore("fom_saved",saved);
+      writeStore("fom_airports",airports);
+      writeStore("fom_settings",settings);
+      writeStore("fom_preferences",preferences);
+
+      applyPreferences();
+      updateAirportDisplay();
+      renderDashboard();
+      renderHistory();
+      renderSaved();
+      renderAirports();
+      loadSettings();
+
+      showToast("Backup imported successfully.");
+    } catch {
+      showToast("Could not import this backup file.");
+    }
+
+    event.target.value = "";
+  };
+
+  reader.readAsText(file);
+}
+
+/* UTILITIES */
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
+  return String(value ?? "").replace(/[&<>"']/g,char => ({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
@@ -1862,24 +2341,28 @@ function showToast(message) {
 }
 
 function deleteAllData() {
-  if (!confirm("This will delete all saved flight reports, callouts, airports and settings. Continue?")) return;
+  if (preferences.confirmDelete &&
+      !confirm("This will delete all saved flight reports, callouts, airports and settings. Continue?")) return;
 
   [
-    "fom_history","fom_saved","fom_settings","fom_airports"
+    "fom_history","fom_saved","fom_settings",
+    "fom_airports","fom_preferences"
   ].forEach(key => localStorage.removeItem(key));
 
   location.reload();
 }
 
-/* --------------------------------------------------
-   STARTUP
--------------------------------------------------- */
+/* STARTUP */
 
+applyPreferences();
 updateAirportDisplay();
+updateAirportSuggestions();
 renderDashboard();
 renderHistory();
 renderSaved();
 renderAirports();
+loadSettings();
+updateClock();
 updatePreview();
 
 </script>
