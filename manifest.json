@@ -1,17 +1,18 @@
-
 {
-  "id": "./",
-  "name": "Flight Callout Manager",
-  "short_name": "Flight Callouts",
-  "description": "Personal flight callout manager for aviation livestream reporting.",
+  "name": "Flight Operations Callout Manager",
+  "short_name": "Flight Ops",
+  "description": "A professional flight callout and airport operations workspace.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "categories": [
-    "utilities",
-    "productivity"
+  "background_color": "#f3f6fa",
+  "theme_color": "#0b1424",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
