@@ -3,333 +3,144 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101b2d">
-  <meta name="description" content="Personal Flight Callout Manager">
-  <title>Flight Operations | Callout Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Personal aviation flight callout manager for arrivals and departures at Toronto Pearson.">
+  <title>Flight Callout Manager</title>
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="app">
-
-  <aside class="sidebar">
+  <header class="topbar">
     <div class="brand">
       <div class="brand-icon">✈</div>
       <div>
-        <h2>FLIGHT OPS</h2>
-        <small>CALLOUT MANAGER</small>
+        <h1>Flight Callout</h1>
+        <p>MANAGEMENT SYSTEM</p>
       </div>
     </div>
+    <div class="status"><span></span> SYSTEM READY</div>
+  </header>
 
-    <div class="nav-label">WORKSPACE</div>
-    <nav>
-      <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
-      <button class="nav-btn" data-page="callout">✈ New Callout</button>
-      <button class="nav-btn" data-page="history">◷ Flight History</button>
-      <button class="nav-btn" data-page="airports">⌖ Airports</button>
-      <button class="nav-btn" data-page="statistics">▤ Statistics</button>
-    </nav>
-
-    <div class="nav-label">PREFERENCES</div>
-    <nav>
-      <button class="nav-btn" data-page="settings">⚙ Settings</button>
-    </nav>
-
-    <div class="sidebar-bottom">
-      <span class="status-dot"></span>
-      Personal system
-      <small>Local storage enabled</small>
-    </div>
-  </aside>
-
-  <main class="main">
-
-    <header class="topbar">
+  <main class="container">
+    <section class="welcome">
       <div>
-        <h1 id="page-title">Dashboard</h1>
-        <p id="page-subtitle">Your personal aviation operations centre</p>
+        <p class="eyebrow">AVIATION OPERATIONS</p>
+        <h2>YYZ Flight Reporter</h2>
+        <p class="muted">Create quick, professional flight callouts for your livestream.</p>
       </div>
-      <div class="topbar-right">
-        <span id="current-date"></span>
-        <span class="airport-indicator" id="active-airport-label">NO AIRPORT</span>
+      <div class="airport-tag">
+        <strong>YYZ</strong>
+        <span>TORONTO PEARSON</span>
       </div>
-    </header>
+    </section>
 
-    <!-- DASHBOARD -->
-    <section class="page active" id="dashboard">
-      <div class="welcome">
+    <section class="panel">
+      <div class="section-heading">
         <div>
-          <span class="eyebrow">FLIGHT OPERATIONS</span>
-          <h2>Welcome back.</h2>
-          <p>Manage your aircraft callouts and flight records.</p>
+          <p class="eyebrow">FLIGHT DETAILS</p>
+          <h3>New Callout</h3>
         </div>
-        <button class="primary-btn" onclick="showPage('callout')">
-          + New Callout
+        <span class="live-tag">● LIVE ENTRY</span>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Flight direction">
+        <button type="button" class="mode-button active" id="arrivalMode" aria-pressed="true">
+          🛬 Arrival
+        </button>
+        <button type="button" class="mode-button" id="departureMode" aria-pressed="false">
+          🛫 Departure
         </button>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span>Total Flights</span>
-          <strong id="total-flights">0</strong>
-          <small>Recorded callouts</small>
+      <form id="calloutForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="field">
+            <label for="airline">Airline</label>
+            <input id="airline" type="text" placeholder="Search airline..." required>
+            <div class="suggestions" id="airlineSuggestions"></div>
+          </div>
+
+          <div class="field">
+            <label for="flightNumber">Flight Number</label>
+            <input id="flightNumber" type="text" placeholder="e.g. AC123" required>
+          </div>
+
+          <div class="field full">
+            <label for="aircraft">Aircraft Type</label>
+            <input id="aircraft" type="text" placeholder="Start typing an aircraft..." required>
+            <div class="suggestions" id="aircraftSuggestions"></div>
+          </div>
+
+          <div class="field">
+            <label id="originLabel" for="origin">Origin Airport</label>
+            <input id="origin" type="text" placeholder="Search airport..." required>
+            <div class="suggestions" id="originSuggestions"></div>
+          </div>
+
+          <div class="field">
+            <label id="destinationLabel" for="destination">Destination Airport</label>
+            <input id="destination" type="text" placeholder="Toronto Pearson (YYZ)" required>
+            <div class="suggestions" id="destinationSuggestions"></div>
+          </div>
+
+          <div class="field full">
+            <label for="notes">Additional Information <span class="optional">OPTIONAL</span></label>
+            <input id="notes" type="text" placeholder="e.g. Special livery, cargo, diversion...">
+          </div>
         </div>
-        <div class="stat-card">
-          <span>Arrivals</span>
-          <strong id="total-arrivals">0</strong>
-          <small>Arrival callouts</small>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button">Generate Callout <span>→</span></button>
+          <button type="button" class="secondary-button" id="clearButton">Clear Form</button>
         </div>
-        <div class="stat-card">
-          <span>Departures</span>
-          <strong id="total-departures">0</strong>
-          <small>Departure callouts</small>
+      </form>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUTUBE CHAT</p>
+          <h3>Generated Callout</h3>
         </div>
-        <div class="stat-card">
-          <span>Airports</span>
-          <strong id="total-airports">0</strong>
-          <small>Saved airports</small>
-        </div>
+        <span class="output-label">OUTPUT</span>
       </div>
 
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <h3>Recent Callouts</h3>
-            <p>Your latest recorded flights</p>
-          </div>
-          <button class="secondary-btn" onclick="showPage('history')">
-            View History →
-          </button>
-        </div>
-        <div id="dashboard-history">
-          <div class="empty-state">No flights recorded yet.</div>
-        </div>
+      <div id="emptyOutput" class="empty-state">
+        <div>✈</div>
+        <p>Your generated callout will appear here.</p>
+        <span>Enter the flight details above to get started.</span>
       </div>
 
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <h3>Active Airport</h3>
-            <p>Your current callout location</p>
-          </div>
-          <button class="secondary-btn" onclick="showPage('airports')">
-            Manage Airports
-          </button>
+      <pre id="calloutOutput" class="callout-output" hidden></pre>
+
+      <div class="output-actions">
+        <button type="button" id="copyButton" class="primary-button" disabled>Copy Callout</button>
+        <button type="button" id="clearOutputButton" class="secondary-button">Clear Output</button>
+      </div>
+      <p id="copyStatus" class="copy-status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RECENT ACTIVITY</p>
+          <h3>Callout History</h3>
         </div>
-        <div id="dashboard-airport">
-          <div class="empty-state">Add your first airport to get started.</div>
-        </div>
+        <button type="button" id="clearHistoryButton" class="text-button">Clear History</button>
+      </div>
+
+      <div id="historyList" class="history-list">
+        <div class="history-empty">No callouts generated yet.</div>
       </div>
     </section>
 
-    <!-- NEW CALLOUT -->
-    <section class="page" id="callout">
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <h3>Create Flight Callout</h3>
-            <p>Enter the aircraft information below.</p>
-          </div>
-          <span class="live-label">● READY</span>
-        </div>
-
-        <div class="operation-switch">
-          <button class="operation-btn selected" data-operation="Arrival">🛬 Arrival</button>
-          <button class="operation-btn" data-operation="Departure">🛫 Departure</button>
-        </div>
-
-        <form id="callout-form">
-
-          <div class="form-grid">
-
-            <div class="form-group full">
-              <label>Airline</label>
-              <input id="airline" autocomplete="off" placeholder="Start typing airline name..." required>
-              <div class="suggestions" id="airline-suggestions"></div>
-            </div>
-
-            <div class="form-group">
-              <label>Flight Number</label>
-              <input id="flight-number" placeholder="e.g. ACA1232" required>
-            </div>
-
-            <div class="form-group">
-              <label>Aircraft</label>
-              <input id="aircraft" autocomplete="off" placeholder="Start typing aircraft..." required>
-              <div class="suggestions" id="aircraft-suggestions"></div>
-            </div>
-
-            <div class="form-group full">
-              <label id="origin-label">From — Departure Airport</label>
-              <input id="origin" autocomplete="off" placeholder="Search airport code or name...">
-              <div class="suggestions" id="origin-suggestions"></div>
-            </div>
-
-            <div class="form-group full">
-              <label id="destination-label">To — Arrival Airport</label>
-              <input id="destination" autocomplete="off" placeholder="Search airport code or name...">
-              <div class="suggestions" id="destination-suggestions"></div>
-            </div>
-
-            <div class="form-group">
-              <label>Runway</label>
-              <select id="runway">
-                <option value="">Select runway</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label>Registration (Optional)</label>
-              <input id="registration" placeholder="e.g. C-FJQH">
-            </div>
-
-          </div>
-
-          <div class="form-actions">
-            <button type="button" class="secondary-btn" id="clear-form">Clear Fields</button>
-            <button type="submit" class="primary-btn">Generate Callout</button>
-          </div>
-
-        </form>
-      </div>
-
-      <div class="panel" id="generated-panel" hidden>
-        <div class="panel-heading">
-          <div>
-            <h3>Generated YouTube Message</h3>
-            <p>Your callout is ready to post.</p>
-          </div>
-        </div>
-        <pre id="generated-message"></pre>
-        <button class="primary-btn" id="copy-message">Copy YouTube Message</button>
-      </div>
-    </section>
-
-    <!-- HISTORY -->
-    <section class="page" id="history">
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <h3>Flight History</h3>
-            <p>All your previously recorded callouts.</p>
-          </div>
-          <button class="secondary-btn" id="export-history">Export Backup</button>
-        </div>
-
-        <div class="filter-row">
-          <input id="history-search" placeholder="Search airline, flight or aircraft...">
-          <select id="history-airport">
-            <option value="">All Airports</option>
-          </select>
-          <select id="history-operation">
-            <option value="">All Operations</option>
-            <option value="Arrival">Arrivals</option>
-            <option value="Departure">Departures</option>
-          </select>
-          <input type="date" id="history-date">
-        </div>
-
-        <div id="history-list">
-          <div class="empty-state">Your flight history will appear here.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- AIRPORTS -->
-    <section class="page" id="airports">
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <h3>Airport Management</h3>
-            <p>Create and manage your airport profiles.</p>
-          </div>
-        </div>
-
-        <form id="airport-form">
-          <div class="form-grid">
-            <div class="form-group">
-              <label>Airport Name</label>
-              <input id="airport-name" placeholder="Halifax Stanfield International Airport" required>
-            </div>
-            <div class="form-group">
-              <label>Airport Code</label>
-              <input id="airport-code" placeholder="YHZ" maxlength="4" required>
-            </div>
-            <div class="form-group">
-              <label>City</label>
-              <input id="airport-city" placeholder="Halifax, Nova Scotia">
-            </div>
-            <div class="form-group">
-              <label>Default Runway</label>
-              <input id="airport-default-runway" placeholder="e.g. 05">
-            </div>
-            <div class="form-group full">
-              <label>Available Runways</label>
-              <input id="airport-runways" placeholder="05, 14, 23, 32" required>
-              <small>Separate runway numbers with commas.</small>
-            </div>
-          </div>
-          <button type="submit" class="primary-btn">Save Airport</button>
-        </form>
-      </div>
-
-      <div class="panel">
-        <h3>Saved Airports</h3>
-        <div id="airport-list">
-          <div class="empty-state">No airports added yet.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STATISTICS -->
-    <section class="page" id="statistics">
-      <div class="panel">
-        <h3>Flight Statistics</h3>
-        <p>Your recorded aviation activity.</p>
-        <div id="statistics-content">
-          <div class="empty-state">Statistics will appear after your first callout.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SETTINGS -->
-    <section class="page" id="settings">
-      <div class="panel">
-        <h3>Settings & Data Management</h3>
-        <p>Manage your personal Flight Operations system.</p>
-
-        <div class="settings-item">
-          <div>
-            <strong>Export Flight Data</strong>
-            <p>Download a backup of your saved flights and airports.</p>
-          </div>
-          <button class="secondary-btn" id="settings-export">Export</button>
-        </div>
-
-        <div class="settings-item">
-          <div>
-            <strong>Import Flight Backup</strong>
-            <p>Restore a previously exported JSON backup.</p>
-          </div>
-          <input type="file" id="import-file" accept=".json,application/json">
-        </div>
-
-        <div class="settings-item">
-          <div>
-            <strong>Storage Information</strong>
-            <p>Your records are saved locally in this browser.</p>
-          </div>
-          <span class="live-label">LOCAL STORAGE</span>
-        </div>
-
-      </div>
-    </section>
-
+    <footer>
+      <span>FLIGHT CALLOUT MANAGER</span>
+      <span>PERSONAL OPERATIONS TOOL · YYZ</span>
+    </footer>
   </main>
-</div>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
