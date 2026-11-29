@@ -1,1 +1,17 @@
 
+{
+  "id": "./",
+  "name": "Flight Callout Manager",
+  "short_name": "Flight Callouts",
+  "description": "Personal flight callout manager for aviation livestream reporting.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "categories": [
+    "utilities",
+    "productivity"
+  ]
+}
